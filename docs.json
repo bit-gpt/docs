@@ -1,0 +1,130 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "BitGPT Docs",
+  "colors": {
+    "primary": "#113A2F",
+    "light": "#F5F2E9",
+    "dark": "#092F25"
+  },
+  "favicon": "/images/favicon.png",
+  "logo": {
+    "light": "/images/logo/light.png",
+    "dark": "/images/logo/dark.png"
+  },
+  "seo": {
+    "metatags": {
+      "og:image": "/images/og.png",
+      "og:title": "BitGPT Docs",
+      "og:description": "One platform to leverage blockchain-native payments for the future of commerce, agents and payments.",
+      "twitter:title": "BitGPT Docs",
+      "twitter:description": "One platform to leverage blockchain-native payments for the future of commerce, agents and payments.",
+      "twitter:image": "/images/og.png"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Get started",
+        "groups": [
+          {
+            "group": "SET UP",
+            "pages": [
+              "basics/get-started/bitgpt",
+              "basics/get-started/create-account",
+              "basics/get-started/wallet",
+              "basics/get-started/organizations",
+              "basics/get-started/whitelabel"
+            ]
+          },
+          {
+            "group": "START BUILDING",
+            "pages": [
+              "basics/build/quickstart",
+              "basics/build/api",
+              "basics/build/plugins"
+            ]
+          },
+          {
+            "group": "TROUBLESHOOTING",
+            "pages": [
+              "basics/troubleshooting/tips",
+              "basics/troubleshooting/use-llms",
+              "basics/troubleshooting/contact-support"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Infrastructure",
+        "groups": [
+          {
+            "group": "OVERVIEW",
+            "pages": [
+              "infrastructure/architecture",
+              "infrastructure/wallet",
+              "infrastructure/swaps"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Developer resources",
+        "groups": [
+          {
+            "group": "GET STARTED",
+            "pages": [
+              "developer-resources/get-started/introduction"
+            ]
+          },
+          {
+            "group": "API REFERENCE",
+            "openapi": {
+              "source": "developer-resources/reference/openapi.json"
+            }
+          }
+        ]
+      },
+      {
+        "tab": "Recipes"
+      },
+      {
+        "tab": "HTTP 402"
+      }
+    ]
+  },
+  "contextual": {
+    "options": [
+      "chatgpt",
+      "claude",
+      "copy",
+      "view"
+    ]
+  },
+  "styling": {
+    "codeblocks": "system"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Demo",
+        "href": "https://play.bitgpt.xyz"
+      },
+      {
+        "label": "Support",
+        "href": "mailto:support@bitgpt.xyz"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Dashboard",
+      "href": "https://dash.bitgpt.xyz"
+    }
+  },
+  "footer": {
+    "socials": {
+      "x": "https://x.com/BitGPTnetwork",
+      "discord": "https://bitgpt.xyz/discord"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+MAIN (hidden)
+Home
+  - Landing
+
+GET STARTED
+Set Up
+  - Enabling Providers
+  - Set up Notifications
+
+Changelogs
+  - Features
+  - Website
+  - API
+  
+DEVELOPER RESOURCES
+Get Started
+  - Introduction
+  - API keys
+  - Authentication
+  - Webhooks
+  - Sandbox
+  - Errors
+  - Rate limits
+  - Idempotent requests
+  - Expanding objects
+  - Providers and Gateways
+
+Reference (openapi generated)
+  - Payments
+  - Invoices
+  - Products
+  - Files
+
+RECIPES
+Authentication
+  - Send an API request
+Payments
+  - Accept a payment
+  - Render a checkout widget
+  - Providers (get provider -> crypto network blockchain etc)
+Webhooks
+  - Handle a webhook
+
+HTTP 402
+Get Started
+  - Core concepts (glossary)
+  - Quickstart
+  - Examples
+  - FAQ
+
+Facilitator
+  - Quickstart
+  - API

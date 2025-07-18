@@ -1,0 +1,25 @@
+---
+title: "Swaps"
+sidebarTitle: "Swaps"
+description: "Providers used for our Wallet swap functionality"
+icon: "swap"
+---
+
+## Providers
+
+- Debridge (EVM to EVM)
+- Simpleswap (others)
+
+*Coming soon: Debridge/Jup for SOL to SOL, SOL to EVM and EVM to SOL*
+
+## Availability
+
+| **Type**          | **Provider**                                             | **Execution time**                                         
+| ----------------- | -------------------------------------------------------- | ------------------------------------------------
+| `EVM ↔ EVM`       | Debridge                                                 | A few seconds
+| `SOL ↔ EVM`       | <Tooltip tip="Debridge coming soon">Simpleswap</Tooltip> | A few minutes
+| `SOL ↔ SOL`       | <Tooltip tip="Jup coming soon">Simpleswap</Tooltip>      | <Tooltip tip="In seconds with Jup coming soon">A few minutes</Tooltip>
+| `EVM ↔ OTHERS`    | Simpleswap                                               | A few minutes
+| `SOL ↔ OTHERS`    | Simpleswap                                               | A few minutes
+| `ANY ↔ BITCOIN`   | Simpleswap                                               | <Tooltip tip="Depends on utxo confirmation">Under an hour</Tooltip>
+| `OTHERS ↔ OTHERS` | Simpleswap                                               | A few minutes

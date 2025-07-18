@@ -1,0 +1,37 @@
+---
+title: "Architecture"
+sidebarTitle: "Architecture"
+description: "All of our solutions are developed and maintained entirely in-house. Your data remains strictly within our infrastructure and is never shared with or exposed to any third parties."
+icon: "server"
+tag: "LEARN"
+---
+
+## Apps and Wallet
+
+Our applications are deployed either **on-premises** using hardware that we own (or lease) in EU-based **Tier 3 ISO27001 certified data centers**, or via **Cloudflare Pages** for static deployments (such as the Wallet interface).
+
+All production systems run within a **redundant, multi–data center infrastructure** built on **OpenStack and Kubernetes**, ensuring high availability and fault tolerance.
+
+We enforce strict, modern security standards across all environments. No database or application is ever directly exposed to the public internet under any circumstance.
+
+Access to internal systems is tightly controlled:
+- All BitGPT employees must connect through our **internal VPN and undergo access verification**.
+- Production systems (e.g., APIs, databases) are only accessible to BitGPT technical dept heads.
+- Product managers and lead developers are **restricted to staging environments**.
+- C-suite members do not have access to data or deployment infrastructure unless explicitly authorized under exceptional circumstances.
+
+**Wallet production deployments** are subject to explicit approval by BitGPT management. The CI/CD pipeline is locked down and restricted to authorized personnel only.
+
+## Blockchain Nodes
+
+We operate our own in-house blockchain infrastructure for all supported networks, including: `Bitcoin`, `Ethereum`, `Solana`, `Binance Chain`, `Bitcoin Cash`, `Dogecoin`, `Polygon`, `Ripple` and others.
+
+Nodes are hosted either:
+- Within our internal **OpenStack infrastructure**, or
+- As **custom deployments** for high-demand networks such as Solana.
+
+For resilience, we leverage our h402 protocol to seamlessly fail over to trusted third-party backups (e.g., `Helius`, `QuickNode`, and others) in the rare event our primary infrastructure experiences downtime.
+
+## Status
+
+You can check out our [status page](https://status.bitgpt.xyz) to doublecheck whether we're having any downtime.
