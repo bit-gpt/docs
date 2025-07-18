@@ -14,7 +14,6 @@ Changelogs
   
 DEVELOPER RESOURCES
 Get Started
-  - Introduction
   - API keys
   - Authentication
   - Webhooks
@@ -24,12 +23,6 @@ Get Started
   - Idempotent requests
   - Expanding objects
   - Providers and Gateways
-
-Reference (openapi generated)
-  - Payments
-  - Invoices
-  - Products
-  - Files
 
 RECIPES
 Authentication
