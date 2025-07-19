@@ -25,7 +25,7 @@ BitGPT stores the **status code and response body** of the first request associa
 - Prevents **duplicate processing** of resource creation or updates
 - Maintains **data integrity** across retries
 
-This behavior applies even if the first request resulted in a `500` or other server error—ensuring consistency regardless of outcome.
+This behavior applies even if the first request resulted in a `500` or other server error, ensuring consistency regardless of outcome.
 
 <Note>`Idempotency-Key` in `GET` or `DELETE` requests is ignored.</Note>
 

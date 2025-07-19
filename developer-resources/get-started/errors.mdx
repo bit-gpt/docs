@@ -67,10 +67,10 @@ Implement retry logic and respect this header to prevent repeated failures.
 ## Best Practices
 
 - Always check the status and error fields in responses, even for non-200 statuses.
-- Log the `support_id` for every request and surface it in error reports—this helps us assist you faster.
+- Log the `support_id` for every request and surface it in error reports, this helps us assist you faster.
 - Handle `5xx` errors gracefully using retries with exponential backoff.
-- Double-check authentication for `401` and `403` errors—ensure your API key is valid and has the required scopes.
-- Back off properly on `429` rate limit errors—do not hammer the server.
+- Double-check authentication for `401` and `403` errors, ensure your API key is valid and has the required scopes.
+- Back off properly on `429` rate limit errors, —do not hammer the server.
 
 ## Debugging Tips
 

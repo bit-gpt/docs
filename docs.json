@@ -86,6 +86,13 @@
             ]
           },
           {
+            "group": "WEBHOOKS",
+            "pages": [
+              "developer-resources/webhooks/overview",
+              "developer-resources/webhooks/payment-completed"
+            ]
+          },
+          {
             "group": "API REFERENCE",
             "openapi": {
               "source": "developer-resources/reference/openapi.json"
