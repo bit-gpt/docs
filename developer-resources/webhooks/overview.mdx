@@ -13,13 +13,13 @@ BitGPT provides a robust webhook system that enables your systems to react to re
   <Card title="Headers" icon="heading" href="#request-headers">
     HTTP headers included with every webhook request
   </Card>
-  <Card title="Events" icon="list-tree" href="#events" arrow="true">
+  <Card title="Events" icon="list-tree" href="./events" arrow="true">
     List of all supported webhook event types
   </Card>
   <Card title="Request IP" icon="badge-check" href="#ip-whitelisting" arrow="true">
     IP address to whitelist for webhook delivery
   </Card>
-  <Card title="Signature snippets" icon="code" href="#signature-validation-examples" arrow="true">
+  <Card title="Signature snippets" icon="code" href="./validate-signature" arrow="true">
     Code examples to verify webhook authenticity
   </Card>
 </CardGroup>
@@ -44,12 +44,6 @@ You can test webhook deliveries using the built-in [webhook simulator](https://d
   Configure your first webhook to receive real-time events from your store.
 </Card>
 
-## Security & Signature Validation
-
-To verify the authenticity of a webhook, BitGPT signs every request using your **webhook secret** and includes the signature in the `X-Webhook-Signature` header.
-
-This allows your server to validate that the payload wasn’t tampered with.
-
 ## Request Headers
 
 Each webhook request includes these headers:
@@ -59,30 +53,6 @@ Each webhook request includes these headers:
 | `X-Webhook-Signature`	 | HMAC SHA-256 hash of the payload signed with your secret.   |
 | `X-Webhook-Timestamp`	 | UTC timestamp of when the request was sent.                 |
 | `X-Webhook-Event`	     | The event name being triggered (e.g., order:paid).          |
-
-## Events
-
-| Event               | Description                                                                 |
-|---------------------|-----------------------------------------------------------------------------|
-| `api_key.created`   | A new API key was generated.                                                |
-| `api_key.updated`   | An existing API key was modified (e.g., scopes or label).                   |
-| `api_key.deleted`   | An API key was revoked or removed.                                          |
-| `invoice.created`   | An invoice was issued and is awaiting payment.                              |
-| `invoice.completed` | The invoice has been fully paid and marked as completed.                    |
-| `invoice.cancelled` | The invoice was voided or expired before payment.                           |
-| `invoice.updated`   | The invoice was changed (amount, metadata, due date, etc.).                 |
-| `payment.created`   | A new payment attempt was initiated.                                        |
-| `payment.completed` | The payment has been successfully confirmed and processed.                  |
-| `payment.cancelled` | The payment attempt was cancelled or failed.                                |
-| `product.created`   | A new product was added to the catalog.                                     |
-| `product.updated`   | Details of an existing product were modified.                               |
-| `product.deleted`   | A product was removed from the catalog.                                     |
-
-Event types are passed in the `X-Webhook-Event` header and in the event field inside the payload.
-
-<Frame>
-  ![Webhook events](/images/pages/developer-resources/webhook-events.png)
-</Frame>
 
 ## Webhook Logs
 
@@ -116,188 +86,5 @@ Each webhook request is structured as follows:
   "timestamp": "2025-07-19 16:01:24"
 }
 ```
-
-## Signature Validation Examples
-
-<Note>The webhook secret is unique to each organization-webhook pair. You get a webhook secret after creating a webhook endpoint.</Note>
-
-<CodeGroup dropdown>
-```php Webhook.php
-/**
- * @param array<string, string> $headers  // Incoming HTTP headers
- * @param string                $rawBody  // Raw JSON request body
- * @param string                $secret   // Shared secret key
- * @return bool                           // Whether the signature is valid
- */
-function validate_webhook(array $headers, string $rawBody, string $secret): bool {
-    $receivedSignature = $headers['X-Webhook-Signature'] ?? '';
-    $timestamp = $headers['X-Webhook-Timestamp'] ?? '';
-
-    $body = json_decode($rawBody, true);
-
-    $webhookPayload = [
-        "webhook_id" => $body["webhook_id"],
-        "url" => $body["url"],
-        "event" => $body["event"],
-        "resource_id" => $body["resource_id"],
-        "payload" => $body["payload"],
-        "timestamp" => $timestamp
-    ];
-
-    $expectedSignature = hash_hmac(
-        'sha256',
-        json_encode($webhookPayload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
-        $secret
-    );
-
-    return hash_equals($expectedSignature, $receivedSignature);
-}
-```
-
-```javascript Webhook.js
-/**
-
-@param {import("express").Request} req - Express request object
-
-@param {string} secret - Shared secret key
-
-@returns {boolean} Whether the webhook signature is valid
-*/
-
-javascript
-Copy
-Edit
-const crypto = require("crypto");
-
-function validateWebhook(req, secret) {
-  const signature = req.header("X-Webhook-Signature");
-  const timestamp = req.header("X-Webhook-Timestamp");
-
-  const body = req.body;
-
-  const payload = {
-    webhook_id: body.webhook_id,
-    url: body.url,
-    event: body.event,
-    resource_id: body.resource_id,
-    payload: body.payload,
-    timestamp: timestamp
-  };
-
-  const json = JSON.stringify(payload);
-  const expectedSignature = crypto
-    .createHmac("sha256", secret)
-    .update(json)
-    .digest("hex");
-
-  return crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expectedSignature));
-}
-```
-
-```typescript Webhook.ts
-import crypto from "crypto";
-
-/**
- * Webhook payload structure as expected from the sender
- */
-interface WebhookPayload {
-  webhook_id: string;
-  url: string;
-  event: string;
-  resource_id: string;
-  payload: unknown;
-  timestamp: string;
-}
-
-/**
- * Headers relevant to the webhook signature
- */
-interface WebhookHeaders {
-  'x-webhook-signature'?: string;
-  'x-webhook-timestamp'?: string;
-}
-
-/**
- * Validates a webhook signature using HMAC SHA256
- *
- * @param body    - The full parsed JSON request body
- * @param headers - HTTP headers (lowercased keys)
- * @param secret  - Shared secret for HMAC
- * @returns       - true if the signature is valid, false otherwise
- */
-function validateWebhook(
-  body: any,
-  headers: WebhookHeaders,
-  secret: string
-): boolean {
-  const signature = headers["x-webhook-signature"];
-  const timestamp = headers["x-webhook-timestamp"];
-
-  if (!signature || !timestamp) return false;
-
-  const payload: WebhookPayload = {
-    webhook_id: body.webhook_id,
-    url: body.url,
-    event: body.event,
-    resource_id: body.resource_id,
-    payload: body.payload,
-    timestamp: timestamp,
-  };
-
-  const json = JSON.stringify(payload);
-
-  const expectedSignature = crypto
-    .createHmac("sha256", secret)
-    .update(json)
-    .digest("hex");
-
-  return crypto.timingSafeEqual(
-    Buffer.from(signature, "utf-8"),
-    Buffer.from(expectedSignature, "utf-8")
-  );
-}
-```
-
-```python Webhook.py
-import hmac
-import hashlib
-import json
-from typing import Any
-from flask import Request
-
-def validate_webhook(request: Request, secret: str) -> bool:
-  """
-  Validates the webhook signature using HMAC SHA256.
-
-  Args:
-    request (flask.Request): The incoming HTTP request.
-    secret (str): The shared secret.
-
-  Returns:
-    bool: True if the signature is valid, False otherwise.
-  """
-  received_signature: str = request.headers.get("X-Webhook-Signature", "")
-  timestamp: str = request.headers.get("X-Webhook-Timestamp", "")
-
-  body: dict[str, Any] = request.get_json()
-
-  webhook_payload = {
-    "webhook_id": body["webhook_id"],
-    "url": body["url"],
-    "event": body["event"],
-    "resource_id": body["resource_id"],
-    "payload": body["payload"],
-    "timestamp": timestamp
-  }
-
-  json_data: str = json.dumps(webhook_payload, ensure_ascii=False, separators=(',', ':'))
-  expected_signature: str = hmac.new(
-    secret.encode(), json_data.encode(), hashlib.sha256
-  ).hexdigest()
-
-  return hmac.compare_digest(expected_signature, received_signature)
-
-```
-</CodeGroup>
 
 Still have questions? Reach out at [support@bitgpt.xyz](mailto:support@bitgpt.xyz).

@@ -89,7 +89,8 @@
             "group": "WEBHOOKS",
             "pages": [
               "developer-resources/webhooks/overview",
-              "developer-resources/webhooks/payment-completed"
+              "developer-resources/webhooks/events",
+              "developer-resources/webhooks/validate-signature"
             ]
           },
           {
@@ -97,6 +98,12 @@
             "openapi": {
               "source": "developer-resources/reference/openapi.json"
             }
+          },
+          {
+            "group": "WEBHOOK EVENTS",
+            "pages": [
+              "developer-resources/webhooks/events/payment-completed"
+            ]
           }
         ]
       },
