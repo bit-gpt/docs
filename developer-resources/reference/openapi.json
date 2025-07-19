@@ -3224,6 +3224,17 @@
               "2025-07-04 18:10:53"
             ]
           },
+          "metadata": {
+            "type": "object",
+            "description": "Additional metadata for the invoice",
+            "additionalProperties": true,
+            "examples": [
+              {
+                "key": "value",
+                "key2": "value2"
+              }
+            ]
+          },
           "invoices_items": {
             "type": "array",
             "description": "Array of invoice items",
