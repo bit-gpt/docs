@@ -11,10 +11,10 @@ This allows your server to validate that the payload wasn’t tampered with.
 
 <Note>The webhook secret is unique to each organization-webhook pair. You get a webhook secret after creating a webhook endpoint.</Note>
 
-## Signature Validation Examples
+## Signature validation snippets
 
 <CodeGroup dropdown>
-```php Webhook.php
+```php Webhook.php wrap lines expandable
 /**
  * @param array<string, string> $headers  // Incoming HTTP headers
  * @param string                $rawBody  // Raw JSON request body
@@ -22,31 +22,31 @@ This allows your server to validate that the payload wasn’t tampered with.
  * @return bool                           // Whether the signature is valid
  */
 function validate_webhook(array $headers, string $rawBody, string $secret): bool {
-    $receivedSignature = $headers['X-Webhook-Signature'] ?? '';
-    $timestamp = $headers['X-Webhook-Timestamp'] ?? '';
+  $receivedSignature = $headers['X-Webhook-Signature'] ?? '';
+  $timestamp = $headers['X-Webhook-Timestamp'] ?? '';
 
-    $body = json_decode($rawBody, true);
+  $body = json_decode($rawBody, true);
 
-    $webhookPayload = [
-        "webhook_id" => $body["webhook_id"],
-        "url" => $body["url"],
-        "event" => $body["event"],
-        "resource_id" => $body["resource_id"],
-        "payload" => $body["payload"],
-        "timestamp" => $timestamp
-    ];
+  $webhookPayload = [
+    "webhook_id" => $body["webhook_id"],
+    "url" => $body["url"],
+    "event" => $body["event"],
+    "resource_id" => $body["resource_id"],
+    "payload" => $body["payload"],
+    "timestamp" => $timestamp
+  ];
 
-    $expectedSignature = hash_hmac(
-        'sha256',
-        json_encode($webhookPayload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
-        $secret
-    );
+  $expectedSignature = hash_hmac(
+    'sha256',
+    json_encode($webhookPayload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
+    $secret
+  );
 
-    return hash_equals($expectedSignature, $receivedSignature);
+  return hash_equals($expectedSignature, $receivedSignature);
 }
 ```
 
-```javascript Webhook.js
+```javascript Webhook.js wrap lines expandable
 /**
 
 @param {import("express").Request} req - Express request object
@@ -56,9 +56,6 @@ function validate_webhook(array $headers, string $rawBody, string $secret): bool
 @returns {boolean} Whether the webhook signature is valid
 */
 
-javascript
-Copy
-Edit
 const crypto = require("crypto");
 
 function validateWebhook(req, secret) {
@@ -86,7 +83,7 @@ function validateWebhook(req, secret) {
 }
 ```
 
-```typescript Webhook.ts
+```typescript Webhook.ts wrap lines expandable
 import crypto from "crypto";
 
 /**
@@ -150,7 +147,7 @@ function validateWebhook(
 }
 ```
 
-```python Webhook.py
+```python Webhook.py wrap lines expandable
 import hmac
 import hashlib
 import json
@@ -189,5 +186,122 @@ def validate_webhook(request: Request, secret: str) -> bool:
 
   return hmac.compare_digest(expected_signature, received_signature)
 
+```
+
+```java Webhook.java wrap lines expandable
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import java.nio.charset.StandardCharsets;
+import java.util.Map;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+public class WebhookValidator {
+  public static boolean validate(
+    Map<String, Object> body,
+    Map<String, String> headers,
+    String secret
+  ) throws Exception {
+    String signature = headers.get("X-Webhook-Signature");
+    String timestamp = headers.get("X-Webhook-Timestamp");
+
+    Map<String, Object> payload = Map.of(
+      "webhook_id", body.get("webhook_id"),
+      "url", body.get("url"),
+      "event", body.get("event"),
+      "resource_id", body.get("resource_id"),
+      "payload", body.get("payload"),
+      "timestamp", timestamp
+    );
+
+    ObjectMapper mapper = new ObjectMapper();
+    String json = mapper.writeValueAsString(payload);
+
+    Mac hmac = Mac.getInstance("HmacSHA256");
+    hmac.init(new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), "HmacSHA256"));
+    byte[] hash = hmac.doFinal(json.getBytes(StandardCharsets.UTF_8));
+
+    StringBuilder hex = new StringBuilder();
+    for (byte b : hash) {
+      hex.append(String.format("%02x", b));
+    }
+
+    return hex.toString().equals(signature);
+  }
+}
+```
+
+```go Webhook.go wrap lines expandable
+package main
+
+import (
+  "crypto/hmac"
+  "crypto/sha256"
+  "encoding/hex"
+  "encoding/json"
+  "net/http"
+  "io"
+)
+
+func validateWebhook(r *http.Request, secret string) bool {
+  signature := r.Header.Get("X-Webhook-Signature")
+  timestamp := r.Header.Get("X-Webhook-Timestamp")
+
+  var body map[string]interface{}
+  raw, _ := io.ReadAll(r.Body)
+  json.Unmarshal(raw, &body)
+
+  payload := map[string]interface{}{
+    "webhook_id":  body["webhook_id"],
+    "url":         body["url"],
+    "event":       body["event"],
+    "resource_id": body["resource_id"],
+    "payload":     body["payload"],
+    "timestamp":   timestamp,
+  }
+
+  payloadBytes, _ := json.Marshal(payload)
+
+  mac := hmac.New(sha256.New, []byte(secret))
+  mac.Write(payloadBytes)
+  expected := hex.EncodeToString(mac.Sum(nil))
+
+  return hmac.Equal([]byte(expected), []byte(signature))
+}
+```
+
+```rust Webhook.rs wrap lines expandable
+use std::collections::HashMap;
+use hmac::{Hmac, Mac};
+use sha2::Sha256;
+use serde_json::json;
+
+type HmacSha256 = Hmac<Sha256>;
+
+pub fn validate_webhook(
+  body: &HashMap<String, serde_json::Value>,
+  headers: &HashMap<String, String>,
+  secret: &str,
+) -> bool {
+  let signature = headers.get("x-webhook-signature").unwrap_or(&"".to_string());
+  let timestamp = headers.get("x-webhook-timestamp").unwrap_or(&"".to_string());
+
+  let payload = json!({
+    "webhook_id": body.get("webhook_id"),
+    "url": body.get("url"),
+    "event": body.get("event"),
+    "resource_id": body.get("resource_id"),
+    "payload": body.get("payload"),
+    "timestamp": timestamp
+  });
+
+  let payload_str = payload.to_string();
+
+  let mut mac = HmacSha256::new_from_slice(secret.as_bytes()).expect("HMAC init failed");
+  mac.update(payload_str.as_bytes());
+
+  let expected_signature = hex::encode(mac.finalize().into_bytes());
+
+  expected_signature == *signature
+}
 ```
 </CodeGroup>

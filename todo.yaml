@@ -17,11 +17,7 @@ Changelogs
 --------------------------------
 
 RECIPES
-Authentication
-  - Send an API request
 Payments
-  - Accept a payment
-  - Render a checkout widget
   - Providers (get provider -> crypto network blockchain etc)
 Webhooks
   - Handle a webhook
