@@ -108,7 +108,42 @@
         ]
       },
       {
-        "tab": "Recipes"
+        "tab": "Recipes",
+        "groups": [
+          {
+            "group": "GET STARTED",
+            "pages": [
+              "recipes/overview"
+            ]
+          },
+          {
+            "group": "RECIPES",
+            "pages": [
+              {
+                "group": "Authentication",
+                "icon": "shield",
+                "pages": [
+                  "recipes/api-request"
+                ]
+              },
+              {
+                "group": "Payments",
+                "icon": "credit-card",
+                "pages": [
+                  "recipes/accept-payment",
+                  "recipes/handle-providers"
+                ]
+              },
+              {
+                "group": "Webhooks",
+                "icon": "webhook",
+                "pages": [
+                  "recipes/handle-webhook"
+                ]
+              }
+            ]
+          }
+        ]
       },
       {
         "tab": "HTTP 402"
