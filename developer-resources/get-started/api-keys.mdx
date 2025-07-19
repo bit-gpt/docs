@@ -44,13 +44,15 @@ To enhance security, API keys can be **restricted to specific IP addresses or su
 Example entries:
 - `192.168.1.10`
 - `2001:0db8::/32`
-- `10.0.0.0/8`
+- `203.0.0.0/8`
 
 <Info>Tip: Use IP allowlists to lock down critical integrations (e.g., production webhooks).</Info>
 
 ## Scoped Permissions
 
 Each API key can be limited to a specific set of **scopes**, defining what parts of the API it can access.
+
+You'll be prompted to set these scopes when creating an API Key in the dashboard, if none are specified the API Key will have full permissions.
 
 | Scope | Description |
 |-------|-------------|
