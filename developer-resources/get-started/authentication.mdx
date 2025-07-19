@@ -21,16 +21,16 @@ Authorization: Bearer `YOUR_API_KEY`
 
 Requests **must** be made over **HTTPS**.
 
-## Example: `/health` Endpoint
+## Example: `/auth/debug_token` Endpoint
 
-Use the `/health` endpoint to check that the BitGPT API is online
+Use the `/auth/debug_token` endpoint to debug your authenticated request
 
 <CodeGroup dropdown>
 
 ```javascript Example.js
 const fetch = require('node-fetch');
 
-fetch('https://api.bitgpt.xyz/health', {
+fetch('https://api.bitgpt.xyz/auth/debug_token', {
   method: 'GET',
   headers: {
     'Authorization': 'Bearer YOUR_API_KEY'
@@ -43,7 +43,7 @@ fetch('https://api.bitgpt.xyz/health', {
 ```php Example.php
 <?php
 
-$ch = curl_init('https://api.bitgpt.xyz/health');
+$ch = curl_init('https://api.bitgpt.xyz/auth/debug_token');
 curl_setopt($ch, CURLOPT_HTTPHEADER, [
   'Authorization: Bearer YOUR_API_KEY'
 ]);
@@ -62,7 +62,7 @@ headers = {
   'Authorization': 'Bearer YOUR_API_KEY'
 }
 
-response = requests.get('https://api.bitgpt.xyz/health', headers=headers)
+response = requests.get('https://api.bitgpt.xyz/auth/debug_token', headers=headers)
 print(response.json())
 ```
 
@@ -72,9 +72,9 @@ import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
 
-public class HealthCheck {
+public class AuthCheck {
   public static void main(String[] args) throws Exception {
-    URL url = new URL("https://api.bitgpt.xyz/health");
+    URL url = new URL("https://api.bitgpt.xyz/auth/debug_token");
     HttpURLConnection con = (HttpURLConnection) url.openConnection();
     con.setRequestMethod("GET");
     con.setRequestProperty("Authorization", "Bearer YOUR_API_KEY");

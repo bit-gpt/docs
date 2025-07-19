@@ -1030,6 +1030,64 @@
   },
   "components": {
     "schemas": {
+      "currency": {
+        "type": "string",
+        "enum": [
+          "BITCOIN",
+          "ETHEREUM",
+          "USDT",
+          "USDC",
+          "USDC_NATIVE",
+          "SOLANA",
+          "BINANCE_COIN",
+          "RIPPLE",
+          "POLYGON",
+          "TRON",
+          "LITECOIN",
+          "BITCOIN_CASH",
+          "DOGECOIN",
+          "USD",
+          "EUR",
+          "CHF",
+          "GBP",
+          "AUD",
+          "JPY",
+          "CNY",
+          "CAD",
+          "HKD",
+          "SGD",
+          "SEK",
+          "KRW",
+          "NOK",
+          "NZD",
+          "INR",
+          "MXN",
+          "TWD",
+          "ZAR",
+          "BRL",
+          "DKK",
+          "PLN",
+          "THB",
+          "ILS",
+          "IDR",
+          "CZK",
+          "AED",
+          "TRY",
+          "HUF",
+          "CLP",
+          "SAR",
+          "PHP",
+          "MYR",
+          "COP",
+          "RUB",
+          "RON",
+          "PEN"
+        ],
+        "examples": [
+          "GBP",
+          "BITCOIN"
+        ]
+      },
       "200": {
         "type": "object",
         "properties": {
@@ -1122,6 +1180,23 @@
           "data",
           "message",
           "env"
+        ],
+        "examples": [
+          {
+            "status": 200,
+            "data": null,
+            "message": "Resource created successfully",
+            "env": "production"
+          },
+          {
+            "status": 200,
+            "data": {
+              "id": "123",
+              "name": "John Doe"
+            },
+            "message": null,
+            "env": "production"
+          }
         ]
       },
       "developersWebhook": {

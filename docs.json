@@ -89,20 +89,99 @@
             "group": "WEBHOOKS",
             "pages": [
               "developer-resources/webhooks/overview",
+              "developer-resources/webhooks/validate-signature",
               "developer-resources/webhooks/events",
-              "developer-resources/webhooks/validate-signature"
+              {
+                "group": "Payloads",
+                "icon": "brackets-curly",
+                "pages": [
+                  {
+                    "group": "Invoices",
+                    "icon": "receipt",
+                    "pages": [
+                      "developer-resources/webhooks/events/payment-completed"
+                    ]
+                  }
+                ]
+              }
             ]
           },
           {
             "group": "API REFERENCE",
-            "openapi": {
-              "source": "developer-resources/reference/openapi.json"
-            }
-          },
-          {
-            "group": "WEBHOOK EVENTS",
             "pages": [
-              "developer-resources/webhooks/events/payment-completed"
+              {
+                "group": "Schemas",
+                "icon": "brackets-curly",
+                "pages": [
+                  "developer-resources/schemas/response-200",
+                  "developer-resources/schemas/currency",
+                  "developer-resources/schemas/provider",
+                  "developer-resources/schemas/invoice",
+                  "developer-resources/schemas/file",
+                  "developer-resources/schemas/product",
+                  "developer-resources/schemas/organization",
+                  "developer-resources/schemas/api-key",
+                  "developer-resources/schemas/webhook"
+                ]
+              },
+              {
+                "group": "API Keys",
+                "icon": "key",
+                "pages": [
+                  "developer-resources/reference/api-keys/get-api-key-analytics",
+                  "developer-resources/reference/api-keys/list-api-key-scopes",
+                  "developer-resources/reference/api-keys/list-api-keys"
+                ]
+              },
+              {
+                "group": "Files",
+                "icon": "file",
+                "pages": [
+                  "developer-resources/reference/files/upload-a-file",
+                  "developer-resources/reference/files/get-file-details",
+                  "developer-resources/reference/files/list-files",
+                  "developer-resources/reference/files/delete-file"
+                ]
+              },
+              {
+                "group": "Payments and Invoices",
+                "icon": "receipt",
+                "pages": [
+                  "developer-resources/reference/payments/create-an-invoice",
+                  "developer-resources/reference/payments/get-invoice-details",
+                  "developer-resources/reference/payments/get-invoice-short-state",
+                  "developer-resources/reference/payments/get-invoice-providers",
+                  "developer-resources/reference/payments/list-invoices",
+                  "developer-resources/reference/payments/quote-payment",
+                  "developer-resources/reference/payments/validate-invoice-data"
+                ]
+              },
+              {
+                "group": "Products",
+                "icon": "conveyor-belt-arm",
+                "pages": [
+                  "developer-resources/reference/products/create-a-new-product",
+                  "developer-resources/reference/products/get-a-product",
+                  "developer-resources/reference/products/list-products",
+                  "developer-resources/reference/products/update-a-product"
+                ]
+              },
+              {
+                "group": "Webhooks",
+                "icon": "webhook",
+                "pages": [
+                  "developer-resources/reference/webhooks/create-a-new-webhook",
+                  "developer-resources/reference/webhooks/get-a-webhook",
+                  "developer-resources/reference/webhooks/get-webhook-analytics",
+                  "developer-resources/reference/webhooks/get-webhook-analytics-by-id",
+                  "developer-resources/reference/webhooks/get-webhook-events",
+                  "developer-resources/reference/webhooks/list-webhooks",
+                  "developer-resources/reference/webhooks/list-webhook-queue-items",
+                  "developer-resources/reference/webhooks/retry-a-webhook-queue-item",
+                  "developer-resources/reference/webhooks/update-a-webhook",
+                  "developer-resources/reference/webhooks/delete-a-webhook"
+                ]
+              }
             ]
           }
         ]

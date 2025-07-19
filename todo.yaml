@@ -2,6 +2,8 @@ MAIN (hidden)
 Home
   - Landing
 
+--------------------------------
+
 GET STARTED
 Set Up
   - Enabling Providers
@@ -11,6 +13,8 @@ Changelogs
   - Features
   - Website
   - API
+
+--------------------------------
 
 RECIPES
 Authentication
@@ -22,6 +26,8 @@ Payments
 Webhooks
   - Handle a webhook
 
+--------------------------------
+
 HTTP 402
 Get Started
   - Core concepts (glossary)
@@ -32,3 +38,10 @@ Get Started
 Facilitator
   - Quickstart
   - API
+
+RPC Proxy
+  - Quickstart
+
+--------------------------------
+
+- full list of webhook event payloads in WEBHOOK EVENTS
