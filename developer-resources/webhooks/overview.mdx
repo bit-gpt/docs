@@ -26,6 +26,10 @@ BitGPT provides a robust webhook system that enables your systems to react to re
 
 ## Getting Started
 
+<Frame>
+  ![Webhook dash](/images/pages/developer-resources/webhook-dash.png)
+</Frame>
+
 To start receiving webhooks, create a new webhook endpoint from your [BitGPT Dashboard](https://dash.bitgpt.xyz/developers/webhooks).
 
 <Info>HTTP URLs are not supported — you must use HTTPS.</Info>
@@ -76,6 +80,10 @@ Each webhook request includes these headers:
 
 Event types are passed in the `X-Webhook-Event` header and in the event field inside the payload.
 
+<Frame>
+  ![Webhook events](/images/pages/developer-resources/webhook-events.png)
+</Frame>
+
 ## Webhook Logs
 
 Each attempt to send a webhook is recorded in your webhook logs. Logs include timestamps, request bodies, response status codes, and potential error traces.
@@ -83,6 +91,10 @@ Each attempt to send a webhook is recorded in your webhook logs. Logs include ti
 Before the delivery completes, the `response_status` will be `NULL`, indicating that it's still pending.
 
 <Warning>Webhook logs are retained for up to 30 days only.</Warning>
+
+<Frame>
+  ![Webhook queue](/images/pages/developer-resources/webhook-queue.png)
+</Frame>
 
 ## IP Whitelisting
 
