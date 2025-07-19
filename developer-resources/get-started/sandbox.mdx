@@ -1,0 +1,61 @@
+---
+title: "Sandbox"
+sidebarTitle: "Sandbox"
+description: "Learn about the upcoming BitGPT Sandbox environment for safe testing and integration."
+icon: "flask-vial"
+---
+
+<Warning>The Sandbox is not yet available, we're working on it. If you'd like to join the beta, get in touch with us at `hello@bitgpt.xyz`</Warning>
+
+The BitGPT **Sandbox** is a fully isolated testing environment that allows organizations to experiment with the API, integrations, and workflows without affecting live data or production systems.
+
+<Frame>
+  ![Test mode dashboard](/images/pages/developer-resources/test-mode.png)
+</Frame>
+
+## Current Status
+
+We’re actively working on it, and once released, it will be a **1:1 clone** of the production environment.
+
+This means:
+
+- Identical API behavior and structure
+- Fully separate infrastructure
+- Safe to test everything—from authentication to payment creation
+
+## How It Will Work
+
+<img 
+  src="/images/pages/developer-resources/test-mode-toggle.png"
+  alt="Test mode toggle"
+  height="100"
+/>
+
+When released, you’ll be able to **access the Sandbox directly from your dashboard**:
+
+- A toggle will appear at the top of your screen
+- Switching it **enables Sandbox mode**
+- The interface will **turn orange** to indicate you are working in the test environment
+
+> All actions and data in the Sandbox are isolated from your production account.
+
+## What You'll Be Able to Test
+
+Once available, the Sandbox will support:
+
+- Creating and managing test API keys
+- Simulating cryptocurrency and fiat transactions
+- Testing webhooks and real-time callbacks
+- Managing products, licensing, billing flows, and more
+
+**Certain features, such as the non-custodial wallet, will not be available. In those cases, you'll see a notice similar to this**:
+
+<img 
+  src="/images/pages/developer-resources/feature-not-available.png" 
+  alt="Test mode feature not available"
+  height="100"
+/>
+
+## API Usage in Sandbox
+
+The API base URL for the Sandbox will stay the same, in order to send requests to the sandbox environment you'll have to pass the `X-Test-Mode` header as `true`

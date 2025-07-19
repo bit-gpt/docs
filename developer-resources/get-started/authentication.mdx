@@ -1,0 +1,96 @@
+---
+title: "Authentication"
+sidebarTitle: "Authentication"
+description: "Learn how to authenticate with the BitGPT API using API keys and the correct headers."
+icon: "lock"
+---
+
+To interact with the BitGPT API, you must authenticate each request using an API key. This ensures all requests are securely linked to your organization.
+
+## API base URL
+
+All requests must be sent to `https://api.bitgpt.xyz`
+
+## Required headers
+
+You must include your API key in the `Authorization` header of every request:
+
+Authorization: `YOUR_API_KEY`
+or
+Authorization: Bearer `YOUR_API_KEY`
+
+Requests **must** be made over **HTTPS**.
+
+## Example: `/health` Endpoint
+
+Use the `/health` endpoint to check that the BitGPT API is online
+
+<CodeGroup dropdown>
+
+```javascript Example.js
+const fetch = require('node-fetch');
+
+fetch('https://api.bitgpt.xyz/health', {
+  method: 'GET',
+  headers: {
+    'Authorization': 'Bearer YOUR_API_KEY'
+  }
+})
+.then(res => res.json())
+.then(data => console.log(data));
+```
+
+```php Example.php
+<?php
+
+$ch = curl_init('https://api.bitgpt.xyz/health');
+curl_setopt($ch, CURLOPT_HTTPHEADER, [
+  'Authorization: Bearer YOUR_API_KEY'
+]);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+$response = curl_exec($ch);
+curl_close($ch);
+echo $response;
+
+?>
+```
+
+```python Example.py
+import requests
+
+headers = {
+  'Authorization': 'Bearer YOUR_API_KEY'
+}
+
+response = requests.get('https://api.bitgpt.xyz/health', headers=headers)
+print(response.json())
+```
+
+```java Example.java
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+
+public class HealthCheck {
+  public static void main(String[] args) throws Exception {
+    URL url = new URL("https://api.bitgpt.xyz/health");
+    HttpURLConnection con = (HttpURLConnection) url.openConnection();
+    con.setRequestMethod("GET");
+    con.setRequestProperty("Authorization", "Bearer YOUR_API_KEY");
+
+    BufferedReader in = new BufferedReader(new InputStreamReader(con.getInputStream()));
+    String inputLine;
+    StringBuffer content = new StringBuffer();
+
+    while ((inputLine = in.readLine()) != null) {
+      content.append(inputLine);
+    }
+    in.close();
+
+    System.out.println(content.toString());
+  }
+}
+```
+
+</CodeGroup>

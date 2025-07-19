@@ -74,7 +74,15 @@
           {
             "group": "GET STARTED",
             "pages": [
-              "developer-resources/get-started/introduction"
+              "developer-resources/get-started/introduction",
+              "developer-resources/get-started/api-keys",
+              "developer-resources/get-started/authentication",
+              "developer-resources/get-started/sandbox",
+              "developer-resources/get-started/errors",
+              "developer-resources/get-started/rate-limits",
+              "developer-resources/get-started/idempotency",
+              "developer-resources/get-started/expanding-objects",
+              "developer-resources/get-started/providers-gateways"
             ]
           },
           {
