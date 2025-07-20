@@ -188,13 +188,8 @@
       },
       {
         "tab": "Recipes",
-        "groups": [
-          {
-            "group": "GET STARTED",
-            "pages": [
-              "recipes/overview"
-            ]
-          },
+        "pages": [
+          "recipes/overview",
           {
             "group": "RECIPES",
             "pages": [
@@ -225,7 +220,15 @@
         ]
       },
       {
-        "tab": "HTTP 402"
+        "tab": "HTTP 402",
+        "pages": [
+          "h402/introduction",
+          "h402/core",
+          "h402/quickstart",
+          "h402/examples",
+          "h402/facilitator-api",
+          "h402/faq"
+        ]
       }
     ]
   },
