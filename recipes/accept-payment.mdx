@@ -11,22 +11,17 @@ sidebarTitle: "Accept a payment"
   <Step title="Create a payment" icon="receipt">
     Use this simple payment intent payload to create a payment for any arbitrary amount.
 
-    You can check the available currencies [here](/developer-resources/schemas/currency).
-
-    ```json
-    {
-      "customer_email": "example@gmail.com",
-      "items": [
-        {
-          "type": "PAYMENT_INTENT",
-          "currency": "GBP",
-          "price": "10"
-        }
-      ]
-    }
-    ```
-
-    Learn about idempotency [here](/developer-resources/get-started/idempotency).
+    <CardGroup cols={3}>
+      <Card title="Currencies" icon="dollar-sign" href="/developer-resources/schemas/currency" arrow="true">
+        List all available currencies.
+      </Card>
+      <Card title="Idempotency" icon="fingerprint" href="/developer-resources/get-started/idempotency" arrow="true">
+        Learn about idempotency.
+      </Card>
+      <Card title="Payment schema" icon="brackets-curly" href="/developer-resources/reference/payments/create-an-invoice" arrow="true">
+        See the payment creation schema.
+      </Card>
+    </CardGroup>
 
     <CodeGroup dropdown>
       ```bash cURL wrap lines expandable
@@ -42,7 +37,11 @@ sidebarTitle: "Accept a payment"
               "currency": "GBP",
               "price": "10"
             }
-          ]
+          ],
+          "metadata": {
+            "any_custom_key_1": "any_custom_value_1",
+            "any_custom_key_2": "any_custom_value_2"
+          }
         }'
       ```
       
@@ -67,7 +66,11 @@ sidebarTitle: "Accept a payment"
               currency: "GBP",
               price: "10"
             }
-          ]
+          ],
+          metadata: {
+            any_custom_key_1: "any_custom_value_1",
+            any_custom_key_2: "any_custom_value_2"
+          }
         })
       })
       .then(res => res.json())
@@ -86,7 +89,11 @@ sidebarTitle: "Accept a payment"
             currency: "GBP",
             price: "10"
           }
-        ]
+        ],
+        metadata: {
+          any_custom_key_1: "any_custom_value_1",
+          any_custom_key_2: "any_custom_value_2"
+        }
       };
 
       async function createInvoice() {
@@ -118,6 +125,10 @@ sidebarTitle: "Accept a payment"
             "currency" => "GBP",
             "price" => "10"
           ]
+        ],
+        "metadata" => [
+          "any_custom_key_1" => "any_custom_value_1",
+          "any_custom_key_2" => "any_custom_value_2"
         ]
       ]);
 
@@ -151,7 +162,11 @@ sidebarTitle: "Accept a payment"
             "currency": "GBP",
             "price": "10"
           }
-        ]
+        ],
+        "metadata": {
+          "any_custom_key_1": "any_custom_value_1",
+          "any_custom_key_2": "any_custom_value_2"
+        }
       }
 
       headers = {
@@ -189,7 +204,11 @@ sidebarTitle: "Accept a payment"
                   "currency": "GBP",
                   "price": "10"
                 }
-              ]
+              ],
+              "metadata": {
+                "any_custom_key_1": "any_custom_value_1",
+                "any_custom_key_2": "any_custom_value_2"
+              }
             }
           """;
 
@@ -235,7 +254,11 @@ sidebarTitle: "Accept a payment"
               "currency": "GBP",
               "price": "10"
             }
-          ]
+          ],
+          "metadata": {
+            "any_custom_key_1": "any_custom_value_1",
+            "any_custom_key_2": "any_custom_value_2"
+          }
         }`)
 
         req, err := http.NewRequest("POST", "https://api.bitgpt.xyz/invoices", bytes.NewBuffer(jsonStr))
@@ -275,7 +298,11 @@ sidebarTitle: "Accept a payment"
                       "currency": "GBP",
                       "price": "10"
                   }
-              ]
+              ],
+              "metadata": {
+                  "any_custom_key_1": "any_custom_value_1",
+                  "any_custom_key_2": "any_custom_value_2"
+              }
           });
 
           let idempotency_key = Uuid::new_v4().to_string();
