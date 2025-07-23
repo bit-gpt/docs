@@ -23,6 +23,27 @@ sidebarTitle: "Accept a payment"
       </Card>
     </CardGroup>
 
+    Example payload used; metadata can be changed (or removed) to any key-value items of your choice.
+
+    ```json
+    POST https://api.bitgpt.xyz/invoices
+
+    {
+      customer_email: "example@gmail.com",
+      items: [
+        {
+          type: "PAYMENT_INTENT",
+          currency: "GBP",
+          price: "10"
+        }
+      ],
+      metadata: {
+        any_custom_key_1: "any_custom_value_1",
+        any_custom_key_2: "any_custom_value_2"
+      }
+    }
+    ```
+
     <CodeGroup dropdown>
       ```bash cURL wrap lines expandable
       curl -X POST https://api.bitgpt.xyz/invoices \

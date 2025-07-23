@@ -4,11 +4,11 @@ sidebarTitle: "Validate signature"
 description: "Subscribe to real-time event notifications from BitGPT using Webhooks."
 ---
 
-To verify the authenticity of a webhook, BitGPT signs every request using your **webhook secret** and includes the signature in the `X-Webhook-Signature` header.
+To ensure the authenticity of a webhook, BitGPT signs each request with your **webhook secret** and places the signature in the `X-Webhook-Signature` header. This enables your server to confirm that the payload has not been altered and originates from a trusted source.
 
-This allows your server to validate that the payload wasn’t tampered with.
-
-<Note>The webhook secret is unique to each organization-webhook pair. You get a webhook secret after creating a webhook endpoint.</Note>
+<Card title="Create a Webhook endpoint" icon="webhook" href="/recipes/api-request" arrow="true">
+  The webhook secret is unique to each organization-webhook endpoint pair. You get a webhook secret after creating a webhook endpoint.
+</Card>
 
 ## Signature validation snippets
 
