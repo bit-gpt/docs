@@ -14,7 +14,7 @@ This allows your server to validate that the payload wasn’t tampered with.
 ## Signature validation snippets
 
 <CodeGroup dropdown>
-```php Webhook.php wrap lines expandable
+```php Webhook.php wrap lines 
 /**
  * @param array<string, string> $headers  // Incoming HTTP headers
  * @param string                $rawBody  // Raw JSON request body
@@ -46,7 +46,7 @@ function validate_webhook(array $headers, string $rawBody, string $secret): bool
 }
 ```
 
-```javascript Webhook.js wrap lines expandable
+```javascript Webhook.js wrap lines 
 /**
 
 @param {import("express").Request} req - Express request object
@@ -83,7 +83,7 @@ function validateWebhook(req, secret) {
 }
 ```
 
-```typescript Webhook.ts wrap lines expandable
+```typescript Webhook.ts wrap lines 
 import crypto from "crypto";
 
 /**
@@ -147,7 +147,7 @@ function validateWebhook(
 }
 ```
 
-```python Webhook.py wrap lines expandable
+```python Webhook.py wrap lines 
 import hmac
 import hashlib
 import json
@@ -188,7 +188,7 @@ def validate_webhook(request: Request, secret: str) -> bool:
 
 ```
 
-```java Webhook.java wrap lines expandable
+```java Webhook.java wrap lines 
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
@@ -230,7 +230,7 @@ public class WebhookValidator {
 }
 ```
 
-```go Webhook.go wrap lines expandable
+```go Webhook.go wrap lines 
 package main
 
 import (
@@ -269,7 +269,7 @@ func validateWebhook(r *http.Request, secret string) bool {
 }
 ```
 
-```rust Webhook.rs wrap lines expandable
+```rust Webhook.rs wrap lines 
 use std::collections::HashMap;
 use hmac::{Hmac, Mac};
 use sha2::Sha256;

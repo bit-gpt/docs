@@ -3,12 +3,12 @@ title: "Handle a Webhook request"
 sidebarTitle: "Handle a Webhook request"
 ---
 
-<Card title="Validate signature function" icon="code" href="/developer-resources/webhooks/validate-signature" arrow="true">
+<Card title="Validate signature function" icon="code" href="/recipes/handle-webhook" arrow="true">
   Take the validate signature snippet from our webhook example, it'll be used below.
 </Card>
 
 <CodeGroup dropdown>
-```php Webhook.php wrap lines expandable
+```php Webhook.php wrap lines 
 $rawBody = file_get_contents("php://input");
 $headers = getallheaders();
 $secret = 'your-webhook-secret';
@@ -35,7 +35,7 @@ http_response_code(200);
 echo "OK";
 ```
 
-```javascript Webhook.js wrap lines expandable
+```javascript Webhook.js wrap lines 
 const express = require('express');
 const bodyParser = require('body-parser');
 const app = express();
@@ -63,7 +63,7 @@ app.post('/webhook', (req, res) => {
 });
 ```
 
-```typescript Webhook.ts wrap lines expandable
+```typescript Webhook.ts wrap lines 
 import express, { Request, Response } from 'express';
 import { validateWebhook } from './validateWebhook'; // your function
 const app = express();
@@ -90,7 +90,7 @@ app.post("/webhook", (req: Request, res: Response) => {
 });
 ```
 
-```python Webhook.py wrap lines expandable
+```python Webhook.py wrap lines 
 from flask import Flask, request, jsonify
 app = Flask(__name__)
 secret = "your-webhook-secret"
@@ -113,7 +113,7 @@ def webhook():
   return "OK", 200
 ```
 
-```python Webhook.go wrap lines expandable
+```python Webhook.go wrap lines 
 package main
 
 import (
@@ -151,7 +151,7 @@ func webhookHandler(w http.ResponseWriter, r *http.Request) {
 }
 ```
 
-```java Webhook.java wrap lines expandable
+```java Webhook.java wrap lines 
 import javax.servlet.http.*;
 import java.io.*;
 import java.util.Map;
@@ -194,7 +194,7 @@ public class WebhookServlet extends HttpServlet {
 }
 ```
 
-```rust Webhook.rs wrap lines expandable
+```rust Webhook.rs wrap lines 
 use actix_web::{post, web, HttpRequest, HttpResponse};
 use std::collections::HashMap;
 

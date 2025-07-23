@@ -89,7 +89,6 @@
             "group": "WEBHOOKS",
             "pages": [
               "developer-resources/webhooks/overview",
-              "developer-resources/webhooks/validate-signature",
               "developer-resources/webhooks/events",
               {
                 "group": "Payloads",
@@ -212,6 +211,7 @@
                 "group": "Webhooks",
                 "icon": "webhook",
                 "pages": [
+                  "recipes/validate-signature",
                   "recipes/handle-webhook"
                 ]
               }
