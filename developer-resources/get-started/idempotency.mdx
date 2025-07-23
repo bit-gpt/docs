@@ -74,7 +74,7 @@ Idempotency is recommended for any request where duplication would have negative
 
 | Header | Required | Description |
 |--------|----------|-------------|
-| `Idempotency-Key` | Optional (but recommended for all POST/PUT requests) | Ensures that a given operation is only performed once, even if retried |
+| `Idempotency-Key` | Optional (but recommended for all `POST`/`PUT`/`PATCH` requests) | Ensures that a given operation is only performed once, even if retried |
 
 BitGPT’s idempotency layer **does not cache invalid requests** — if a request fails validation or is rejected before execution, the key will not be stored. You are free to retry those requests.
 
