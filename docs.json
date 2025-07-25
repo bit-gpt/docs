@@ -82,7 +82,8 @@
               "developer-resources/get-started/rate-limits",
               "developer-resources/get-started/idempotency",
               "developer-resources/get-started/expanding-objects",
-              "developer-resources/get-started/providers-gateways"
+              "developer-resources/get-started/providers-gateways",
+              "developer-resources/get-started/metadata"
             ]
           },
           {
