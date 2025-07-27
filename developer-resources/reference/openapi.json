@@ -3185,7 +3185,9 @@
               "PENDING",
               "COMPLETED",
               "VOIDED",
-              "PROCESSING"
+              "PROCESSING",
+              "WAITING_FOR_CONFIRMATIONS",
+              "PARTIALLY_PAID"
             ],
             "examples": [
               "PENDING"
