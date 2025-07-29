@@ -14,7 +14,7 @@ curl -X GET https://api.bitgpt.xyz/auth/debug_token \
   -H "Authorization: Bearer YOUR_API_KEY"
 ```
 
-```javascript Example.js lines wrap expandable
+```javascript Example.js lines wrap
 const fetch = require('node-fetch');
 
 fetch('https://api.bitgpt.xyz/auth/debug_token', {
@@ -27,7 +27,7 @@ fetch('https://api.bitgpt.xyz/auth/debug_token', {
 .then(data => console.log(data));
 ```
 
-```php Example.php lines wrap expandable
+```php Example.php lines wrap
 <?php
 
 $ch = curl_init('https://api.bitgpt.xyz/auth/debug_token');
@@ -42,7 +42,7 @@ echo $response;
 ?>
 ```
 
-```python Example.py lines wrap expandable
+```python Example.py lines wrap
 import requests
 
 headers = {
@@ -53,7 +53,7 @@ response = requests.get('https://api.bitgpt.xyz/auth/debug_token', headers=heade
 print(response.json())
 ```
 
-```java Example.java lines wrap expandable
+```java Example.java lines wrap
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
@@ -80,7 +80,7 @@ public class AuthCheck {
 }
 ```
 
-```typescript Example.ts wrap lines expandable
+```typescript Example.ts wrap lines
 import fetch from 'node-fetch';
 
 async function checkAuth() {
@@ -98,7 +98,7 @@ async function checkAuth() {
 checkAuth();
 ```
 
-```go Example.go wrap lines expandable
+```go Example.go wrap lines
 package main
 
 import (
@@ -123,7 +123,7 @@ func main() {
 }
 ```
 
-```rust Example.rs wrap lines expandable
+```rust Example.rs wrap lines
 use reqwest::blocking::Client;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
