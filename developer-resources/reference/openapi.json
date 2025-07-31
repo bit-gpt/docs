@@ -3282,6 +3282,32 @@
               "2025-07-04 18:10:53"
             ]
           },
+          "customer_email": {
+            "type": "string",
+            "format": "email",
+            "description": "Customer email address for the invoice",
+            "examples": [
+              "customer@example.com"
+            ]
+          },
+          "metadata": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Additional metadata for the invoice"
+          },
+          "redirect_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri",
+            "description": "URL to redirect to after payment completion",
+            "examples": [
+              "https://example.com/success"
+            ]
+          },
           "items": {
             "type": "array",
             "description": "Array of invoice items",
@@ -4189,6 +4215,11 @@
             "type": "object",
             "description": "Additional metadata for the invoice",
             "additionalProperties": true
+          },
+          "redirect_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL to redirect to after payment completion"
           }
         },
         "required": [
@@ -4206,6 +4237,7 @@
               "e": "f",
               "i": "j"
             },
+            "redirect_url": "https://example.com/success",
             "items": [
               {
                 "type": "PAYMENT_INTENT",
