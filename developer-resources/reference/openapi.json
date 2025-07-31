@@ -28,11 +28,13 @@
         "description": "Create a new webhook for the organization",
         "operationId": "createWebhook",
         "tags": [
-          "Webhooks"
+          "Webhooks",
+          "dev-api"
         ],
         "security": [
           {
-            "BearerAuth": []
+            "BearerAuth": [],
+            "ApiKeyAuth": []
           }
         ],
         "requestBody": {
@@ -58,11 +60,13 @@
         "description": "List all webhooks for the organization",
         "operationId": "listWebhooks",
         "tags": [
-          "Webhooks"
+          "Webhooks",
+          "dev-api"
         ],
         "security": [
           {
-            "BearerAuth": []
+            "BearerAuth": [],
+            "ApiKeyAuth": []
           }
         ],
         "responses": {
@@ -84,11 +88,13 @@
         "description": "Get a specific webhook by ID",
         "operationId": "getWebhook",
         "tags": [
-          "Webhooks"
+          "Webhooks",
+          "dev-api"
         ],
         "security": [
           {
-            "BearerAuth": []
+            "BearerAuth": [],
+            "ApiKeyAuth": []
           }
         ],
         "parameters": [
@@ -122,11 +128,13 @@
         "description": "Update a specific webhook by ID",
         "operationId": "updateWebhook",
         "tags": [
-          "Webhooks"
+          "Webhooks",
+          "dev-api"
         ],
         "security": [
           {
-            "BearerAuth": []
+            "BearerAuth": [],
+            "ApiKeyAuth": []
           }
         ],
         "parameters": [
@@ -163,11 +171,13 @@
         "description": "Delete a specific webhook by ID",
         "operationId": "deleteWebhook",
         "tags": [
-          "Webhooks"
+          "Webhooks",
+          "dev-api"
         ],
         "security": [
           {
-            "BearerAuth": []
+            "BearerAuth": [],
+            "ApiKeyAuth": []
           }
         ],
         "parameters": [
@@ -203,11 +213,13 @@
         "description": "Get general analytics for all webhooks",
         "operationId": "getWebhookAnalytics",
         "tags": [
-          "Webhooks"
+          "Webhooks",
+          "dev-api"
         ],
         "security": [
           {
-            "BearerAuth": []
+            "BearerAuth": [],
+            "ApiKeyAuth": []
           }
         ],
         "responses": {
@@ -229,11 +241,13 @@
         "description": "Get analytics for a specific webhook by ID",
         "operationId": "getWebhookAnalyticsById",
         "tags": [
-          "Webhooks"
+          "Webhooks",
+          "dev-api"
         ],
         "security": [
           {
-            "BearerAuth": []
+            "BearerAuth": [],
+            "ApiKeyAuth": []
           }
         ],
         "parameters": [
@@ -269,11 +283,13 @@
         "description": "List all webhook queue items for the organization",
         "operationId": "listWebhooksQueue",
         "tags": [
-          "Webhooks"
+          "Webhooks",
+          "dev-api"
         ],
         "security": [
           {
-            "BearerAuth": []
+            "BearerAuth": [],
+            "ApiKeyAuth": []
           }
         ],
         "responses": {
@@ -295,11 +311,13 @@
         "description": "Retry a specific webhook queue item by ID",
         "operationId": "retryWebhookQueue",
         "tags": [
-          "Webhooks"
+          "Webhooks",
+          "dev-api"
         ],
         "security": [
           {
-            "BearerAuth": []
+            "BearerAuth": [],
+            "ApiKeyAuth": []
           }
         ],
         "parameters": [
@@ -338,26 +356,65 @@
         "description": "Get a list of available webhook event types",
         "operationId": "getWebhookEvents",
         "tags": [
-          "Webhooks"
+          "Webhooks",
+          "dev-api"
         ],
         "responses": {
           "200": {
             "$ref": "#/components/responses/listDeveloperWebhookEventsResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
           }
         }
       }
     },
     "/developers/api_keys": {
-      "get": {
-        "summary": "List API keys",
-        "description": "List all API keys for the organization",
-        "operationId": "listApiKeys",
+      "post": {
+        "summary": "Create a new API key",
+        "description": "Create a new API key for the organization",
+        "operationId": "createApiKey",
         "tags": [
           "API Keys"
         ],
         "security": [
           {
             "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/createDeveloperApiKeyRequest"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/createDeveloperApiKeyResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          }
+        }
+      },
+      "get": {
+        "summary": "List API keys",
+        "description": "List all API keys for the organization",
+        "operationId": "listApiKeys",
+        "tags": [
+          "API Keys",
+          "dev-api"
+        ],
+        "security": [
+          {
+            "BearerAuth": [],
+            "ApiKeyAuth": []
           }
         ],
         "responses": {
@@ -379,11 +436,13 @@
         "description": "Get analytics data for API key usage",
         "operationId": "getApiKeyAnalytics",
         "tags": [
-          "API Keys"
+          "API Keys",
+          "dev-api"
         ],
         "security": [
           {
-            "BearerAuth": []
+            "BearerAuth": [],
+            "ApiKeyAuth": []
           }
         ],
         "responses": {
@@ -405,11 +464,13 @@
         "description": "List all available scopes for API keys",
         "operationId": "listApiKeyScopes",
         "tags": [
-          "API Keys"
+          "API Keys",
+          "dev-api"
         ],
         "security": [
           {
-            "BearerAuth": []
+            "BearerAuth": [],
+            "ApiKeyAuth": []
           }
         ],
         "responses": {
@@ -431,11 +492,13 @@
         "description": "Retrieve a paginated list of invoices for the authenticated organization",
         "operationId": "listInvoices",
         "tags": [
-          "Payments"
+          "Payments",
+          "dev-api"
         ],
         "security": [
           {
-            "BearerAuth": []
+            "BearerAuth": [],
+            "ApiKeyAuth": []
           }
         ],
         "parameters": [
@@ -483,11 +546,13 @@
         "description": "Create an invoice with items and customer information",
         "operationId": "createInvoice",
         "tags": [
-          "Payments"
+          "Payments",
+          "dev-api"
         ],
         "security": [
           {
-            "BearerAuth": []
+            "BearerAuth": [],
+            "ApiKeyAuth": []
           }
         ],
         "requestBody": {
@@ -515,7 +580,8 @@
         "description": "Retrieve detailed information about a specific invoice by ID",
         "operationId": "getInvoice",
         "tags": [
-          "Payments"
+          "Payments",
+          "dev-api"
         ],
         "parameters": [
           {
@@ -523,15 +589,6 @@
             "in": "path",
             "required": true,
             "description": "Invoice ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "currency",
-            "in": "query",
-            "required": false,
-            "description": "Currency for calculation summary (optional)",
             "schema": {
               "type": "string"
             }
@@ -562,7 +619,8 @@
         "description": "Retrieve short state information about a specific invoice by ID",
         "operationId": "getInvoiceShortState",
         "tags": [
-          "Payments"
+          "Payments",
+          "dev-api"
         ],
         "parameters": [
           {
@@ -597,11 +655,13 @@
         "description": "Validate invoice data without creating the invoice",
         "operationId": "validateInvoice",
         "tags": [
-          "Payments"
+          "Payments",
+          "dev-api"
         ],
         "security": [
           {
-            "BearerAuth": []
+            "BearerAuth": [],
+            "ApiKeyAuth": []
           }
         ],
         "requestBody": {
@@ -629,11 +689,13 @@
         "description": "Calculate pricing quote for products, invoices, or custom items with currency conversion support",
         "operationId": "calculateQuote",
         "tags": [
-          "Payments"
+          "Payments",
+          "dev-api"
         ],
         "security": [
           {
-            "BearerAuth": []
+            "BearerAuth": [],
+            "ApiKeyAuth": []
           }
         ],
         "requestBody": {
@@ -661,7 +723,8 @@
         "description": "Retrieve list of available payment providers for a specific invoice by ID",
         "operationId": "getInvoiceProviders",
         "tags": [
-          "Payments"
+          "Payments",
+          "dev-api"
         ],
         "parameters": [
           {
@@ -696,11 +759,13 @@
         "description": "Retrieve a list of products for the authenticated organization",
         "operationId": "listProducts",
         "tags": [
-          "Products"
+          "Products",
+          "dev-api"
         ],
         "security": [
           {
-            "BearerAuth": []
+            "BearerAuth": [],
+            "ApiKeyAuth": []
           }
         ],
         "responses": {
@@ -720,11 +785,13 @@
         "description": "Create a new product with billing schemas for the authenticated organization",
         "operationId": "createProduct",
         "tags": [
-          "Products"
+          "Products",
+          "dev-api"
         ],
         "security": [
           {
-            "BearerAuth": []
+            "BearerAuth": [],
+            "ApiKeyAuth": []
           }
         ],
         "requestBody": {
@@ -752,11 +819,13 @@
         "description": "Get a specific product by ID",
         "operationId": "getProduct",
         "tags": [
-          "Products"
+          "Products",
+          "dev-api"
         ],
         "security": [
           {
-            "BearerAuth": []
+            "BearerAuth": [],
+            "ApiKeyAuth": []
           }
         ],
         "parameters": [
@@ -793,11 +862,13 @@
         "description": "Update a specific product by ID",
         "operationId": "updateProduct",
         "tags": [
-          "Products"
+          "Products",
+          "dev-api"
         ],
         "security": [
           {
-            "BearerAuth": []
+            "BearerAuth": [],
+            "ApiKeyAuth": []
           }
         ],
         "parameters": [
@@ -839,11 +910,13 @@
         "description": "Upload a new file to the organization's file storage",
         "operationId": "uploadFile",
         "tags": [
-          "Files"
+          "Files",
+          "dev-api"
         ],
         "security": [
           {
-            "BearerAuth": []
+            "BearerAuth": [],
+            "ApiKeyAuth": []
           }
         ],
         "requestBody": {
@@ -871,11 +944,13 @@
         "description": "Retrieve a paginated list of files for the authenticated organization",
         "operationId": "listFiles",
         "tags": [
-          "Files"
+          "Files",
+          "dev-api"
         ],
         "security": [
           {
-            "BearerAuth": []
+            "BearerAuth": [],
+            "ApiKeyAuth": []
           }
         ],
         "parameters": [
@@ -949,11 +1024,13 @@
         "description": "Retrieve detailed information about a specific file by ID",
         "operationId": "getFile",
         "tags": [
-          "Files"
+          "Files",
+          "dev-api"
         ],
         "security": [
           {
-            "BearerAuth": []
+            "BearerAuth": [],
+            "ApiKeyAuth": []
           }
         ],
         "parameters": [
@@ -990,11 +1067,13 @@
         "description": "Delete a specific file by ID",
         "operationId": "deleteFile",
         "tags": [
-          "Files"
+          "Files",
+          "dev-api"
         ],
         "security": [
           {
-            "BearerAuth": []
+            "BearerAuth": [],
+            "ApiKeyAuth": []
           }
         ],
         "parameters": [
@@ -1180,23 +1259,6 @@
           "data",
           "message",
           "env"
-        ],
-        "examples": [
-          {
-            "status": 200,
-            "data": null,
-            "message": "Resource created successfully",
-            "env": "production"
-          },
-          {
-            "status": 200,
-            "data": {
-              "id": "123",
-              "name": "John Doe"
-            },
-            "message": null,
-            "env": "production"
-          }
         ]
       },
       "developersWebhook": {
@@ -1227,6 +1289,18 @@
             "type": "string",
             "description": "Secret used to sign webhook payloads"
           },
+          "name": {
+            "type": "string",
+            "description": "Name for the webhook, used for display purposes",
+            "maxLength": 255
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Description for the webhook"
+          },
           "created_at": {
             "type": "string",
             "format": "mysql-date-time",
@@ -1253,6 +1327,8 @@
           "label",
           "url",
           "events",
+          "name",
+          "description",
           "created_at",
           "updated_at"
         ]
@@ -1277,6 +1353,21 @@
             "items": {
               "type": "string"
             }
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Name for the webhook",
+            "maxLength": 255
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Description for the webhook"
           }
         },
         "required": [
@@ -1291,7 +1382,9 @@
             "events": [
               "api_key.created"
             ],
-            "url": "https://api-beta-ha72hg.bitgpt.xyz/demo/webhook"
+            "url": "https://api-beta-ha72hg.bitgpt.xyz/demo/webhook",
+            "name": "Example Webhook",
+            "description": "This webhook is used for demonstration purposes"
           }
         ]
       },
@@ -1397,6 +1490,21 @@
             "items": {
               "type": "string"
             }
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Name for the webhook",
+            "maxLength": 255
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Description for the webhook"
           }
         },
         "required": [
@@ -1412,7 +1520,9 @@
               "api_key.created",
               "api_key.updated"
             ],
-            "url": "https://api-beta-ha72hg.bitgpt.xyz/demo/webhook"
+            "url": "https://api-beta-ha72hg.bitgpt.xyz/demo/webhook",
+            "name": "Updated Example Webhook",
+            "description": "This webhook has been updated for demonstration purposes"
           }
         ]
       },
@@ -2507,60 +2617,6 @@
           }
         ]
       },
-      "updateDeveloperApiKeyRequest": {
-        "type": "object",
-        "description": "Request body for updating an API key",
-        "properties": {
-          "label": {
-            "type": "string",
-            "description": "Human-readable label for the API key",
-            "maxLength": 255
-          }
-        },
-        "required": [
-          "label"
-        ],
-        "additionalProperties": false,
-        "examples": [
-          {
-            "label": "Updated API Key Label"
-          }
-        ]
-      },
-      "updateDeveloperApiKeyResponse": {
-        "type": "object",
-        "properties": {
-          "message": {
-            "type": "string",
-            "description": "Success message"
-          }
-        },
-        "required": [
-          "message"
-        ],
-        "examples": [
-          {
-            "message": "API key updated"
-          }
-        ]
-      },
-      "deleteDeveloperApiKeyResponse": {
-        "type": "object",
-        "properties": {
-          "message": {
-            "type": "string",
-            "description": "Success message"
-          }
-        },
-        "required": [
-          "message"
-        ],
-        "examples": [
-          {
-            "message": "API key deleted"
-          }
-        ]
-      },
       "apiKeyAnalyticsResponse": {
         "type": "object",
         "properties": {
@@ -3194,7 +3250,7 @@
             ]
           },
           "currency": {
-            "type": "string",
+            "$ref": "#/components/schemas/currency",
             "description": "Currency code for the invoice",
             "examples": [
               "EUR"
@@ -3226,18 +3282,7 @@
               "2025-07-04 18:10:53"
             ]
           },
-          "metadata": {
-            "type": "object",
-            "description": "Additional metadata for the invoice",
-            "additionalProperties": true,
-            "examples": [
-              {
-                "key": "value",
-                "key2": "value2"
-              }
-            ]
-          },
-          "invoices_items": {
+          "items": {
             "type": "array",
             "description": "Array of invoice items",
             "items": {
@@ -3264,7 +3309,7 @@
                   "description": "Type of the invoice item"
                 },
                 "currency": {
-                  "type": "string",
+                  "$ref": "#/components/schemas/currency",
                   "description": "Currency code for the item"
                 },
                 "product_id": {
@@ -3333,7 +3378,7 @@
               "additionalProperties": false
             }
           },
-          "invoices_calculations": {
+          "calculations": {
             "type": "array",
             "description": "Array of invoice calculations",
             "items": {
@@ -3369,7 +3414,8 @@
                     "PAYMENT_INTENT",
                     "PRODUCT",
                     "TOTAL",
-                    "TOTAL_USD"
+                    "TOTAL_USD",
+                    "TOTAL_ORIGINAL"
                   ],
                   "description": "Type of calculation"
                 },
@@ -3378,7 +3424,7 @@
                   "description": "Index of the calculation"
                 },
                 "currency": {
-                  "type": "string",
+                  "$ref": "#/components/schemas/currency",
                   "description": "Currency code for the calculation"
                 },
                 "initial_price": {
@@ -3426,8 +3472,19 @@
                 "description": "Invoice identifier"
               },
               "currency": {
-                "type": "string",
+                "$ref": "#/components/schemas/currency",
                 "description": "Currency code"
+              },
+              "currency_original": {
+                "description": "Original currency code",
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/currency"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               },
               "total_price": {
                 "type": "string",
@@ -3436,6 +3493,13 @@
               "total_price_usd": {
                 "type": "string",
                 "description": "Total price in USD as decimal string"
+              },
+              "total_price_original": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Total price in original currency as decimal string"
               },
               "cache": {
                 "type": "object",
@@ -3456,7 +3520,7 @@
                 }
               },
               "convert_currency": {
-                "type": "string",
+                "$ref": "#/components/schemas/currency",
                 "description": "Currency to convert to"
               },
               "total_price_converted": {
@@ -3483,6 +3547,68 @@
               }
             },
             "additionalProperties": false
+          },
+          "payments": {
+            "type": "array",
+            "description": "Array of payments",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Unique identifier for the payment"
+                },
+                "idempotency_key": {
+                  "type": "string",
+                  "description": "Idempotency key for the payment"
+                },
+                "organization_id": {
+                  "type": "string",
+                  "description": "Organization identifier"
+                },
+                "provider_id": {
+                  "type": "string",
+                  "description": "Provider identifier"
+                },
+                "invoice_id": {
+                  "type": "string",
+                  "description": "Invoice identifier"
+                },
+                "currency": {
+                  "type": "string",
+                  "description": "Currency code for the payment"
+                },
+                "price": {
+                  "type": "string",
+                  "description": "Price of the payment"
+                },
+                "status": {
+                  "type": "string",
+                  "description": "Status of the payment"
+                },
+                "created_at": {
+                  "type": "string",
+                  "format": "mysql-date-time",
+                  "description": "Creation timestamp"
+                },
+                "updated_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "mysql-date-time",
+                  "description": "Last update timestamp"
+                },
+                "happened_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "mysql-date-time",
+                  "description": "Happened at timestamp"
+                }
+              }
+            }
           }
         },
         "required": [
@@ -3513,7 +3639,7 @@
             "price": "504.818257074815000000000000000000",
             "created_at": "2025-07-04 18:10:53",
             "updated_at": "2025-07-04 18:10:53",
-            "invoices_items": [
+            "items": [
               {
                 "id": "invoice_item_0197d634-7d91-712c-a766-510e8d889c69",
                 "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
@@ -3590,7 +3716,7 @@
                 }
               }
             ],
-            "invoices_calculations": [
+            "calculations": [
               {
                 "id": "invoice_calc_0197d634-7db1-7350-8e0d-4bafd500fecd",
                 "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
@@ -3832,6 +3958,22 @@
                 "details": [],
                 "created_at": "2025-07-04 18:10:53",
                 "updated_at": null
+              },
+              {
+                "id": "invoice_calc_0197d634-7db9-7d8b-b91d-732600f7217b",
+                "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
+                "invoice_id": "invoice_0197d634-7d8e-7615-8007-e37b992cdb30",
+                "invoice_item_id": null,
+                "title": "Total, GBP",
+                "calculation_type": "TOTAL_ORIGINAL",
+                "idx": 0,
+                "currency": "GBP",
+                "initial_price": "424.103470801800000000000000000000",
+                "price_delta": "0.000000000000000000000000000000",
+                "price": "424.103470801800000000000000000000",
+                "details": [],
+                "created_at": "2025-07-04 18:10:53",
+                "updated_at": null
               }
             ],
             "calculation_summary": {
@@ -3848,7 +3990,7 @@
               "total_price_converted": "424.056703327972"
             },
             "organization": {
-              "name": "DzOrg",
+              "name": "Organization Name",
               "image_url": null
             }
           }
@@ -3887,13 +4029,8 @@
             "description": "Email address of the customer (optional)"
           },
           "currency": {
-            "type": "string",
-            "description": "Payment currency code",
-            "examples": [
-              "AUD",
-              "USD",
-              "EUR"
-            ]
+            "$ref": "#/components/schemas/currency",
+            "description": "Payment currency code"
           },
           "price": {
             "type": "string",
@@ -3985,6 +4122,7 @@
                       "description": "Billing schema ID (optional for PRODUCT type). Required if product has multiple billing schemas."
                     }
                   },
+                  "additionalProperties": false,
                   "examples": [
                     {
                       "type": "PRODUCT",
@@ -4011,7 +4149,7 @@
                       "description": "Type of invoice item"
                     },
                     "currency": {
-                      "type": "string",
+                      "$ref": "#/components/schemas/currency",
                       "description": "Currency code for the item"
                     },
                     "price": {
@@ -4026,6 +4164,7 @@
                       "description": "Payment intent ID (optional for PAYMENT_INTENT type)"
                     }
                   },
+                  "additionalProperties": false,
                   "examples": [
                     {
                       "type": "PAYMENT_INTENT",
@@ -4043,7 +4182,7 @@
             "description": "Customer email address"
           },
           "currency": {
-            "type": "string",
+            "$ref": "#/components/schemas/currency",
             "description": "Main currency for calculation (optional, can be determined from items). You must specify currency if all items do not have the same currency"
           },
           "metadata": {
@@ -4103,11 +4242,13 @@
               "id": {
                 "type": "string",
                 "description": "Created invoice ID"
-              }
+              },
+              "additionalProperties": false
             },
             "required": [
               "id"
-            ]
+            ],
+            "additionalProperties": false
           }
         },
         "required": [
@@ -4131,6 +4272,7 @@
             "items": {
               "type": "string",
               "enum": [
+                "payments",
                 "items",
                 "items.product",
                 "items.billing_schema",
@@ -4142,7 +4284,7 @@
             }
           },
           "currency": {
-            "type": "string",
+            "$ref": "#/components/schemas/currency",
             "description": "Currency for calculation summary (optional)"
           }
         },
@@ -4187,7 +4329,7 @@
               "price": "504.818257074815000000000000000000",
               "created_at": "2025-07-04 18:10:53",
               "updated_at": "2025-07-04 18:10:53",
-              "invoices_items": [
+              "items": [
                 {
                   "id": "invoice_item_0197d634-7d91-712c-a766-510e8d889c69",
                   "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
@@ -4249,7 +4391,7 @@
                   "updated_at": null
                 }
               ],
-              "invoices_calculations": [
+              "calculations": [
                 {
                   "id": "invoice_calc_0197d634-7db1-7350-8e0d-4bafd500fecd",
                   "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
@@ -4491,6 +4633,22 @@
                   "details": [],
                   "created_at": "2025-07-04 18:10:53",
                   "updated_at": null
+                },
+                {
+                  "id": "invoice_calc_0197d634-7db9-7d8b-b91d-732600f7217b",
+                  "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
+                  "invoice_id": "invoice_0197d634-7d8e-7615-8007-e37b992cdb30",
+                  "invoice_item_id": null,
+                  "title": "Total, GBP",
+                  "calculation_type": "TOTAL_ORIGINAL",
+                  "idx": 0,
+                  "currency": "GBP",
+                  "initial_price": "482.15134903070000000000000000000",
+                  "price_delta": "0.000000000000000000000000000000",
+                  "price": "482.15134903070000000000000000000",
+                  "details": [],
+                  "created_at": "2025-07-04 18:10:53",
+                  "updated_at": null
                 }
               ],
               "calculation_summary": {
@@ -4507,7 +4665,7 @@
                 "total_price_converted": "424.056703327972"
               },
               "organization": {
-                "name": "DzOrg",
+                "name": "Organization Name",
                 "image_url": null
               }
             }
@@ -4545,7 +4703,7 @@
                 "description": "Invoice status"
               },
               "currency": {
-                "type": "string",
+                "$ref": "#/components/schemas/currency",
                 "description": "Invoice currency"
               },
               "price": {
@@ -4589,7 +4747,7 @@
             "description": "Product calculation request",
             "properties": {
               "currency": {
-                "type": "string",
+                "$ref": "#/components/schemas/currency",
                 "description": "Main currency for calculation (optional, can be determined from product)"
               },
               "product": {
@@ -4633,14 +4791,15 @@
             },
             "required": [
               "product"
-            ]
+            ],
+            "additionalProperties": false
           },
           {
             "type": "object",
             "description": "Invoice calculation request",
             "properties": {
               "currency": {
-                "type": "string",
+                "$ref": "#/components/schemas/currency",
                 "description": "Main currency for calculation (optional, can be determined from invoice)"
               },
               "invoice": {
@@ -4659,14 +4818,15 @@
             },
             "required": [
               "invoice"
-            ]
+            ],
+            "additionalProperties": false
           },
           {
             "type": "object",
             "description": "Items calculation request",
             "properties": {
               "currency": {
-                "type": "string",
+                "$ref": "#/components/schemas/currency",
                 "description": "Main currency for calculation (optional, can be determined from items). You must specify currency if all items do not have the same currency"
               },
               "items": {
@@ -4700,7 +4860,7 @@
                           "description": "Billing schema ID (optional if product has only one schema)"
                         },
                         "currency": {
-                          "type": "string",
+                          "$ref": "#/components/schemas/currency",
                           "description": "Currency for this item (optional, can be determined from billing schema)"
                         }
                       },
@@ -4708,7 +4868,8 @@
                         "product_id",
                         "type",
                         "quantity"
-                      ]
+                      ],
+                      "additionalProperties": false
                     },
                     {
                       "type": "object",
@@ -4729,7 +4890,7 @@
                           "description": "Price amount"
                         },
                         "currency": {
-                          "type": "string",
+                          "$ref": "#/components/schemas/currency",
                           "description": "Currency code"
                         },
                         "payment_intent_id": {
@@ -4741,7 +4902,8 @@
                         "type",
                         "price",
                         "currency"
-                      ]
+                      ],
+                      "additionalProperties": false
                     }
                   ]
                 }
@@ -4749,7 +4911,8 @@
             },
             "required": [
               "items"
-            ]
+            ],
+            "additionalProperties": false
           }
         ],
         "examples": [
@@ -5007,7 +5170,8 @@
                 "items": {
                   "$ref": "#/components/schemas/provider"
                 }
-              }
+              },
+              "additionalProperties": false
             },
             "required": [
               "providers"
@@ -5391,11 +5555,8 @@
             "description": "Billing schema type"
           },
           "currency": {
-            "type": "string",
-            "description": "Currency code",
-            "examples": [
-              "EUR"
-            ]
+            "$ref": "#/components/schemas/currency",
+            "description": "Currency code"
           },
           "base_price": {
             "type": [
@@ -5560,11 +5721,8 @@
             ]
           },
           "currency": {
-            "type": "string",
-            "description": "Currency code",
-            "examples": [
-              "GBP"
-            ]
+            "$ref": "#/components/schemas/currency",
+            "description": "Currency code"
           },
           "type": {
             "type": "string",
@@ -5864,97 +6022,6 @@
           }
         ]
       },
-      "billingMetric": {
-        "type": "object",
-        "description": "Metric definition for billing configurations",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Unique metric identifier",
-            "examples": [
-              "metric_01978a62-4297-70fb-8bac-3c43e91e0d30"
-            ]
-          },
-          "organization_id": {
-            "type": "string",
-            "description": "Organization identifier",
-            "examples": [
-              "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827"
-            ]
-          },
-          "metric_key": {
-            "type": "string",
-            "description": "Metric key identifier",
-            "examples": [
-              "metric_key"
-            ]
-          },
-          "name": {
-            "type": "string",
-            "description": "Metric name",
-            "examples": [
-              "Metric"
-            ]
-          },
-          "aggregation_type": {
-            "type": "string",
-            "description": "Type of aggregation for the metric",
-            "enum": [
-              "SUM",
-              "MAX",
-              "MIN",
-              "COUNT",
-              "AVG",
-              "LAST",
-              "FIRST",
-              "MEDIAN",
-              "MODE",
-              "RANGE",
-              "STANDARD_DEVIATION",
-              "VARIANCE"
-            ],
-            "examples": [
-              "SUM"
-            ]
-          },
-          "created_at": {
-            "type": "string",
-            "format": "mysql-date-time",
-            "description": "Timestamp when the product was created",
-            "examples": [
-              "2024-01-15 10:30:00"
-            ]
-          },
-          "updated_at": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "mysql-date-time",
-            "description": "Timestamp when the product was last updated",
-            "examples": [
-              "2024-01-15 10:30:00"
-            ]
-          }
-        },
-        "required": [
-          "metric_key",
-          "name",
-          "aggregation_type"
-        ],
-        "additionalProperties": false,
-        "examples": [
-          {
-            "id": "metric_01978a62-4297-70fb-8bac-3c43e91e0d30",
-            "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
-            "metric_key": "metric_key",
-            "name": "Metric",
-            "aggregation_type": "SUM",
-            "created_at": "2025-05-28 12:34:52",
-            "updated_at": "2025-06-22 19:12:41"
-          }
-        ]
-      },
       "billingMetricCreate": {
         "type": "object",
         "description": "Request body for creating a new billing metric",
@@ -6077,11 +6144,13 @@
               "id": {
                 "type": "string",
                 "description": "Created product ID"
-              }
+              },
+              "additionalProperties": false
             },
             "required": [
               "id"
-            ]
+            ],
+            "additionalProperties": false
           }
         },
         "required": [
@@ -6196,244 +6265,6 @@
             }
           }
         ]
-      },
-      "organization": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Organization ID"
-          },
-          "is_active": {
-            "type": "integer",
-            "description": "Indicates if the organization is active (1 for active, 0 for inactive)"
-          },
-          "name": {
-            "type": "string",
-            "description": "Organization name"
-          },
-          "crypto_implementation": {
-            "type": "string",
-            "enum": [
-              "CUSTODIAL",
-              "NON_CUSTODIAL"
-            ],
-            "description": "Type of crypto implementation used by the organization"
-          },
-          "has_completed_wizard": {
-            "type": "integer",
-            "description": "Indicates if the organization has completed the setup wizard (1 for yes, 0 for no)"
-          },
-          "image_id": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Organization image file ID"
-          },
-          "currency": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Organization currency"
-          },
-          "image_url": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Organization image URL"
-          },
-          "type": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Organization type"
-          },
-          "stripe_config": {
-            "type": [
-              "object",
-              "null"
-            ],
-            "description": "Stripe configuration for the organization"
-          },
-          "stripe_user_id": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Stripe user ID associated with the organization"
-          },
-          "created_at": {
-            "type": "string",
-            "format": "mysql-date-time",
-            "description": "Timestamp when the organization was created",
-            "examples": [
-              "2024-01-15 10:30:00"
-            ]
-          },
-          "updated_at": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "mysql-date-time",
-            "description": "Timestamp when the organization was last updated",
-            "examples": [
-              "2024-01-15 10:30:00"
-            ]
-          },
-          "deactivated_at": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "mysql-date-time",
-            "description": "Timestamp when the organization was deactivated",
-            "examples": [
-              "2024-01-15 10:30:00"
-            ]
-          }
-        },
-        "additionalProperties": false,
-        "examples": [
-          {
-            "id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
-            "is_active": 1,
-            "name": "SuperSeller",
-            "crypto_implementation": "NON_CUSTODIAL",
-            "has_completed_wizard": 0,
-            "image_id": null,
-            "currency": null,
-            "type": null,
-            "stripe_config": {
-              "scope": "read_write",
-              "livemode": false,
-              "stripe_user_id": "acct_1RW2O400z2rwVf3n"
-            },
-            "stripe_user_id": "acct_1RW2O400z2rwVf3n",
-            "created_at": "2025-05-27 16:25:39.000",
-            "updated_at": "2025-06-11 15:46:19.000",
-            "deactivated_at": null
-          }
-        ]
-      },
-      "viewOrganizationResponse": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "$ref": "#/components/schemas/organization"
-          }
-        },
-        "examples": [
-          {
-            "data": {
-              "id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
-              "is_active": 1,
-              "name": "DzOrg",
-              "crypto_implementation": "NON_CUSTODIAL",
-              "has_completed_wizard": 0,
-              "image_id": null,
-              "currency": null,
-              "type": null,
-              "stripe_config": {
-                "scope": "read_write",
-                "livemode": false,
-                "stripe_user_id": "acct_1RW2O400z2rwVf3n"
-              },
-              "stripe_user_id": "acct_1RW2O400z2rwVf3n",
-              "created_at": "2025-05-27 16:25:39.000",
-              "updated_at": "2025-06-11 15:46:19.000",
-              "deactivated_at": null
-            }
-          }
-        ]
-      },
-      "createOrganizationRequest": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "description": "Organization name"
-          }
-        },
-        "required": [
-          "name"
-        ],
-        "additionalProperties": false,
-        "examples": [
-          {
-            "name": "org-name-tmp#1"
-          }
-        ]
-      },
-      "createOrganizationResponse": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string",
-                "description": "Created organization ID"
-              }
-            }
-          }
-        }
-      },
-      "updateOrganizationRequest": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "description": "Organization name"
-          },
-          "currency": {
-            "type": "string",
-            "description": "Organization currency"
-          },
-          "image_id": {
-            "type": "string",
-            "description": "Organization image file ID"
-          },
-          "type": {
-            "type": "string",
-            "description": "Organization type",
-            "enum": [
-              "INDIVIDUAL",
-              "BUSINESS"
-            ]
-          }
-        },
-        "additionalProperties": false,
-        "examples": [
-          {
-            "image_id": "file_04a8708c3a481ced13845a",
-            "name": "org-name",
-            "currency": "USD",
-            "type": "BUSINESS"
-          }
-        ]
-      },
-      "updateOrganizationResponse": {
-        "type": "object",
-        "properties": {
-          "message": {
-            "type": "string",
-            "description": "Success message"
-          }
-        }
-      },
-      "deactivateOrganizationResponse": {
-        "type": "object",
-        "properties": {
-          "message": {
-            "type": "string",
-            "description": "Success message"
-          }
-        }
       }
     },
     "requestBodies": {
@@ -6463,16 +6294,6 @@
           "application/json": {
             "schema": {
               "$ref": "#/components/schemas/createDeveloperApiKeyRequest"
-            }
-          }
-        }
-      },
-      "updateDeveloperApiKeyRequest": {
-        "required": true,
-        "content": {
-          "application/json": {
-            "schema": {
-              "$ref": "#/components/schemas/updateDeveloperApiKeyRequest"
             }
           }
         }
@@ -6533,26 +6354,6 @@
           "multipart/form-data": {
             "schema": {
               "$ref": "#/components/schemas/uploadFileRequest"
-            }
-          }
-        }
-      },
-      "createOrganizationRequest": {
-        "required": true,
-        "content": {
-          "application/json": {
-            "schema": {
-              "$ref": "#/components/schemas/createOrganizationRequest"
-            }
-          }
-        }
-      },
-      "updateOrganizationRequest": {
-        "required": true,
-        "content": {
-          "application/json": {
-            "schema": {
-              "$ref": "#/components/schemas/updateOrganizationRequest"
             }
           }
         }
@@ -7206,40 +7007,6 @@
           }
         }
       },
-      "updateDeveloperApiKeyResponse": {
-        "description": "Successful API key update response",
-        "content": {
-          "application/json": {
-            "schema": {
-              "allOf": [
-                {
-                  "$ref": "#/components/schemas/200"
-                },
-                {
-                  "$ref": "#/components/schemas/updateDeveloperApiKeyResponse"
-                }
-              ]
-            }
-          }
-        }
-      },
-      "deleteDeveloperApiKeyResponse": {
-        "description": "Successful API key delete response",
-        "content": {
-          "application/json": {
-            "schema": {
-              "allOf": [
-                {
-                  "$ref": "#/components/schemas/200"
-                },
-                {
-                  "$ref": "#/components/schemas/deleteDeveloperApiKeyResponse"
-                }
-              ]
-            }
-          }
-        }
-      },
       "apiKeyAnalyticsResponse": {
         "description": "Successful API key analytics response",
         "content": {
@@ -7386,8 +7153,12 @@
                           "description": "Total calculation information",
                           "properties": {
                             "currency": {
-                              "type": "string",
+                              "$ref": "#/components/schemas/currency",
                               "description": "Currency of the price"
+                            },
+                            "currency_orig": {
+                              "$ref": "#/components/schemas/currency",
+                              "description": "Original currency of the price"
                             },
                             "price": {
                               "type": "string",
@@ -7396,12 +7167,16 @@
                             "price_usd": {
                               "type": "string",
                               "description": "Total amount in USD"
+                            },
+                            "price_orig": {
+                              "type": "string",
+                              "description": "Total amount in the original currency"
                             }
                           },
                           "additionalProperties": false
                         },
                         "currency": {
-                          "type": "string",
+                          "$ref": "#/components/schemas/currency",
                           "description": "Currency of the calculation"
                         },
                         "items": {
@@ -7439,7 +7214,7 @@
                                         "description": "Quantity of the product"
                                       },
                                       "currency": {
-                                        "type": "string",
+                                        "$ref": "#/components/schemas/currency",
                                         "description": "Currency for this item"
                                       },
                                       "status": {
@@ -7475,7 +7250,7 @@
                                         "description": "Price amount"
                                       },
                                       "currency": {
-                                        "type": "string",
+                                        "$ref": "#/components/schemas/currency",
                                         "description": "Currency code"
                                       },
                                       "status": {
@@ -7505,7 +7280,7 @@
                                         "description": "Type of item"
                                       },
                                       "currency": {
-                                        "type": "string",
+                                        "$ref": "#/components/schemas/currency",
                                         "description": "Currency code"
                                       },
                                       "status": {
@@ -7524,7 +7299,7 @@
                                   },
                                   {
                                     "type": "object",
-                                    "description": "Total (Usd)",
+                                    "description": "Total in USD",
                                     "properties": {
                                       "type": {
                                         "type": "string",
@@ -7534,7 +7309,36 @@
                                         "description": "Type of item"
                                       },
                                       "currency": {
+                                        "$ref": "#/components/schemas/currency",
+                                        "description": "Currency code"
+                                      },
+                                      "status": {
                                         "type": "string",
+                                        "enum": [
+                                          "INCLUDED",
+                                          "EXCLUDED"
+                                        ],
+                                        "description": "Status of the item in the quote"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "currency"
+                                    ]
+                                  },
+                                  {
+                                    "type": "object",
+                                    "description": "Total in the product's original currency",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "TOTAL_ORIGINAL"
+                                        ],
+                                        "description": "Type of item"
+                                      },
+                                      "currency": {
+                                        "$ref": "#/components/schemas/currency",
                                         "description": "Currency code"
                                       },
                                       "status": {
@@ -7564,7 +7368,7 @@
                                       "description": "Calculation step index"
                                     },
                                     "currency": {
-                                      "type": "string",
+                                      "$ref": "#/components/schemas/currency",
                                       "description": "Currency for this calculation step"
                                     },
                                     "calculation_type": {
@@ -7576,7 +7380,8 @@
                                         "CURRENCY_CHANGE",
                                         "DISCOUNT",
                                         "TOTAL",
-                                        "TOTAL_USD"
+                                        "TOTAL_USD",
+                                        "TOTAL_ORIGINAL"
                                       ]
                                     },
                                     "title": {
@@ -7594,6 +7399,39 @@
                                     "price_delta": {
                                       "type": "string",
                                       "description": "Price change in this step"
+                                    },
+                                    "initial_price_usd": {
+                                      "type": "string",
+                                      "description": "Price before this calculation step (USD)"
+                                    },
+                                    "price_usd": {
+                                      "type": "string",
+                                      "description": "Price after this calculation step (USD)"
+                                    },
+                                    "price_delta_usd": {
+                                      "type": "string",
+                                      "description": "Price change in this step (USD)"
+                                    },
+                                    "initial_price_orig": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "description": "Price before this calculation step (Original Currency)"
+                                    },
+                                    "price_orig": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "description": "Price after this calculation step (Original Currency)"
+                                    },
+                                    "price_delta_orig": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "description": "Price change in this step (Original Currency)"
                                     },
                                     "details": {
                                       "type": "object",
@@ -7618,7 +7456,7 @@
                                 "description": "Final calculated total for this item",
                                 "properties": {
                                   "currency": {
-                                    "type": "string",
+                                    "$ref": "#/components/schemas/currency",
                                     "description": "Currency of the total"
                                   },
                                   "price": {
@@ -7633,13 +7471,15 @@
                               }
                             }
                           }
-                        }
+                        },
+                        "additionalProperties": false
                       },
                       "required": [
                         "total",
                         "currency",
                         "items"
-                      ]
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
@@ -7649,111 +7489,19 @@
                     {
                       "data": {
                         "currency": "EUR",
-                        "exchange_rate_timestamp": "2025-07-06 12:59:31",
+                        "exchange_rate_timestamp": "2025-07-17 14:10:54",
                         "total": {
                           "currency": "EUR",
-                          "price": "5175719.320091123950",
-                          "price_usd": "5884829.505892111581"
+                          "price": "32.951697216289163687202823978002",
+                          "price_usd": "37.466313000185518054389028083023"
                         },
                         "items": [
                           {
                             "item": {
                               "type": "PRODUCT",
-                              "product_id": "product_0197a8d9-8426-7e71-9edf-26301686ed26",
-                              "billing_schema_id": "schema_0197a8d9-8427-7dc4-9b9f-4e29594b5d11",
-                              "quantity": 2,
-                              "currency": "BITCOIN"
-                            },
-                            "calculations": [
-                              {
-                                "idx": 0,
-                                "currency": "BITCOIN",
-                                "calculation_type": "PRODUCT",
-                                "title": "444",
-                                "initial_price": "28.000000000000",
-                                "price": "28.000000000000",
-                                "price_delta": "0",
-                                "details": {
-                                  "product_id": "product_0197a8d9-8426-7e71-9edf-26301686ed26",
-                                  "currency": "BITCOIN",
-                                  "price": "14.000000000000000000000000000000",
-                                  "quantity": 2
-                                }
-                              },
-                              {
-                                "idx": 1,
-                                "currency": "EUR",
-                                "calculation_type": "CURRENCY_CHANGE",
-                                "title": "Currency change BITCOIN => EUR",
-                                "initial_price": "28.000000000000",
-                                "price": "2587116.533544874239",
-                                "price_delta": "0",
-                                "details": {
-                                  "from": "BITCOIN",
-                                  "to": "EUR",
-                                  "from_rate_usd": "0.000009518727000000",
-                                  "to_rate_usd": "0.879502000000000005"
-                                }
-                              }
-                            ],
-                            "total": {
-                              "currency": "EUR",
-                              "price": "2587116.533544874239",
-                              "price_usd": "2941569.812854176823"
-                            }
-                          },
-                          {
-                            "item": {
-                              "type": "PRODUCT",
-                              "product_id": "product_0197a8d9-8426-7e71-9edf-26301686ed26",
-                              "billing_schema_id": "schema_0197a8d9-8427-7dc4-9b9f-4e29594b5d11",
-                              "quantity": 2,
-                              "currency": "BITCOIN"
-                            },
-                            "calculations": [
-                              {
-                                "idx": 0,
-                                "currency": "BITCOIN",
-                                "calculation_type": "PRODUCT",
-                                "title": "444",
-                                "initial_price": "28.000000000000",
-                                "price": "28.000000000000",
-                                "price_delta": "0",
-                                "details": {
-                                  "product_id": "product_0197a8d9-8426-7e71-9edf-26301686ed26",
-                                  "currency": "BITCOIN",
-                                  "price": "14.000000000000000000000000000000",
-                                  "quantity": 2
-                                }
-                              },
-                              {
-                                "idx": 1,
-                                "currency": "EUR",
-                                "calculation_type": "CURRENCY_CHANGE",
-                                "title": "Currency change BITCOIN => EUR",
-                                "initial_price": "28.000000000000",
-                                "price": "2587116.533544874239",
-                                "price_delta": "0",
-                                "details": {
-                                  "from": "BITCOIN",
-                                  "to": "EUR",
-                                  "from_rate_usd": "0.000009518727000000",
-                                  "to_rate_usd": "0.879502000000000005"
-                                }
-                              }
-                            ],
-                            "total": {
-                              "currency": "EUR",
-                              "price": "2587116.533544874239",
-                              "price_usd": "2941569.812854176823"
-                            }
-                          },
-                          {
-                            "item": {
-                              "type": "PRODUCT",
-                              "product_id": "product_0197a8d6-b006-7b95-bd53-6d4fc22a029b",
-                              "billing_schema_id": "schema_0197a8d6-b008-7982-a280-2955dceb9ac8",
-                              "quantity": 4,
+                              "product_id": "product_019814e9-b117-7e35-aa51-4ff1f9d1948f",
+                              "quantity": 1,
+                              "billing_schema_id": "schema_019814e9-b119-780c-9f69-7bb0e6bf9886",
                               "currency": "GBP"
                             },
                             "calculations": [
@@ -7761,196 +7509,20 @@
                                 "idx": 0,
                                 "currency": "GBP",
                                 "calculation_type": "PRODUCT",
-                                "title": "ONE_TIME PRODUCT #2",
-                                "initial_price": "416.160000000000",
-                                "price": "416.160000000000",
+                                "title": "Product GBP 10$",
+                                "initial_price": "10.000000000000000000000000000000",
+                                "price": "10.000000000000000000000000000000",
                                 "price_delta": "0",
+                                "initial_price_orig": "10.000000000000000000000000000000",
+                                "price_orig": "10.000000000000000000000000000000",
+                                "price_delta_orig": "0",
+                                "initial_price_usd": "13.535499554682065493724914679486",
+                                "price_usd": "13.535499554682065493724914679486",
+                                "price_delta_usd": "0",
                                 "details": {
-                                  "product_id": "product_0197a8d6-b006-7b95-bd53-6d4fc22a029b",
+                                  "product_id": "product_019814e9-b117-7e35-aa51-4ff1f9d1948f",
                                   "currency": "GBP",
-                                  "price": "104.040000000000000000000000000000",
-                                  "quantity": 4
-                                }
-                              },
-                              {
-                                "idx": 1,
-                                "currency": "EUR",
-                                "calculation_type": "CURRENCY_CHANGE",
-                                "title": "Currency change GBP => EUR",
-                                "initial_price": "416.160000000000",
-                                "price": "495.417627443495",
-                                "price_delta": "0",
-                                "details": {
-                                  "from": "GBP",
-                                  "to": "EUR",
-                                  "from_rate_usd": "0.738797999999999954",
-                                  "to_rate_usd": "0.879502000000000005"
-                                }
-                              }
-                            ],
-                            "total": {
-                              "currency": "EUR",
-                              "price": "495.417627443495",
-                              "price_usd": "563.293349467647"
-                            }
-                          },
-                          {
-                            "item": {
-                              "type": "PRODUCT",
-                              "product_id": "product_0197a8d6-b006-7b95-bd53-6d4fc22a029b",
-                              "billing_schema_id": "schema_0197a8d6-b008-7982-a280-2955dceb9ac8",
-                              "quantity": 4,
-                              "currency": "GBP"
-                            },
-                            "calculations": [
-                              {
-                                "idx": 0,
-                                "currency": "GBP",
-                                "calculation_type": "PRODUCT",
-                                "title": "ONE_TIME PRODUCT #2",
-                                "initial_price": "416.160000000000",
-                                "price": "416.160000000000",
-                                "price_delta": "0",
-                                "details": {
-                                  "product_id": "product_0197a8d6-b006-7b95-bd53-6d4fc22a029b",
-                                  "currency": "GBP",
-                                  "price": "104.040000000000000000000000000000",
-                                  "quantity": 4
-                                }
-                              },
-                              {
-                                "idx": 1,
-                                "currency": "EUR",
-                                "calculation_type": "CURRENCY_CHANGE",
-                                "title": "Currency change GBP => EUR",
-                                "initial_price": "416.160000000000",
-                                "price": "495.417627443495",
-                                "price_delta": "0",
-                                "details": {
-                                  "from": "GBP",
-                                  "to": "EUR",
-                                  "from_rate_usd": "0.738797999999999954",
-                                  "to_rate_usd": "0.879502000000000005"
-                                }
-                              }
-                            ],
-                            "total": {
-                              "currency": "EUR",
-                              "price": "495.417627443495",
-                              "price_usd": "563.293349467647"
-                            }
-                          },
-                          {
-                            "item": {
-                              "type": "PRODUCT",
-                              "product_id": "product_0197a8d1-64c7-7ace-9c01-c90d8684a157",
-                              "quantity": 2,
-                              "billing_schema_id": "schema_0197a8d1-64c8-71c6-b018-3e227fa00418",
-                              "currency": "GBP"
-                            },
-                            "calculations": [
-                              {
-                                "idx": 0,
-                                "currency": "GBP",
-                                "calculation_type": "PRODUCT",
-                                "title": "ONE_TIME PRODUCT #2",
-                                "initial_price": "208.080000000000",
-                                "price": "208.080000000000",
-                                "price_delta": "0",
-                                "details": {
-                                  "product_id": "product_0197a8d1-64c7-7ace-9c01-c90d8684a157",
-                                  "currency": "GBP",
-                                  "price": "104.040000000000000000000000000000",
-                                  "quantity": 2
-                                }
-                              },
-                              {
-                                "idx": 1,
-                                "currency": "EUR",
-                                "calculation_type": "CURRENCY_CHANGE",
-                                "title": "Currency change GBP => EUR",
-                                "initial_price": "208.080000000000",
-                                "price": "247.708813721747",
-                                "price_delta": "0",
-                                "details": {
-                                  "from": "GBP",
-                                  "to": "EUR",
-                                  "from_rate_usd": "0.738797999999999954",
-                                  "to_rate_usd": "0.879502000000000005"
-                                }
-                              }
-                            ],
-                            "total": {
-                              "currency": "EUR",
-                              "price": "247.708813721747",
-                              "price_usd": "281.646674733823"
-                            }
-                          },
-                          {
-                            "item": {
-                              "type": "PRODUCT",
-                              "product_id": "product_0197a8d1-64c7-7ace-9c01-c90d8684a157",
-                              "quantity": 2,
-                              "billing_schema_id": "schema_0197a8d1-64c8-71c6-b018-3e227fa00418",
-                              "currency": "GBP"
-                            },
-                            "calculations": [
-                              {
-                                "idx": 0,
-                                "currency": "GBP",
-                                "calculation_type": "PRODUCT",
-                                "title": "ONE_TIME PRODUCT #2",
-                                "initial_price": "208.080000000000",
-                                "price": "208.080000000000",
-                                "price_delta": "0",
-                                "details": {
-                                  "product_id": "product_0197a8d1-64c7-7ace-9c01-c90d8684a157",
-                                  "currency": "GBP",
-                                  "price": "104.040000000000000000000000000000",
-                                  "quantity": 2
-                                }
-                              },
-                              {
-                                "idx": 1,
-                                "currency": "EUR",
-                                "calculation_type": "CURRENCY_CHANGE",
-                                "title": "Currency change GBP => EUR",
-                                "initial_price": "208.080000000000",
-                                "price": "247.708813721747",
-                                "price_delta": "0",
-                                "details": {
-                                  "from": "GBP",
-                                  "to": "EUR",
-                                  "from_rate_usd": "0.738797999999999954",
-                                  "to_rate_usd": "0.879502000000000005"
-                                }
-                              }
-                            ],
-                            "total": {
-                              "currency": "EUR",
-                              "price": "247.708813721747",
-                              "price_usd": "281.646674733823"
-                            }
-                          },
-                          {
-                            "item": {
-                              "type": "PAYMENT_INTENT",
-                              "currency": "GBP",
-                              "price": "0.0001"
-                            },
-                            "calculations": [
-                              {
-                                "idx": 0,
-                                "currency": "GBP",
-                                "calculation_type": "PAYMENT_INTENT",
-                                "title": "Payment Intent: N/A",
-                                "initial_price": "0.000100000000",
-                                "price": "0.000100000000",
-                                "price_delta": "0",
-                                "details": {
-                                  "payment_intent_id": null,
-                                  "currency": "GBP",
-                                  "price": "0.0001",
+                                  "price": "10.000000000000000000000000000000",
                                   "quantity": 1
                                 }
                               },
@@ -7959,9 +7531,15 @@
                                 "currency": "EUR",
                                 "calculation_type": "CURRENCY_CHANGE",
                                 "title": "Currency change GBP => EUR",
-                                "initial_price": "0.000100000000",
-                                "price": "0.000119044988",
+                                "initial_price": "10.000000000000000000000000000000",
+                                "price": "11.904498929341986033539547683847",
                                 "price_delta": "0",
+                                "initial_price_orig": "10.000000000000000000000000000000",
+                                "price_orig": "10.000000000000000000000000000000",
+                                "price_delta_orig": "0",
+                                "initial_price_usd": "13.535499554682065493724914679486",
+                                "price_usd": "13.535499554682065493724914679486",
+                                "price_delta_usd": "0",
                                 "details": {
                                   "from": "GBP",
                                   "to": "EUR",
@@ -7972,8 +7550,107 @@
                             ],
                             "total": {
                               "currency": "EUR",
-                              "price": "0.000119044988",
-                              "price_usd": "0.000135354994"
+                              "currency_original": "GBP",
+                              "price": "11.904498929341986033539547683847",
+                              "price_usd": "13.535499554682065493724914679486",
+                              "price_orig": "10.000000000000000000000000000000"
+                            }
+                          },
+                          {
+                            "item": {
+                              "type": "PRODUCT",
+                              "product_id": "product_01979cc2-6b9a-7cbf-9dbf-fa7dba4f0e50",
+                              "quantity": 4,
+                              "billing_schema_id": "schema_01979cc2-6b9c-7062-80ca-97ddcd00fd29",
+                              "currency": "GBP"
+                            },
+                            "calculations": [
+                              {
+                                "idx": 0,
+                                "currency": "GBP",
+                                "calculation_type": "PRODUCT",
+                                "title": "ONE_TIME PRODUCT",
+                                "initial_price": "16.000000000000000000000000000000",
+                                "price": "16.000000000000000000000000000000",
+                                "price_delta": "0",
+                                "initial_price_orig": "16.000000000000000000000000000000",
+                                "price_orig": "16.000000000000000000000000000000",
+                                "price_delta_orig": "0",
+                                "initial_price_usd": "21.656799287491304789959863487177",
+                                "price_usd": "21.656799287491304789959863487177",
+                                "price_delta_usd": "0",
+                                "details": {
+                                  "product_id": "product_01979cc2-6b9a-7cbf-9dbf-fa7dba4f0e50",
+                                  "currency": "GBP",
+                                  "price": "4.000000000000000000000000000000",
+                                  "quantity": 4
+                                }
+                              },
+                              {
+                                "idx": 1,
+                                "currency": "EUR",
+                                "calculation_type": "CURRENCY_CHANGE",
+                                "title": "Currency change GBP => EUR",
+                                "initial_price": "16.000000000000000000000000000000",
+                                "price": "19.047198286947177653663276294155",
+                                "price_delta": "0",
+                                "initial_price_orig": "16.000000000000000000000000000000",
+                                "price_orig": "16.000000000000000000000000000000",
+                                "price_delta_orig": "0",
+                                "initial_price_usd": "21.656799287491304789959863487177",
+                                "price_usd": "21.656799287491304789959863487177",
+                                "price_delta_usd": "0",
+                                "details": {
+                                  "from": "GBP",
+                                  "to": "EUR",
+                                  "from_rate_usd": "0.738797999999999954",
+                                  "to_rate_usd": "0.879502000000000005"
+                                }
+                              }
+                            ],
+                            "total": {
+                              "currency": "EUR",
+                              "currency_original": "GBP",
+                              "price": "19.047198286947177653663276294155",
+                              "price_usd": "21.656799287491304789959863487177",
+                              "price_orig": "16.000000000000000000000000000000"
+                            }
+                          },
+                          {
+                            "item": {
+                              "type": "PAYMENT_INTENT",
+                              "price": "2",
+                              "currency": "EUR"
+                            },
+                            "calculations": [
+                              {
+                                "idx": 0,
+                                "currency": "EUR",
+                                "calculation_type": "PAYMENT_INTENT",
+                                "title": "Payment Intent: N/A",
+                                "initial_price": "2.000000000000000000000000000000",
+                                "price": "2.000000000000000000000000000000",
+                                "price_delta": "0",
+                                "initial_price_orig": "2.000000000000000000000000000000",
+                                "price_orig": "2.000000000000000000000000000000",
+                                "price_delta_orig": "0",
+                                "initial_price_usd": "2.274014158012147770704249916360",
+                                "price_usd": "2.274014158012147770704249916360",
+                                "price_delta_usd": "0",
+                                "details": {
+                                  "payment_intent_id": null,
+                                  "currency": "EUR",
+                                  "price": "2",
+                                  "quantity": 1
+                                }
+                              }
+                            ],
+                            "total": {
+                              "currency": "EUR",
+                              "currency_original": "EUR",
+                              "price": "2.000000000000000000000000000000",
+                              "price_usd": "2.274014158012147770704249916360",
+                              "price_orig": "2.000000000000000000000000000000"
                             }
                           },
                           {
@@ -7988,9 +7665,15 @@
                                 "currency": "EUR",
                                 "calculation_type": "TOTAL",
                                 "title": "Total",
-                                "initial_price": "5175719.320091123950",
-                                "price": "5175719.320091123950",
+                                "initial_price": "32.951697216289163687202823978002",
+                                "price": "32.951697216289163687202823978002",
                                 "price_delta": "0",
+                                "initial_price_orig": null,
+                                "price_orig": null,
+                                "price_delta_orig": "0",
+                                "initial_price_usd": "37.466313000185518054389028083023",
+                                "price_usd": "37.466313000185518054389028083023",
+                                "price_delta_usd": "0",
                                 "details": []
                               }
                             ]
@@ -8007,8 +7690,8 @@
                                 "currency": "USD",
                                 "calculation_type": "TOTAL_USD",
                                 "title": "Total, USD",
-                                "initial_price": "5884829.505892111581",
-                                "price": "5884829.505892111581",
+                                "initial_price": "37.466313000185518054389028083023",
+                                "price": "37.466313000185518054389028083023",
                                 "price_delta": "0",
                                 "details": []
                               }
@@ -8176,74 +7859,6 @@
             }
           }
         }
-      },
-      "viewOrganizationResponse": {
-        "description": "Organization retrieved successfully",
-        "content": {
-          "application/json": {
-            "schema": {
-              "allOf": [
-                {
-                  "$ref": "#/components/schemas/200"
-                },
-                {
-                  "$ref": "#/components/schemas/viewOrganizationResponse"
-                }
-              ]
-            }
-          }
-        }
-      },
-      "createOrganizationResponse": {
-        "description": "Organization created successfully",
-        "content": {
-          "application/json": {
-            "schema": {
-              "allOf": [
-                {
-                  "$ref": "#/components/schemas/200"
-                },
-                {
-                  "$ref": "#/components/schemas/createOrganizationResponse"
-                }
-              ]
-            }
-          }
-        }
-      },
-      "updateOrganizationResponse": {
-        "description": "Organization updated successfully",
-        "content": {
-          "application/json": {
-            "schema": {
-              "allOf": [
-                {
-                  "$ref": "#/components/schemas/200"
-                },
-                {
-                  "$ref": "#/components/schemas/updateOrganizationResponse"
-                }
-              ]
-            }
-          }
-        }
-      },
-      "deactivateOrganizationResponse": {
-        "description": "Organization deactivated successfully",
-        "content": {
-          "application/json": {
-            "schema": {
-              "allOf": [
-                {
-                  "$ref": "#/components/schemas/200"
-                },
-                {
-                  "$ref": "#/components/schemas/deactivateOrganizationResponse"
-                }
-              ]
-            }
-          }
-        }
       }
     },
     "parameters": {
@@ -8279,19 +7894,11 @@
         "type": "apiKey",
         "in": "header",
         "name": "Authorization",
-        "description": "Send your sk_key as header Authorization: {apiKey}"
+        "description": "Your API key that starts with sk_live or sk_test. You can create yours at go.bitgpt.xyz/api-keys."
       }
     }
   },
   "tags": [
-    {
-      "name": "Authentication",
-      "description": "Authentication endpoints"
-    },
-    {
-      "name": "Example",
-      "description": "Examples"
-    },
     {
       "name": "Payments",
       "description": "Invoice and payment management endpoints"
@@ -8299,6 +7906,10 @@
     {
       "name": "Products",
       "description": "Product management endpoints"
+    },
+    {
+      "name": "dev-api",
+      "description": "Developer API endpoints"
     }
   ],
   "webhooks": {
