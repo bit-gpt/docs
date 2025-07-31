@@ -1321,7 +1321,7 @@
             "description": "Timestamp when the webhook was last updated"
           }
         },
-        "additionalProperties": false,
+        
         "required": [
           "id",
           "label",
@@ -1375,7 +1375,7 @@
           "url",
           "events"
         ],
-        "additionalProperties": false,
+        
         "examples": [
           {
             "label": "example",
@@ -1512,7 +1512,7 @@
           "url",
           "events"
         ],
-        "additionalProperties": false,
+        
         "examples": [
           {
             "label": "example2",
@@ -1747,8 +1747,7 @@
                     "type": "number",
                     "description": "Average delay in seconds for webhook deliveries"
                   }
-                },
-                "additionalProperties": false
+                }
               },
               "top_events": {
                 "type": [
@@ -1768,8 +1767,7 @@
                       "type": "integer",
                       "description": "Number of occurrences"
                     }
-                  },
-                  "additionalProperties": false
+                  }
                 }
               },
               "top_failed_urls": {
@@ -1790,8 +1788,7 @@
                       "type": "integer",
                       "description": "Number of failed deliveries"
                     }
-                  },
-                  "additionalProperties": false
+                  }
                 }
               },
               "hourly_metrics": {
@@ -1812,8 +1809,7 @@
                       "type": "integer",
                       "description": "Total number of webhook deliveries in this hour"
                     }
-                  },
-                  "additionalProperties": false
+                  }
                 }
               },
               "total": {
@@ -1827,8 +1823,7 @@
                     "type": "integer",
                     "description": "Total number of event subscriptions"
                   }
-                },
-                "additionalProperties": false
+                }
               }
             },
             "required": [
@@ -1837,8 +1832,7 @@
               "top_failed_urls",
               "hourly_metrics",
               "total"
-            ],
-            "additionalProperties": false
+            ]
           }
         },
         "required": [
@@ -1918,8 +1912,7 @@
                     "type": "number",
                     "description": "Average delay in seconds for webhook deliveries"
                   }
-                },
-                "additionalProperties": false
+                }
               },
               "last_events": {
                 "type": [
@@ -2025,8 +2018,7 @@
                       ],
                       "description": "Timestamp when the event was last updated"
                     }
-                  },
-                  "additionalProperties": false
+                  }
                 }
               },
               "day_top_events": {
@@ -2047,8 +2039,7 @@
                       "type": "integer",
                       "description": "Number of occurrences"
                     }
-                  },
-                  "additionalProperties": false
+                  }
                 }
               },
               "day_hourly_metrics": {
@@ -2069,8 +2060,7 @@
                       "type": "integer",
                       "description": "Number of webhook deliveries in this hour"
                     }
-                  },
-                  "additionalProperties": false
+                  }
                 }
               }
             },
@@ -2079,8 +2069,7 @@
               "last_events",
               "day_top_events",
               "day_hourly_metrics"
-            ],
-            "additionalProperties": false
+            ]
           }
         },
         "required": [
@@ -2271,7 +2260,7 @@
             "description": "Delay in seconds before the webhook event is sent"
           }
         },
-        "additionalProperties": false,
+        
         "required": [
           "id",
           "organization_id",
@@ -2375,8 +2364,7 @@
             },
             "required": [
               "events"
-            ],
-            "additionalProperties": false
+            ]
           }
         },
         "required": [
@@ -2450,7 +2438,7 @@
           "created_at",
           "updated_at"
         ],
-        "additionalProperties": false,
+        
         "examples": [
           {
             "status": 200,
@@ -2514,7 +2502,7 @@
         "required": [
           "label"
         ],
-        "additionalProperties": false,
+        
         "examples": [
           {
             "label": "Production API Key",
@@ -2703,8 +2691,7 @@
                     ],
                     "description": "Number of distinct API keys used"
                   }
-                },
-                "additionalProperties": false
+                }
               },
               "most_used_api_key": {
                 "type": [
@@ -2723,8 +2710,7 @@
                     "type": "integer",
                     "description": "Number of times this API key was used"
                   }
-                },
-                "additionalProperties": false
+                }
               },
               "ip_metrics": {
                 "type": [
@@ -2754,8 +2740,7 @@
                       "type": "number",
                       "description": "Error rate percentage for this IP"
                     }
-                  },
-                  "additionalProperties": false
+                  }
                 }
               },
               "hourly_metrics": {
@@ -2787,8 +2772,7 @@
                       "type": "number",
                       "description": "Average latency in milliseconds for this hour"
                     }
-                  },
-                  "additionalProperties": false
+                  }
                 }
               },
               "api_key_metrics_30d": {
@@ -2811,8 +2795,7 @@
                       "type": "integer",
                       "description": "Total number of requests made with this API key"
                     }
-                  },
-                  "additionalProperties": false
+                  }
                 }
               }
             },
@@ -2822,8 +2805,7 @@
               "ip_metrics",
               "hourly_metrics",
               "api_key_metrics_30d"
-            ],
-            "additionalProperties": false
+            ]
           }
         },
         "required": [
@@ -2905,8 +2887,7 @@
             },
             "required": [
               "scopes"
-            ],
-            "additionalProperties": false
+            ]
           }
         },
         "required": [
@@ -3045,7 +3026,7 @@
             ]
           }
         },
-        "additionalProperties": false,
+        
         "examples": [
           {
             "id": "file_0196b6e6-54e3-796d-9c6a-2862a5fef597",
@@ -3092,8 +3073,7 @@
         },
         "required": [
           "file"
-        ],
-        "additionalProperties": false
+        ]
       },
       "uploadFileResponse": {
         "type": "object",
@@ -3157,15 +3137,13 @@
                   "limit",
                   "total",
                   "pages"
-                ],
-                "additionalProperties": false
+                ]
               }
             },
             "required": [
               "files",
               "pagination"
-            ],
-            "additionalProperties": false
+            ]
           }
         },
         "required": [
@@ -3400,8 +3378,7 @@
                 "payment_intent": {
                   "$ref": "#/components/schemas/paymentIntent"
                 }
-              },
-              "additionalProperties": false
+              }
             }
           },
           "calculations": {
@@ -3485,8 +3462,7 @@
                   "format": "mysql-date-time",
                   "description": "Last update timestamp"
                 }
-              },
-              "additionalProperties": false
+              }
             }
           },
           "calculation_summary": {
@@ -3553,8 +3529,7 @@
                 "type": "string",
                 "description": "Total price converted to specified currency"
               }
-            },
-            "additionalProperties": false
+            }
           },
           "organization": {
             "type": "object",
@@ -3571,8 +3546,7 @@
                 ],
                 "description": "Organization image URL"
               }
-            },
-            "additionalProperties": false
+            }
           },
           "payments": {
             "type": "array",
@@ -3646,7 +3620,7 @@
           "created_at",
           "updated_at"
         ],
-        "additionalProperties": false,
+        
         "examples": [
           {
             "id": "invoice_0197d634-7d8e-7615-8007-e37b992cdb30",
@@ -4086,7 +4060,7 @@
             ]
           }
         },
-        "additionalProperties": false,
+        
         "examples": [
           {
             "id": "pi_0197d634-7d90-7124-acc6-fc69c1a3598b",
@@ -4148,7 +4122,7 @@
                       "description": "Billing schema ID (optional for PRODUCT type). Required if product has multiple billing schemas."
                     }
                   },
-                  "additionalProperties": false,
+                  
                   "examples": [
                     {
                       "type": "PRODUCT",
@@ -4190,7 +4164,7 @@
                       "description": "Payment intent ID (optional for PAYMENT_INTENT type)"
                     }
                   },
-                  "additionalProperties": false,
+                  
                   "examples": [
                     {
                       "type": "PAYMENT_INTENT",
@@ -4226,7 +4200,7 @@
           "items",
           "customer_email"
         ],
-        "additionalProperties": false,
+        
         "examples": [
           {
             "customer_email": "test@test.tt",
@@ -4274,13 +4248,11 @@
               "id": {
                 "type": "string",
                 "description": "Created invoice ID"
-              },
-              "additionalProperties": false
+              }
             },
             "required": [
               "id"
-            ],
-            "additionalProperties": false
+            ]
           }
         },
         "required": [
@@ -4320,7 +4292,7 @@
             "description": "Currency for calculation summary (optional)"
           }
         },
-        "additionalProperties": false,
+        
         "examples": [
           [],
           {
@@ -4823,8 +4795,7 @@
             },
             "required": [
               "product"
-            ],
-            "additionalProperties": false
+            ]
           },
           {
             "type": "object",
@@ -4850,8 +4821,7 @@
             },
             "required": [
               "invoice"
-            ],
-            "additionalProperties": false
+            ]
           },
           {
             "type": "object",
@@ -4900,8 +4870,7 @@
                         "product_id",
                         "type",
                         "quantity"
-                      ],
-                      "additionalProperties": false
+                      ]
                     },
                     {
                       "type": "object",
@@ -4934,8 +4903,7 @@
                         "type",
                         "price",
                         "currency"
-                      ],
-                      "additionalProperties": false
+                      ]
                     }
                   ]
                 }
@@ -4943,8 +4911,7 @@
             },
             "required": [
               "items"
-            ],
-            "additionalProperties": false
+            ]
           }
         ],
         "examples": [
@@ -5131,7 +5098,7 @@
             "description": "Image URL for the logo of the network."
           }
         },
-        "additionalProperties": false,
+        
         "examples": [
           {
             "decimals": 18,
@@ -5187,8 +5154,7 @@
           "type",
           "filters",
           "metadata"
-        ],
-        "additionalProperties": false
+        ]
       },
       "listInvoiceProvidersResponse": {
         "type": "object",
@@ -5202,13 +5168,11 @@
                 "items": {
                   "$ref": "#/components/schemas/provider"
                 }
-              },
-              "additionalProperties": false
+              }
             },
             "required": [
               "providers"
-            ],
-            "additionalProperties": false
+            ]
           }
         },
         "required": [
@@ -5347,7 +5311,7 @@
             "$ref": "#/components/schemas/file"
           }
         },
-        "additionalProperties": false,
+        
         "examples": [
           {
             "id": "product_01971675-8d84-79cb-8daa-304ca034b067",
@@ -5460,7 +5424,7 @@
             }
           }
         },
-        "additionalProperties": false,
+        
         "examples": [
           {
             "name": "ONE_TIME PRODUCT #2",
@@ -5845,7 +5809,7 @@
           "type",
           "base_price"
         ],
-        "additionalProperties": false,
+        
         "examples": [
           {
             "name": "Basic Product",
@@ -6028,8 +5992,7 @@
           "ends_at",
           "price_per_unit",
           "metric"
-        ],
-        "additionalProperties": false
+        ]
       },
       "billingConfigurationUpdate": {
         "allOf": [
@@ -6089,8 +6052,7 @@
           "metric_key",
           "name",
           "aggregation_type"
-        ],
-        "additionalProperties": false
+        ]
       },
       "billingMetricUpdate": {
         "allOf": [
@@ -6176,13 +6138,11 @@
               "id": {
                 "type": "string",
                 "description": "Created product ID"
-              },
-              "additionalProperties": false
+              }
             },
             "required": [
               "id"
-            ],
-            "additionalProperties": false
+            ]
           }
         },
         "required": [
@@ -6283,8 +6243,7 @@
             },
             "required": [
               "id"
-            ],
-            "additionalProperties": false
+            ]
           }
         },
         "required": [
@@ -6499,8 +6458,7 @@
                 "log",
                 "validator",
                 "support_id"
-              ],
-              "additionalProperties": false
+              ]
             }
           }
         }
@@ -6599,8 +6557,7 @@
                     "log",
                     "validator",
                     "support_id"
-                  ],
-                  "additionalProperties": false
+                  ]
                 },
                 {
                   "properties": {
@@ -6709,8 +6666,7 @@
                     "log",
                     "validator",
                     "support_id"
-                  ],
-                  "additionalProperties": false
+                  ]
                 },
                 {
                   "properties": {
@@ -6819,8 +6775,7 @@
                     "log",
                     "validator",
                     "support_id"
-                  ],
-                  "additionalProperties": false
+                  ]
                 },
                 {
                   "properties": {
@@ -7204,8 +7159,7 @@
                               "type": "string",
                               "description": "Total amount in the original currency"
                             }
-                          },
-                          "additionalProperties": false
+                          }
                         },
                         "currency": {
                           "$ref": "#/components/schemas/currency",
@@ -7479,8 +7433,7 @@
                                     "price",
                                     "price_delta",
                                     "details"
-                                  ],
-                                  "additionalProperties": false
+                                  ]
                                 }
                               },
                               "total": {
@@ -7503,15 +7456,13 @@
                               }
                             }
                           }
-                        },
-                        "additionalProperties": false
+                        }
                       },
                       "required": [
                         "total",
                         "currency",
                         "items"
-                      ],
-                      "additionalProperties": false
+                      ]
                     }
                   },
                   "required": [

@@ -205,7 +205,8 @@
                 "icon": "credit-card",
                 "pages": [
                   "recipes/accept-payment",
-                  "recipes/handle-providers"
+                  "recipes/handle-providers",
+                  "recipes/redirect-checkout"
                 ]
               },
               {

@@ -11,15 +11,18 @@ sidebarTitle: "Accept a payment"
   <Step title="Create a payment" icon="receipt">
     Use this simple payment intent payload to create a payment for any arbitrary amount.
 
-    <CardGroup cols={3}>
+    <CardGroup cols={2}>
       <Card title="Currencies" icon="dollar-sign" href="/developer-resources/schemas/currency" arrow="true">
-        List all available currencies.
+        Your customers can pay you with any currency of their choice, we automatically settle it for you.
       </Card>
       <Card title="Idempotency" icon="fingerprint" href="/developer-resources/get-started/idempotency" arrow="true">
-        Learn about idempotency.
+        We support idempotent requests to help you retry safely without creating duplicate payments.
       </Card>
       <Card title="Payment schema" icon="brackets-curly" href="/developer-resources/reference/payments/create-an-invoice" arrow="true">
-        See the payment creation schema.
+        The create invoice API supports many more parameters to adapt to your business needs, read more here.
+      </Card>
+      <Card title="Redirect your customer" icon="arrow-up-right-from-square" href="/recipes/redirect-checkout" arrow="true">
+        You can pass `redirect_url` to send your customers to a custom link. It supports dynamic data as well.
       </Card>
     </CardGroup>
 
