@@ -99,7 +99,38 @@
                     "group": "Invoices",
                     "icon": "receipt",
                     "pages": [
-                      "developer-resources/webhooks/events/payment-completed"
+                      "developer-resources/webhooks/events/invoices/invoice-created",
+                      "developer-resources/webhooks/events/invoices/invoice-updated",
+                      "developer-resources/webhooks/events/invoices/invoice-completed",
+                      "developer-resources/webhooks/events/invoices/invoice-cancelled"
+                    ]
+                  },
+                  {
+                    "group": "Payments",
+                    "icon": "credit-card",
+                    "pages": [
+                      "developer-resources/webhooks/events/payments/payment-created",
+                      "developer-resources/webhooks/events/payments/payment-updated",
+                      "developer-resources/webhooks/events/payments/payment-completed",
+                      "developer-resources/webhooks/events/payments/payment-cancelled"
+                    ]
+                  },
+                  {
+                    "group": "Products",
+                    "icon": "conveyor-belt-arm",
+                    "pages": [
+                      "developer-resources/webhooks/events/products/product-created",
+                      "developer-resources/webhooks/events/products/product-updated",
+                      "developer-resources/webhooks/events/products/product-deleted"
+                    ]
+                  },
+                  {
+                    "group": "API Keys",
+                    "icon": "key",
+                    "pages": [
+                      "developer-resources/webhooks/events/api-keys/api_key-created",
+                      "developer-resources/webhooks/events/api-keys/api_key-updated",
+                      "developer-resources/webhooks/events/api-keys/api_key-deleted"
                     ]
                   }
                 ]
@@ -119,7 +150,6 @@
                   "developer-resources/schemas/invoice",
                   "developer-resources/schemas/file",
                   "developer-resources/schemas/product",
-                  "developer-resources/schemas/organization",
                   "developer-resources/schemas/api-key",
                   "developer-resources/schemas/webhook"
                 ]

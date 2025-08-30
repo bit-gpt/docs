@@ -278,7 +278,7 @@
       }
     },
     "/developers/webhooks/queue": {
-      "get": {
+      "post": {
         "summary": "List webhook queue items",
         "description": "List all webhook queue items for the organization",
         "operationId": "listWebhooksQueue",
@@ -292,6 +292,9 @@
             "ApiKeyAuth": []
           }
         ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/listDeveloperQueueRequest"
+        },
         "responses": {
           "200": {
             "$ref": "#/components/responses/listDeveloperWebhooksQueueResponse"
@@ -301,6 +304,48 @@
           },
           "403": {
             "$ref": "#/components/responses/403"
+          }
+        }
+      }
+    },
+    "/developers/webhooks/queue/{id}": {
+      "get": {
+        "summary": "Get a webhook queue item",
+        "description": "Get a specific webhook queue item by ID",
+        "operationId": "getWebhookQueueItem",
+        "tags": [
+          "Webhooks",
+          "dev-api"
+        ],
+        "security": [
+          {
+            "BearerAuth": [],
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Webhook queue item ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/viewDeveloperWebhooksQueueItemResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
           }
         }
       }
@@ -362,6 +407,62 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/listDeveloperWebhookEventsResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          }
+        }
+      }
+    },
+    "/developers/webhooks/events/documentation": {
+      "get": {
+        "summary": "Get webhook events",
+        "description": "Get a list of available webhook event types",
+        "operationId": "getWebhookEventsDocumentation",
+        "tags": [
+          "Webhooks",
+          "dev-api"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/documentationDeveloperWebhookEventsResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          }
+        }
+      }
+    },
+    "/developers/webhooks/events/simulate": {
+      "post": {
+        "summary": "Simulate webhook event",
+        "description": "Simulate a webhook event for testing purposes",
+        "operationId": "simulateWebhookEvent",
+        "tags": [
+          "Webhooks",
+          "dev-api"
+        ],
+        "security": [
+          {
+            "BearerAuth": [],
+            "ApiKeyAuth": []
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/simulateDeveloperWebhookEventRequest"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/simulateDeveloperWebhookEventResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
           },
           "401": {
             "$ref": "#/components/responses/401"
@@ -1167,7 +1268,7 @@
           "BITCOIN"
         ]
       },
-      "200": {
+      "Response200": {
         "type": "object",
         "properties": {
           "status": {
@@ -1282,17 +1383,13 @@
             "type": "array",
             "description": "List of events this webhook subscribes to",
             "items": {
-              "type": "string"
+              "$ref": "#/components/schemas/webhookEvent",
+              "description": "Event type for the webhook"
             }
           },
           "secret": {
             "type": "string",
             "description": "Secret used to sign webhook payloads"
-          },
-          "name": {
-            "type": "string",
-            "description": "Name for the webhook, used for display purposes",
-            "maxLength": 255
           },
           "description": {
             "type": [
@@ -1300,6 +1397,11 @@
               "null"
             ],
             "description": "Description for the webhook"
+          },
+          "enabled": {
+            "type": "number",
+            "description": "Indicates if the webhook is currently enabled",
+            "default": 1
           },
           "created_at": {
             "type": "string",
@@ -1319,15 +1421,37 @@
               "2025-06-29 16:03:44"
             ],
             "description": "Timestamp when the webhook was last updated"
+          },
+          "day_metrics": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/webhookDayMetrics"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hourly_metrics": {
+            "description": "Hourly metrics for the last 24 hours",
+            "oneOf": [
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/webhookHourlyMetrics"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
-        
         "required": [
           "id",
           "label",
           "url",
           "events",
-          "name",
           "description",
           "created_at",
           "updated_at"
@@ -1342,6 +1466,13 @@
             "description": "Human-readable label for the webhook",
             "maxLength": 255
           },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Description for the webhook"
+          },
           "url": {
             "type": "string",
             "format": "uri",
@@ -1351,23 +1482,9 @@
             "type": "array",
             "description": "List of events this webhook subscribes to",
             "items": {
-              "type": "string"
+              "$ref": "#/components/schemas/webhookEvent",
+              "description": "Event type for the webhook"
             }
-          },
-          "name": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Name for the webhook",
-            "maxLength": 255
-          },
-          "description": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Description for the webhook"
           }
         },
         "required": [
@@ -1375,7 +1492,6 @@
           "url",
           "events"
         ],
-        
         "examples": [
           {
             "label": "example",
@@ -1383,7 +1499,6 @@
               "api_key.created"
             ],
             "url": "https://api-beta-ha72hg.bitgpt.xyz/demo/webhook",
-            "name": "Example Webhook",
             "description": "This webhook is used for demonstration purposes"
           }
         ]
@@ -1435,6 +1550,8 @@
                 "secret": "whs_live_MDE5N2JiYmUtZDI4Ni03Yjg3LTk5ZmEtNTg3MWJhODEzMmYyX2JpdGdwdA",
                 "label": "example",
                 "url": "https://api-beta-ha72hg.bitgpt.xyz/demo/webhook",
+                "description": "Example webhook for testing",
+                "enabled": 1,
                 "created_at": "2025-06-29 14:52:14",
                 "updated_at": null,
                 "events": [
@@ -1462,6 +1579,8 @@
               "secret": "whs_live_MDA5N2JiVmU5ZDI4Ni03Yjg3xTkYZmEtxTg3MtJhODEzMmYyX4JpdGdwdA",
               "label": "example",
               "url": "https://api-beta-ha72hg.bitgpt.xyz/demo/webhook",
+              "description": "Example webhook for testing",
+              "enabled": 1,
               "created_at": "2025-06-29 14:52:14",
               "updated_at": null,
               "events": [
@@ -1479,6 +1598,13 @@
             "description": "Human-readable label for the webhook",
             "maxLength": 255
           },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Description for the webhook"
+          },
           "url": {
             "type": "string",
             "format": "uri",
@@ -1490,21 +1616,6 @@
             "items": {
               "type": "string"
             }
-          },
-          "name": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Name for the webhook",
-            "maxLength": 255
-          },
-          "description": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Description for the webhook"
           }
         },
         "required": [
@@ -1512,7 +1623,6 @@
           "url",
           "events"
         ],
-        
         "examples": [
           {
             "label": "example2",
@@ -1721,33 +1831,8 @@
             "type": "object",
             "properties": {
               "day_metrics": {
-                "type": "object",
-                "properties": {
-                  "total": {
-                    "type": "integer",
-                    "description": "Total number of webhook deliveries"
-                  },
-                  "success": {
-                    "type": "integer",
-                    "description": "Number of successful webhook deliveries"
-                  },
-                  "failed": {
-                    "type": "integer",
-                    "description": "Number of failed webhook deliveries"
-                  },
-                  "pending": {
-                    "type": "integer",
-                    "description": "Number of pending webhook deliveries"
-                  },
-                  "retry_rate_pct": {
-                    "type": "number",
-                    "description": "Percentage of webhook deliveries that required retries"
-                  },
-                  "avg_delay_sec": {
-                    "type": "number",
-                    "description": "Average delay in seconds for webhook deliveries"
-                  }
-                }
+                "description": "Daily metrics for webhooks",
+                "$ref": "#/components/schemas/webhookDayMetrics"
               },
               "top_events": {
                 "type": [
@@ -1792,24 +1877,13 @@
                 }
               },
               "hourly_metrics": {
+                "description": "Hourly metrics for the last 24 hours",
                 "type": [
                   "array",
-                  "object",
                   "null"
                 ],
-                "description": "Hourly metrics for the last 24 hours",
                 "items": {
-                  "type": "object",
-                  "properties": {
-                    "hour": {
-                      "type": "string",
-                      "description": "Hour in format YYYY-MM-DD HH:00:00"
-                    },
-                    "count": {
-                      "type": "integer",
-                      "description": "Total number of webhook deliveries in this hour"
-                    }
-                  }
+                  "$ref": "#/components/schemas/webhookHourlyMetrics"
                 }
               },
               "total": {
@@ -1824,6 +1898,20 @@
                     "description": "Total number of event subscriptions"
                   }
                 }
+              },
+              "last_events": {
+                "type": [
+                  "array",
+                  "object"
+                ],
+                "description": "Last 10 webhook events",
+                "items": {
+                  "$ref": "#/components/schemas/developersWebhookQueue"
+                }
+              },
+              "latency": {
+                "description": "Webhook latency metrics",
+                "$ref": "#/components/schemas/webhookLatencyMetrics"
               }
             },
             "required": [
@@ -1847,7 +1935,7 @@
                 "failed": 2,
                 "pending": 2,
                 "retry_rate_pct": 33.33,
-                "avg_delay_sec": 6.44
+                "avg_delay_ms": 6.44
               },
               "top_events": [
                 {
@@ -1874,7 +1962,70 @@
               "total": {
                 "webhooks": 2,
                 "events_subscribed": 4
-              }
+              },
+              "last_events": [
+                {
+                  "id": "125",
+                  "webhook_id": "webhook_0197bc00-48b8-7f8e-a84e-7bf59dea2563",
+                  "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
+                  "url": "https://url.com",
+                  "event": "api_key.updated",
+                  "resource_id": "1",
+                  "payload": null,
+                  "response_status": 404,
+                  "response_body": "{\"body\": \"123\"}",
+                  "error": {
+                    "error": "123"
+                  },
+                  "retries": 0,
+                  "created_at": "2025-07-01 23:26:30",
+                  "updated_at": "2025-07-01 23:35:57",
+                  "first_sent_at": null,
+                  "delay_ms": 5,
+                  "done": 0
+                },
+                {
+                  "id": "124",
+                  "webhook_id": "webhook_0197bc00-48b8-7f8e-a84e-7bf59dea2563",
+                  "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
+                  "url": "https://url.com",
+                  "event": "api_key.updated",
+                  "resource_id": "1",
+                  "payload": {
+                    "name": "Ho",
+                    "description": "Hu"
+                  },
+                  "response_status": 300,
+                  "response_body": "{\"body\": \"123\"}",
+                  "error": {
+                    "error": "123"
+                  },
+                  "retries": 0,
+                  "created_at": "2025-07-01 17:36:19",
+                  "updated_at": "2025-07-01 23:35:26",
+                  "first_sent_at": null,
+                  "delay_ms": 10,
+                  "done": 0
+                },
+                {
+                  "id": "123",
+                  "webhook_id": "webhook_0197bc00-48b8-7f8e-a84e-7bf59dea2563",
+                  "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
+                  "url": "https://url.com",
+                  "event": "api_key.created",
+                  "resource_id": "1",
+                  "payload": null,
+                  "response_status": 200,
+                  "response_body": null,
+                  "error": null,
+                  "retries": 1,
+                  "created_at": "2025-07-01 17:36:19",
+                  "updated_at": "2025-07-01 23:35:11",
+                  "first_sent_at": null,
+                  "delay_ms": 4,
+                  "done": 0
+                }
+              ]
             }
           }
         ]
@@ -1886,33 +2037,7 @@
             "type": "object",
             "properties": {
               "day_metrics": {
-                "type": "object",
-                "properties": {
-                  "total": {
-                    "type": "integer",
-                    "description": "Total number of webhook deliveries"
-                  },
-                  "success": {
-                    "type": "integer",
-                    "description": "Number of successful webhook deliveries"
-                  },
-                  "failed": {
-                    "type": "integer",
-                    "description": "Number of failed webhook deliveries"
-                  },
-                  "pending": {
-                    "type": "integer",
-                    "description": "Number of pending webhook deliveries"
-                  },
-                  "retry_rate_pct": {
-                    "type": "number",
-                    "description": "Average number of retries per webhook delivery"
-                  },
-                  "avg_delay_sec": {
-                    "type": "number",
-                    "description": "Average delay in seconds for webhook deliveries"
-                  }
-                }
+                "$ref": "#/components/schemas/webhookDayMetrics"
               },
               "last_events": {
                 "type": [
@@ -1921,107 +2046,10 @@
                 ],
                 "description": "Last 10 webhook events",
                 "items": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "string",
-                      "description": "Unique identifier for the webhook event"
-                    },
-                    "webhook_id": {
-                      "type": "string",
-                      "description": "ID of the webhook that triggered this event"
-                    },
-                    "organization_id": {
-                      "type": "string",
-                      "description": "ID of the organization associated with this webhook"
-                    },
-                    "url": {
-                      "type": "string",
-                      "format": "uri",
-                      "description": "Webhook URL where the event was sent"
-                    },
-                    "resource_id": {
-                      "type": "string",
-                      "description": "ID of the resource associated with this event"
-                    },
-                    "event": {
-                      "type": "string",
-                      "description": "Event name"
-                    },
-                    "response_status": {
-                      "type": [
-                        "integer",
-                        "null"
-                      ],
-                      "description": "HTTP response status code"
-                    },
-                    "retries": {
-                      "type": "integer",
-                      "description": "Number of retries"
-                    },
-                    "done": {
-                      "type": "integer",
-                      "description": "Whether the delivery is complete (1) or pending (0)"
-                    },
-                    "payload": {
-                      "type": [
-                        "object",
-                        "null"
-                      ],
-                      "description": "Payload sent with the webhook event"
-                    },
-                    "response_body": {
-                      "type": [
-                        "string",
-                        "null"
-                      ],
-                      "description": "Response body received from the webhook URL"
-                    },
-                    "error": {
-                      "type": [
-                        "object",
-                        "null"
-                      ],
-                      "description": "Error details if the webhook delivery failed"
-                    },
-                    "delay_ms": {
-                      "type": [
-                        "integer",
-                        "null"
-                      ],
-                      "description": "Delay in seconds before the event was sent"
-                    },
-                    "first_sent_at": {
-                      "type": [
-                        "string",
-                        "null"
-                      ],
-                      "format": "mysql-date-time",
-                      "description": "Timestamp when the event was first sent"
-                    },
-                    "created_at": {
-                      "type": "string",
-                      "format": "mysql-date-time",
-                      "examples": [
-                        "2025-06-29 16:03:44"
-                      ],
-                      "description": "Timestamp when the event was created"
-                    },
-                    "updated_at": {
-                      "type": [
-                        "string",
-                        "null"
-                      ],
-                      "format": "mysql-date-time",
-                      "examples": [
-                        "2025-06-29 16:03:44"
-                      ],
-                      "description": "Timestamp when the event was last updated"
-                    }
-                  }
+                  "$ref": "#/components/schemas/developersWebhookQueue"
                 }
               },
-              "day_top_events": {
+              "top_events": {
                 "type": [
                   "array",
                   "object",
@@ -2042,23 +2070,33 @@
                   }
                 }
               },
-              "day_hourly_metrics": {
+              "hourly_metrics": {
+                "description": "Hourly metrics for the last 24 hours",
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "$ref": "#/components/schemas/webhookHourlyMetrics"
+                }
+              },
+              "top_failed_urls": {
                 "type": [
                   "array",
                   "object",
                   "null"
                 ],
-                "description": "Hourly metrics for the last 24 hours",
+                "description": "Top 5 URLs with failed deliveries",
                 "items": {
                   "type": "object",
                   "properties": {
-                    "hour": {
+                    "url": {
                       "type": "string",
-                      "description": "Hour in format YYYY-MM-DD HH:00:00"
+                      "description": "Webhook URL"
                     },
                     "count": {
                       "type": "integer",
-                      "description": "Number of webhook deliveries in this hour"
+                      "description": "Number of failed deliveries"
                     }
                   }
                 }
@@ -2067,8 +2105,9 @@
             "required": [
               "day_metrics",
               "last_events",
-              "day_top_events",
-              "day_hourly_metrics"
+              "top_events",
+              "hourly_metrics",
+              "top_failed_urls"
             ]
           }
         },
@@ -2084,7 +2123,7 @@
                 "failed": 2,
                 "pending": 3,
                 "retry_rate_pct": 33.33,
-                "avg_delay_sec": 6.33
+                "avg_delay_ms": 6.33
               },
               "last_events": [
                 {
@@ -2161,6 +2200,224 @@
           }
         ]
       },
+      "webhookEvent": {
+        "type": "string",
+        "description": "Type of webhook event that occurred",
+        "oneOf": [
+          {
+            "type": "string",
+            "enum": [
+              "api_key.created"
+            ],
+            "description": "Webhook event for when an API key is created"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "api_key.updated"
+            ],
+            "description": "Webhook event for when an API key is updated"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "api_key.deleted"
+            ],
+            "description": "Webhook event for when an API key is deleted"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "product.created"
+            ],
+            "description": "Webhook event for when a product is created"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "product.updated"
+            ],
+            "description": "Webhook event for when a product is updated"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "product.deleted"
+            ],
+            "description": "Webhook event for when a product is deleted"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "invoice.created"
+            ],
+            "description": "Webhook event for when an invoice is created"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "invoice.updated"
+            ],
+            "description": "Webhook event for when an invoice is updated"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "invoice.completed"
+            ],
+            "description": "Webhook event for when an invoice is completed"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "invoice.cancelled"
+            ],
+            "description": "Webhook event for when an invoice is canceled"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "payment.created"
+            ],
+            "description": "Webhook event for when a payment is created"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "payment.updated"
+            ],
+            "description": "Webhook event for when a payment is updated"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "payment.completed"
+            ],
+            "description": "Webhook event for when a payment is completed"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "payment.cancelled"
+            ],
+            "description": "Webhook event for when a payment is cancelled"
+          }
+        ],
+        "examples": [
+          "product.created",
+          "invoice.completed"
+        ]
+      },
+      "webhookDayMetrics": {
+        "type": "object",
+        "properties": {
+          "webhook_id": {
+            "type": "string",
+            "description": "Unique identifier for the webhook"
+          },
+          "total": {
+            "type": "integer",
+            "description": "Total number of webhook deliveries"
+          },
+          "success": {
+            "type": "integer",
+            "description": "Number of successful webhook deliveries"
+          },
+          "failed": {
+            "type": "integer",
+            "description": "Number of failed webhook deliveries"
+          },
+          "pending": {
+            "type": "integer",
+            "description": "Number of pending webhook deliveries"
+          },
+          "retry_rate_pct": {
+            "type": "number",
+            "description": "Average number of retries per webhook delivery"
+          },
+          "avg_delay_ms": {
+            "type": "number",
+            "description": "Average delay in seconds for webhook deliveries"
+          }
+        }
+      },
+      "webhookHourlyMetrics": {
+        "type": "object",
+        "description": "Hourly metrics",
+        "properties": {
+          "webhook_id": {
+            "type": "string",
+            "description": "ID of the webhook for which metrics are being reported"
+          },
+          "hour": {
+            "type": "string",
+            "description": "Hour in format YYYY-MM-DD HH:00:00"
+          },
+          "total": {
+            "type": "integer",
+            "description": "Total number of webhook deliveries in this hour"
+          },
+          "success": {
+            "type": "integer",
+            "description": "Number of successful webhook deliveries in this hour"
+          },
+          "failed": {
+            "type": "integer",
+            "description": "Number of failed webhook deliveries in this hour"
+          },
+          "pending": {
+            "type": "integer",
+            "description": "Number of pending webhook deliveries in this hour"
+          }
+        },
+        "required": [
+          "hour",
+          "total",
+          "success",
+          "failed",
+          "pending"
+        ]
+      },
+      "webhookLatencyMetrics": {
+        "type": "object",
+        "properties": {
+          "min": {
+            "type": "number",
+            "format": "float",
+            "description": "Minimum latency in milliseconds for webhook deliveries"
+          },
+          "max": {
+            "type": "number",
+            "format": "float",
+            "description": "Maximum latency in milliseconds for webhook deliveries"
+          },
+          "avg": {
+            "type": "number",
+            "format": "float",
+            "description": "Average latency in milliseconds for webhook deliveries"
+          },
+          "p50": {
+            "type": "number",
+            "format": "float",
+            "description": "50th percentile latency in milliseconds for webhook deliveries"
+          },
+          "p90": {
+            "type": "number",
+            "format": "float",
+            "description": "90th percentile latency in milliseconds for webhook deliveries"
+          },
+          "p95": {
+            "type": "number",
+            "format": "float",
+            "description": "95th percentile latency in milliseconds for webhook deliveries"
+          },
+          "p99": {
+            "type": "number",
+            "format": "float",
+            "description": "99th percentile latency in milliseconds for webhook deliveries"
+          }
+        }
+      },
       "developersWebhookQueue": {
         "type": "object",
         "properties": {
@@ -2196,6 +2453,10 @@
           "done": {
             "type": "integer",
             "description": "Flag indicating if the webhook event has been successfully processed (1) or not (0)"
+          },
+          "is_simulator": {
+            "type": "integer",
+            "description": "Flag indicating if this webhook event is for a simulator (1) or not (0)"
           },
           "created_at": {
             "type": "string",
@@ -2260,7 +2521,6 @@
             "description": "Delay in seconds before the webhook event is sent"
           }
         },
-        
         "required": [
           "id",
           "organization_id",
@@ -2270,13 +2530,91 @@
           "resource_id"
         ]
       },
+      "listDeveloperWebhookQueueRequest": {
+        "type": "object",
+        "description": "Request body for listing webhook queues with filters",
+        "properties": {
+          "webhook_id": {
+            "type": "array",
+            "description": "IDs of the webhooks to filter by",
+            "items": {
+              "type": "string",
+              "description": "Unique identifier for the webhook"
+            }
+          },
+          "created_at_from": {
+            "type": "string",
+            "format": "mysql-date-time",
+            "description": "Start date for filtering webhooks (inclusive)"
+          },
+          "created_at_to": {
+            "type": "string",
+            "format": "mysql-date-time",
+            "description": "End date for filtering webhooks (inclusive)"
+          },
+          "status": {
+            "type": "array",
+            "description": "Filter by webhook delivery status",
+            "items": {
+              "type": "string",
+              "description": "Status of the webhook delivery",
+              "enum": [
+                "warning",
+                "pending",
+                "success",
+                "failed",
+                "invalid",
+                "redirect"
+              ]
+            }
+          },
+          "events": {
+            "type": "array",
+            "description": "Filter by specific webhook events",
+            "items": {
+              "type": "string",
+              "description": "Event type for the webhook"
+            }
+          },
+          "search": {
+            "type": "string",
+            "description": "Search term to filter webhooks by label or URL"
+          },
+          "is_simulator": {
+            "type": "boolean",
+            "description": "Filter by whether the webhook created by a simulator"
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Maximum number of webhooks to return (default is 50, max is 1000)",
+            "default": 100
+          },
+          "offset": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Offset for pagination (default is 0)",
+            "default": 0
+          }
+        },
+        "required": []
+      },
       "listDeveloperWebhookQueueResponse": {
         "type": "object",
         "properties": {
           "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/developersWebhookQueue"
+            "type": "object",
+            "properties": {
+              "count": {
+                "type": "integer",
+                "description": "Total number of webhooks in the queue."
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/developersWebhookQueue"
+                }
+              }
             }
           }
         },
@@ -2285,49 +2623,87 @@
         ],
         "examples": [
           {
-            "data": [
-              {
-                "id": "123",
-                "webhook_id": "webhook_0197bc00-48b8-7f8e-a84e-7bf59dea2563",
-                "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
-                "url": "https://url.com",
-                "event": "api_key.created",
-                "resource_id": "1",
-                "payload": null,
-                "response_status": null,
-                "response_body": null,
-                "error": null,
-                "retries": 0,
-                "created_at": "2025-06-29 17:36:19",
-                "updated_at": null,
-                "first_sent_at": null,
-                "delay_ms": null,
-                "done": 0
-              },
-              {
-                "id": "124",
-                "webhook_id": "webhook_0197bc00-48b8-7f8e-a84e-7bf59dea2563",
-                "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
-                "url": "https://url.com",
-                "event": "api_key.updated",
-                "resource_id": "1",
-                "payload": {
-                  "name": "Ho",
-                  "description": "Hu"
+            "data": {
+              "count": 765,
+              "items": [
+                {
+                  "id": "123",
+                  "webhook_id": "webhook_0197bc00-48b8-7f8e-a84e-7bf59dea2563",
+                  "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
+                  "url": "https://url.com",
+                  "event": "api_key.created",
+                  "resource_id": "1",
+                  "payload": null,
+                  "response_status": null,
+                  "response_body": null,
+                  "error": null,
+                  "retries": 0,
+                  "created_at": "2025-06-29 17:36:19",
+                  "updated_at": null,
+                  "first_sent_at": null,
+                  "delay_ms": null,
+                  "done": 0,
+                  "is_simulator": 0
                 },
-                "response_status": 300,
-                "response_body": "{\"body\": \"123\"}",
-                "error": {
-                  "error": "123"
-                },
-                "retries": 0,
-                "created_at": "2025-06-29 17:38:39",
-                "updated_at": "2025-06-29 17:57:48",
-                "first_sent_at": null,
-                "delay_ms": null,
-                "done": 0
-              }
-            ]
+                {
+                  "id": "124",
+                  "webhook_id": "webhook_0197bc00-48b8-7f8e-a84e-7bf59dea2563",
+                  "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
+                  "url": "https://url.com",
+                  "event": "api_key.updated",
+                  "resource_id": "1",
+                  "payload": {
+                    "name": "Ho",
+                    "description": "Hu"
+                  },
+                  "response_status": 300,
+                  "response_body": "{\"body\": \"123\"}",
+                  "error": {
+                    "error": "123"
+                  },
+                  "retries": 0,
+                  "created_at": "2025-06-29 17:38:39",
+                  "updated_at": "2025-06-29 17:57:48",
+                  "first_sent_at": null,
+                  "delay_ms": null,
+                  "done": 0,
+                  "is_simulator": 0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "viewDeveloperWebhookQueueResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/developersWebhookQueue"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "examples": [
+          {
+            "data": {
+              "id": "123",
+              "webhook_id": "webhook_0197bc00-48b8-7f8e-a84e-7bf59dea2563",
+              "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
+              "url": "https://url.com",
+              "event": "api_key.created",
+              "resource_id": "1",
+              "payload": null,
+              "response_status": null,
+              "response_body": null,
+              "error": null,
+              "retries": 0,
+              "created_at": "2025-06-29 17:36:19",
+              "updated_at": null,
+              "first_sent_at": null,
+              "delay_ms": null,
+              "done": 0
+            }
           }
         ]
       },
@@ -2369,6 +2745,831 @@
         },
         "required": [
           "data"
+        ]
+      },
+      "getDeveloperWebhookEventsDocumentationResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "description": "An object containing the list of available webhook events with their documentation",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "description": {
+                  "type": "string",
+                  "description": "A description of the webhook event"
+                },
+                "requestBody": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "simulateDeveloperWebhookEventRequest": {
+        "type": "object",
+        "description": "Request body for simulating a webhook event",
+        "properties": {
+          "event": {
+            "type": "string",
+            "description": "The webhook event type to simulate",
+            "example": "api_key.created"
+          },
+          "webhook_id": {
+            "type": "string",
+            "description": "The ID of the webhook to simulate the event for",
+            "example": "webhook_0197bbbe-d286-73dd-8088-fc14dc526724"
+          }
+        },
+        "required": [
+          "event",
+          "webhook_id"
+        ],
+        "examples": [
+          {
+            "event": "api_key.created",
+            "webhook_id": "webhook_0197bbbe-d286-73dd-8088-fc14dc526724"
+          },
+          {
+            "event": "invoice.completed",
+            "webhook_id": "webhook_0197bbbe-d286-73dd-8088-fc14dc526724"
+          }
+        ]
+      },
+      "simulateDeveloperWebhookEventResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Confirmation message that the webhook event was simulated"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "examples": [
+          {
+            "message": "Webhook event simulated"
+          }
+        ]
+      },
+      "webhookPaymentCreatedRequest": {
+        "type": "object",
+        "properties": {
+          "webhook_id": {
+            "type": "string",
+            "description": "Unique identifier for the webhook",
+            "examples": [
+              "webhook_019833b4-e778-70f1-93d3-665a5a5a97f1"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL where webhook events will be sent",
+            "examples": [
+              "https://webhook-handler.com/webhooks"
+            ]
+          },
+          "event": {
+            "type": "string",
+            "const": "payment.created",
+            "description": "Type of webhook event that occurred",
+            "examples": [
+              "payment.created"
+            ]
+          },
+          "resource_id": {
+            "type": "string",
+            "description": "Created Payment identifier",
+            "examples": [
+              "payment_019833b4-e778-70f1-93d3-665a5a5a97f1"
+            ]
+          },
+          "payload": {
+            "description": "Details of the Payment that was created",
+            "$ref": "#/components/schemas/payment"
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "Timestamp when the event occurred",
+            "examples": [
+              "2025-08-20 20:56:36.456"
+            ]
+          }
+        },
+        "required": [
+          "webhook_id",
+          "url",
+          "event",
+          "resource_id",
+          "payload",
+          "timestamp"
+        ]
+      },
+      "webhookPaymentUpdatedRequest": {
+        "type": "object",
+        "properties": {
+          "webhook_id": {
+            "type": "string",
+            "description": "Unique identifier for the webhook",
+            "examples": [
+              "webhook_019833b9-fbc3-7ba8-ab99-c5ca0be991a6"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL where webhook events will be sent",
+            "examples": [
+              "https://webhook-handler.com/webhooks"
+            ]
+          },
+          "event": {
+            "type": "string",
+            "const": "payment.updated",
+            "description": "Type of webhook event that occurred",
+            "examples": [
+              "payment.updated"
+            ]
+          },
+          "resource_id": {
+            "type": "string",
+            "description": "Updated Payment identifier",
+            "examples": [
+              "payment_019833b9-fbc3-7ba8-ab99-c5ca0be991a6"
+            ]
+          },
+          "payload": {
+            "description": "Details of the Payment that was updated",
+            "$ref": "#/components/schemas/payment"
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "Timestamp when the event occurred",
+            "examples": [
+              "2025-08-20 20:56:36.456"
+            ]
+          }
+        },
+        "required": [
+          "webhook_id",
+          "url",
+          "event",
+          "resource_id",
+          "payload",
+          "timestamp"
+        ]
+      },
+      "webhookPaymentCompletedRequest": {
+        "type": "object",
+        "properties": {
+          "webhook_id": {
+            "type": "string",
+            "description": "Unique identifier for the webhook",
+            "examples": [
+              "webhook_0197c59c-547f-7588-9f4c-8ddca9237cd0"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL where webhook events will be sent",
+            "examples": [
+              "https://webhook-handler.com/webhooks"
+            ]
+          },
+          "event": {
+            "type": "string",
+            "const": "payment.completed",
+            "description": "Type of webhook event that occurred",
+            "examples": [
+              "payment.completed"
+            ]
+          },
+          "resource_id": {
+            "type": "string",
+            "description": "Completed Payment identifier",
+            "examples": [
+              "payment_01979449-dc2f-71e4-b565-42d78c0d83aa"
+            ]
+          },
+          "payload": {
+            "description": "Details of the Payment that was completed",
+            "$ref": "#/components/schemas/payment"
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "Timestamp when the event occurred",
+            "examples": [
+              "2025-08-20 20:56:36.456"
+            ]
+          }
+        },
+        "required": [
+          "webhook_id",
+          "url",
+          "event",
+          "resource_id",
+          "payload",
+          "timestamp"
+        ]
+      },
+      "webhookPaymentCancelledRequest": {
+        "type": "object",
+        "properties": {
+          "webhook_id": {
+            "type": "string",
+            "description": "Unique identifier for the webhook",
+            "examples": "webhook_0197be1b-40f0-7662-b0d0-a71ddbd3d8b3"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL where webhook events will be sent",
+            "examples": [
+              "https://webhook-handler.com/webhooks"
+            ]
+          },
+          "event": {
+            "type": "string",
+            "const": "payment.cancelled",
+            "description": "Type of webhook event that occurred",
+            "examples": [
+              "payment.cancelled"
+            ]
+          },
+          "resource_id": {
+            "type": "string",
+            "description": "Cancelled Payment identifier",
+            "examples": [
+              "payment_01979416-d464-7581-a9fe-9a140baeaf3c"
+            ]
+          },
+          "payload": {
+            "description": "Details of the Payment that was cancelled",
+            "$ref": "#/components/schemas/payment"
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "Timestamp when the event occurred",
+            "examples": [
+              "2025-08-20 20:56:36.456"
+            ]
+          }
+        },
+        "required": [
+          "webhook_id",
+          "url",
+          "event",
+          "resource_id",
+          "payload",
+          "timestamp"
+        ]
+      },
+      "webhookInvoiceCreatedRequest": {
+        "type": "object",
+        "properties": {
+          "webhook_id": {
+            "type": "string",
+            "description": "Unique identifier for the webhook",
+            "examples": [
+              "webhook_0197bdff-d29b-7529-a83a-507032ab1d0b"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL where webhook events will be sent",
+            "examples": [
+              "https://webhook-handler.com/webhooks"
+            ]
+          },
+          "event": {
+            "type": "string",
+            "const": "invoice.created",
+            "description": "Type of webhook event that occurred",
+            "examples": [
+              "invoice.created"
+            ]
+          },
+          "resource_id": {
+            "type": "string",
+            "description": "Created Invoice identifier",
+            "examples": [
+              "invoice_019851f2-ac80-7e53-bb84-6dea9feb9615"
+            ]
+          },
+          "payload": {
+            "description": "Details of the Invoice that was created",
+            "$ref": "#/components/schemas/invoice"
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "Timestamp when the event occurred",
+            "examples": [
+              "2025-08-20 20:56:36.456"
+            ]
+          }
+        },
+        "required": [
+          "webhook_id",
+          "url",
+          "event",
+          "resource_id",
+          "payload",
+          "timestamp"
+        ]
+      },
+      "webhookInvoiceUpdatedRequest": {
+        "type": "object",
+        "properties": {
+          "webhook_id": {
+            "type": "string",
+            "description": "Unique identifier for the webhook",
+            "examples": [
+              "webhook_0197be04-14b7-716e-9cba-f3582532f7dc"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL where webhook events will be sent",
+            "examples": [
+              "https://webhook-handler.com/webhooks"
+            ]
+          },
+          "event": {
+            "type": "string",
+            "const": "invoice.updated",
+            "description": "Type of webhook event that occurred",
+            "examples": [
+              "invoice.updated"
+            ]
+          },
+          "resource_id": {
+            "type": "string",
+            "description": "Updated Invoice identifier",
+            "examples": [
+              "invoice_019851f5-39f7-714a-8f2c-3c3eede808b4"
+            ]
+          },
+          "payload": {
+            "description": "Details of the Invoice that was updated",
+            "$ref": "#/components/schemas/invoice"
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "Timestamp when the event occurred",
+            "examples": [
+              "2025-08-20 20:56:36.456"
+            ]
+          }
+        },
+        "required": [
+          "webhook_id",
+          "url",
+          "event",
+          "resource_id",
+          "payload",
+          "timestamp"
+        ]
+      },
+      "webhookInvoiceCompletedRequest": {
+        "type": "object",
+        "properties": {
+          "webhook_id": {
+            "type": "string",
+            "description": "Unique identifier for the webhook",
+            "examples": [
+              "webhook_0197b8d1-f1d3-7262-ad73-a79e8d25df69"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL where webhook events will be sent",
+            "examples": [
+              "https://webhook-handler.com/webhooks"
+            ]
+          },
+          "event": {
+            "type": "string",
+            "const": "invoice.completed",
+            "description": "Type of webhook event that occurred",
+            "examples": [
+              "invoice.completed"
+            ]
+          },
+          "resource_id": {
+            "type": "string",
+            "description": "Completed Invoice identifier",
+            "examples": [
+              "invoice_0197c626-657a-7ab6-8a20-78ae53a606d3"
+            ]
+          },
+          "payload": {
+            "description": "Details of the Invoice that was completed",
+            "$ref": "#/components/schemas/invoice"
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "Timestamp when the event occurred",
+            "examples": [
+              "2025-08-20 20:56:36.456"
+            ]
+          }
+        },
+        "required": [
+          "webhook_id",
+          "url",
+          "event",
+          "resource_id",
+          "payload",
+          "timestamp"
+        ]
+      },
+      "webhookInvoiceCancelledRequest": {
+        "type": "object",
+        "properties": {
+          "webhook_id": {
+            "type": "string",
+            "description": "Unique identifier for the webhook",
+            "examples": [
+              "webhook_0197b617-cc12-7604-a21e-d48ed0521604"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL where webhook events will be sent",
+            "examples": [
+              "https://webhook-handler.com/webhooks"
+            ]
+          },
+          "event": {
+            "type": "string",
+            "const": "invoice.cancelled",
+            "description": "Type of webhook event that occurred",
+            "examples": [
+              "invoice.cancelled"
+            ]
+          },
+          "resource_id": {
+            "type": "string",
+            "description": "Cancelled Invoice identifier",
+            "examples": [
+              "invoice_0197926d-8493-7d06-88fd-786e90ed8afc"
+            ]
+          },
+          "payload": {
+            "description": "Details of the Invoice that was cancelled",
+            "$ref": "#/components/schemas/invoice"
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "Timestamp when the event occurred",
+            "examples": [
+              "2025-08-20 20:56:36.456"
+            ]
+          }
+        },
+        "required": [
+          "webhook_id",
+          "url",
+          "event",
+          "resource_id",
+          "payload",
+          "timestamp"
+        ]
+      },
+      "webhookApiKeyCreatedRequest": {
+        "type": "object",
+        "properties": {
+          "webhook_id": {
+            "type": "string",
+            "description": "Unique identifier for the webhook",
+            "examples": [
+              "webhook_0197273e-b3ca-7f0e-bd0f-ad921f03cb46"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL where webhook events will be sent",
+            "examples": [
+              "https://webhook-handler.com/webhooks"
+            ]
+          },
+          "event": {
+            "type": "string",
+            "const": "api_key.created",
+            "description": "Type of webhook event that occurred",
+            "examples": [
+              "api_key.created"
+            ]
+          },
+          "resource_id": {
+            "type": "string",
+            "description": "Created Api Key identifier",
+            "examples": [
+              "api_key_019722dc-f813-7f7e-a559-753927ad2cbe"
+            ]
+          },
+          "payload": {
+            "description": "Details of the Api Key that was created",
+            "$ref": "#/components/schemas/developersApiKey"
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "Timestamp when the event occurred",
+            "examples": [
+              "2025-08-20 20:56:36.456"
+            ]
+          }
+        },
+        "required": [
+          "webhook_id",
+          "url",
+          "event",
+          "resource_id",
+          "payload",
+          "timestamp"
+        ]
+      },
+      "webhookApiKeyUpdatedRequest": {
+        "type": "object",
+        "properties": {
+          "webhook_id": {
+            "type": "string",
+            "description": "Unique identifier for the webhook",
+            "examples": [
+              "webhook_0197b617-b4c8-773f-bbd9-3ba84dd93d70"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL where webhook events will be sent",
+            "examples": [
+              "https://webhook-handler.com/webhooks"
+            ]
+          },
+          "event": {
+            "type": "string",
+            "const": "api_key.updated",
+            "description": "Type of webhook event that occurred",
+            "examples": [
+              "api_key.updated"
+            ]
+          },
+          "resource_id": {
+            "type": "string",
+            "description": "Updated Api Key identifier",
+            "examples": [
+              "api_key_0197bd94-d729-76ef-b486-cf276509029d"
+            ]
+          },
+          "payload": {
+            "description": "Details of the Api Key that was updated",
+            "$ref": "#/components/schemas/developersApiKey"
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "Timestamp when the event occurred",
+            "examples": [
+              "2025-08-20 20:56:36.456"
+            ]
+          }
+        },
+        "required": [
+          "webhook_id",
+          "url",
+          "event",
+          "resource_id",
+          "payload",
+          "timestamp"
+        ]
+      },
+      "webhookApiKeyDeletedRequest": {
+        "type": "object",
+        "properties": {
+          "webhook_id": {
+            "type": "string",
+            "description": "Unique identifier for the webhook",
+            "examples": [
+              "webhook_019789ea-ca53-7a58-83df-bb1b6606d29e"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL where webhook events will be sent",
+            "examples": [
+              "https://webhook-handler.com/webhooks"
+            ]
+          },
+          "event": {
+            "type": "string",
+            "const": "api_key.deleted",
+            "description": "Type of webhook event that occurred",
+            "examples": [
+              "api_key.deleted"
+            ]
+          },
+          "resource_id": {
+            "type": "string",
+            "description": "Deleted Api Key identifier",
+            "examples": [
+              "api_key_019722e6-bc77-74e7-b094-18d1d68d1063"
+            ]
+          },
+          "payload": {
+            "description": "Details of the Api Key that was deleted",
+            "$ref": "#/components/schemas/developersApiKey"
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "Timestamp when the event occurred",
+            "examples": [
+              "2025-08-20 20:56:36.456"
+            ]
+          }
+        },
+        "required": [
+          "webhook_id",
+          "url",
+          "event",
+          "resource_id",
+          "payload",
+          "timestamp"
+        ]
+      },
+      "webhookProductCreatedRequest": {
+        "type": "object",
+        "properties": {
+          "webhook_id": {
+            "type": "string",
+            "description": "Unique identifier for the webhook",
+            "examples": [
+              "webhook_019833c0-1a78-7420-8413-78c38d3834c4"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL where webhook events will be sent",
+            "examples": [
+              "https://webhook-handler.com/webhooks"
+            ]
+          },
+          "event": {
+            "type": "string",
+            "const": "product.created",
+            "description": "Type of webhook event that occurred",
+            "examples": [
+              "product.created"
+            ]
+          },
+          "resource_id": {
+            "type": "string",
+            "description": "Created Product identifier",
+            "examples": [
+              "product_01979267-9042-7c36-b119-10dd13b5a0cc"
+            ]
+          },
+          "payload": {
+            "description": "Details of the Product that was created",
+            "$ref": "#/components/schemas/product"
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "Timestamp when the event occurred",
+            "examples": [
+              "2025-08-20 20:56:36.456"
+            ]
+          }
+        },
+        "required": [
+          "webhook_id",
+          "url",
+          "event",
+          "resource_id",
+          "payload",
+          "timestamp"
+        ]
+      },
+      "webhookProductUpdatedRequest": {
+        "type": "object",
+        "properties": {
+          "webhook_id": {
+            "type": "string",
+            "description": "Unique identifier for the webhook",
+            "examples": [
+              "webhook_01988432-d1f8-73d3-aa78-acfad422ceba"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL where webhook events will be sent",
+            "examples": [
+              "https://webhook-handler.com/webhooks"
+            ]
+          },
+          "event": {
+            "type": "string",
+            "const": "product.updated",
+            "description": "Type of webhook event that occurred",
+            "examples": [
+              "product.updated"
+            ]
+          },
+          "resource_id": {
+            "type": "string",
+            "description": "Updated Product identifier",
+            "examples": [
+              "product_01982de5-2683-7d2f-b7f8-2d0939f6c7b1"
+            ]
+          },
+          "payload": {
+            "description": "Details of the Product that was updated",
+            "$ref": "#/components/schemas/product"
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "Timestamp when the event occurred",
+            "examples": [
+              "2025-08-20 20:56:36.456"
+            ]
+          }
+        },
+        "required": [
+          "webhook_id",
+          "url",
+          "event",
+          "resource_id",
+          "payload",
+          "timestamp"
+        ]
+      },
+      "webhookProductDeletedRequest": {
+        "type": "object",
+        "properties": {
+          "webhook_id": {
+            "type": "string",
+            "description": "Unique identifier for the webhook",
+            "examples": [
+              "webhook_01988422-f4e5-761a-b7c7-ba26fbca0188"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL where webhook events will be sent",
+            "examples": [
+              "https://webhook-handler.com/webhooks"
+            ]
+          },
+          "event": {
+            "type": "string",
+            "const": "product.deleted",
+            "description": "Type of webhook event that occurred",
+            "examples": [
+              "product.deleted"
+            ]
+          },
+          "resource_id": {
+            "type": "string",
+            "description": "Deleted Product identifier",
+            "examples": [
+              "product_01982de4-e108-716f-9848-a6e797ede27b"
+            ]
+          },
+          "payload": {
+            "description": "Details of the Product that was deleted",
+            "$ref": "#/components/schemas/product"
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "Timestamp when the event occurred",
+            "examples": [
+              "2025-08-20 20:56:36.456"
+            ]
+          }
+        },
+        "required": [
+          "webhook_id",
+          "url",
+          "event",
+          "resource_id",
+          "payload",
+          "timestamp"
         ]
       },
       "developersApiKey": {
@@ -2438,29 +3639,20 @@
           "created_at",
           "updated_at"
         ],
-        
         "examples": [
           {
-            "status": 200,
-            "data": {
-              "id": "api_key_0197c0f1-9589-7990-b421-4b806f637b0c",
-              "secret": "sk_live_MDE5N2MwZjEtOTU4OS03N2U0LWJiY2YtNGQ0OWQ4YTM5NzUzX2JpdGdwdA",
-              "scopes": [
-                "products.create"
-              ],
-              "ip_allow_list": [
-                "127.0.0.1"
-              ],
-              "expires_at": "2026-05-30 20:23:16",
-              "created_at": "2025-06-30 15:05:47",
-              "updated_at": null
-            },
-            "error": null,
-            "message": null,
-            "env": "development",
-            "log": null,
-            "validator": null,
-            "support_id": null
+            "id": "api_key_0197c0f1-9589-7990-b421-4b806f637b0c",
+            "organization_id": "org_0197c0f1-9589-7990-b421-4b806f637b0c",
+            "secret": "sk_live_MDE5N2MwZjEtOTU4OS03N2U0LWJiY2YtNGQ0OWQ4YTM5NzUzX2JpdGdwdA",
+            "scopes": [
+              "products.create"
+            ],
+            "ip_allow_list": [
+              "127.0.0.1"
+            ],
+            "expires_at": "2026-05-30 20:23:16",
+            "created_at": "2025-06-30 15:05:47",
+            "updated_at": null
           }
         ]
       },
@@ -2502,7 +3694,6 @@
         "required": [
           "label"
         ],
-        
         "examples": [
           {
             "label": "Production API Key",
@@ -3026,7 +4217,6 @@
             ]
           }
         },
-        
         "examples": [
           {
             "id": "file_0196b6e6-54e3-796d-9c6a-2862a5fef597",
@@ -3212,6 +4402,14 @@
               "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827"
             ]
           },
+          "customer_email": {
+            "type": "string",
+            "format": "email",
+            "description": "Customer email address for the invoice",
+            "examples": [
+              "customer@example.com"
+            ]
+          },
           "status": {
             "type": "string",
             "description": "Current status of the invoice",
@@ -3227,6 +4425,19 @@
               "PENDING"
             ]
           },
+          "substatus": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Provides additional context to the invoice's current status",
+            "enum": [
+              "OVERPAID"
+            ],
+            "examples": [
+              "OVERPAID"
+            ]
+          },
           "currency": {
             "$ref": "#/components/schemas/currency",
             "description": "Currency code for the invoice",
@@ -3239,6 +4450,24 @@
             "description": "Total price of the invoice as a decimal string",
             "examples": [
               "504.818257074815000000000000000000"
+            ]
+          },
+          "metadata": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Additional metadata for the invoice"
+          },
+          "redirect_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri",
+            "description": "URL to redirect to after payment completion",
+            "examples": [
+              "https://example.com/success"
             ]
           },
           "created_at": {
@@ -3258,32 +4487,6 @@
             "description": "Timestamp when the invoice was last updated",
             "examples": [
               "2025-07-04 18:10:53"
-            ]
-          },
-          "customer_email": {
-            "type": "string",
-            "format": "email",
-            "description": "Customer email address for the invoice",
-            "examples": [
-              "customer@example.com"
-            ]
-          },
-          "metadata": {
-            "type": [
-              "object",
-              "null"
-            ],
-            "description": "Additional metadata for the invoice"
-          },
-          "redirect_url": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "uri",
-            "description": "URL to redirect to after payment completion",
-            "examples": [
-              "https://example.com/success"
             ]
           },
           "items": {
@@ -3620,23 +4823,261 @@
           "created_at",
           "updated_at"
         ],
-        
         "examples": [
+          {
+            "id": "invoice_019851f5-39f7-714a-8f2c-3c3eede808b4",
+            "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
+            "status": "PENDING",
+            "substatus": null,
+            "currency": "EUR",
+            "price": "56.55",
+            "created_at": "2025-07-28 18:54:42",
+            "updated_at": "2025-07-28 18:55:34",
+            "redirect_url": null,
+            "customer_email": "test@test.tt",
+            "metadata": {
+              "one": "1",
+              "two": "2",
+              "three": "3",
+              "four": "4"
+            },
+            "items": [
+              {
+                "id": "invoice_item_019851f5-39f8-753b-9cf5-985300807b51",
+                "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
+                "invoice_id": "invoice_019851f5-39f7-714a-8f2c-3c3eede808b4",
+                "type": "PRODUCT",
+                "currency": "GBP",
+                "product_id": "product_01982266-ee05-7249-a0bf-787b4b6e0946",
+                "billing_schema_id": "schema_01982266-ee06-70fe-9cac-bc4b6d964815",
+                "payment_intent_id": null,
+                "quantity": 4,
+                "status": "INCLUDED",
+                "exclude_reason": null,
+                "created_at": "2025-07-28 18:54:42",
+                "updated_at": null,
+                "product": {
+                  "id": "product_01982266-ee05-7249-a0bf-787b4b6e0946",
+                  "version_group_id": "product_01981e60-62f5-7f75-8576-aa262be8ea54",
+                  "is_active": 1,
+                  "name": "Product #1",
+                  "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
+                  "description": "111",
+                  "image_id": null,
+                  "created_at": "2025-07-19 13:17:07",
+                  "updated_at": null,
+                  "image": null
+                },
+                "billing_schema": {
+                  "id": "schema_01982266-ee06-70fe-9cac-bc4b6d964815",
+                  "is_active": 1,
+                  "version_group_id": "schema_01982266-ee06-70fe-9cac-bc4b6d964815",
+                  "name": "Basic Product",
+                  "description": "Billing Schema #1",
+                  "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
+                  "product_id": "product_01982266-ee05-7249-a0bf-787b4b6e0946",
+                  "type": "ONE_TIME",
+                  "currency": "GBP",
+                  "base_price": "10.000000000000000000000000000000",
+                  "interval_type": null,
+                  "interval_count": null,
+                  "payment_type": null,
+                  "renew_type": null,
+                  "billing_type": null,
+                  "created_at": "2025-07-19 13:17:07",
+                  "updated_at": null
+                }
+              },
+              {
+                "id": "invoice_item_019851f5-39f9-7eeb-aa8c-2ddfca8c65a3",
+                "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
+                "invoice_id": "invoice_019851f5-39f7-714a-8f2c-3c3eede808b4",
+                "type": "PRODUCT",
+                "currency": "EUR",
+                "product_id": "product_0198222f-fe06-743f-8651-42128a1e218a",
+                "billing_schema_id": "schema_0198222f-fe07-76a8-87d0-880d5289f759",
+                "payment_intent_id": null,
+                "quantity": 1,
+                "status": "INCLUDED",
+                "exclude_reason": null,
+                "created_at": "2025-07-28 18:54:42",
+                "updated_at": null,
+                "product": {
+                  "id": "product_0198222f-fe06-743f-8651-42128a1e218a",
+                  "version_group_id": "product_0198222f-fe06-743f-8651-42128a1e218a",
+                  "is_active": 1,
+                  "name": "Product #2",
+                  "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
+                  "description": "ONE_TIME PRODUCT",
+                  "image_id": null,
+                  "created_at": "2025-07-19 12:17:07",
+                  "updated_at": null,
+                  "image": null
+                },
+                "billing_schema": {
+                  "id": "schema_0198222f-fe07-76a8-87d0-880d5289f759",
+                  "is_active": 1,
+                  "version_group_id": "schema_0198222f-fe07-76a8-87d0-880d5289f759",
+                  "name": "Product #2",
+                  "description": "Billing Schema #1",
+                  "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
+                  "product_id": "product_0198222f-fe06-743f-8651-42128a1e218a",
+                  "type": "ONE_TIME",
+                  "currency": "EUR",
+                  "base_price": "10.000000000000000000000000000000",
+                  "interval_type": null,
+                  "interval_count": null,
+                  "payment_type": null,
+                  "renew_type": null,
+                  "billing_type": null,
+                  "created_at": "2025-07-19 12:17:07",
+                  "updated_at": null
+                }
+              }
+            ],
+            "calculations": [
+              {
+                "id": "invoice_calc_019851f6-03c9-7768-9a6f-3e7a86b7eeed",
+                "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
+                "invoice_id": "invoice_019851f5-39f7-714a-8f2c-3c3eede808b4",
+                "invoice_item_id": "invoice_item_019851f5-39f8-753b-9cf5-985300807b51",
+                "title": "Product #1",
+                "calculation_type": "PRODUCT",
+                "idx": 0,
+                "currency": "GBP",
+                "initial_price": "40.000000000000000000000000000000",
+                "price_delta": "0.000000000000000000000000000000",
+                "price": "40.000000000000000000000000000000",
+                "details": {
+                  "price": "10.000000000000000000000000000000",
+                  "currency": "GBP",
+                  "quantity": 4,
+                  "product_id": "product_01982266-ee05-7249-a0bf-787b4b6e0946"
+                },
+                "created_at": "2025-07-28 18:55:34",
+                "updated_at": null
+              },
+              {
+                "id": "invoice_calc_019851f6-03cc-7fe9-8c19-a4cb550bb75c",
+                "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
+                "invoice_id": "invoice_019851f5-39f7-714a-8f2c-3c3eede808b4",
+                "invoice_item_id": "invoice_item_019851f5-39f8-753b-9cf5-985300807b51",
+                "title": "Currency change GBP => EUR",
+                "calculation_type": "CURRENCY_CHANGE",
+                "idx": 1,
+                "currency": "EUR",
+                "initial_price": "40.000000000000000000000000000000",
+                "price_delta": "0.000000000000000000000000000000",
+                "price": "46.557223908892338549036308436250",
+                "details": {
+                  "to": "EUR",
+                  "from": "GBP",
+                  "to_rate_usd": "0.847260000000000000",
+                  "from_rate_usd": "0.727930000000000000"
+                },
+                "created_at": "2025-07-28 18:55:34",
+                "updated_at": null
+              },
+              {
+                "id": "invoice_calc_019851f6-03ce-7afb-a2e6-897bb4a22728",
+                "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
+                "invoice_id": "invoice_019851f5-39f7-714a-8f2c-3c3eede808b4",
+                "invoice_item_id": "invoice_item_019851f5-39f9-7eeb-aa8c-2ddfca8c65a3",
+                "title": "Product #2",
+                "calculation_type": "PRODUCT",
+                "idx": 0,
+                "currency": "EUR",
+                "initial_price": "10.000000000000000000000000000000",
+                "price_delta": "0.000000000000000000000000000000",
+                "price": "10.000000000000000000000000000000",
+                "details": {
+                  "price": "10.000000000000000000000000000000",
+                  "currency": "EUR",
+                  "quantity": 1,
+                  "product_id": "product_0198222f-fe06-743f-8651-42128a1e218a"
+                },
+                "created_at": "2025-07-28 18:55:34",
+                "updated_at": null
+              },
+              {
+                "id": "invoice_calc_019851f6-03d0-755e-ac57-96ca8b9dd424",
+                "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
+                "invoice_id": "invoice_019851f5-39f7-714a-8f2c-3c3eede808b4",
+                "invoice_item_id": null,
+                "title": "Total",
+                "calculation_type": "TOTAL",
+                "idx": 0,
+                "currency": "EUR",
+                "initial_price": "56.557223908892338549036308436250",
+                "price_delta": "0.000000000000000000000000000000",
+                "price": "56.557223908892338549036308436250",
+                "details": [],
+                "created_at": "2025-07-28 18:55:34",
+                "updated_at": null
+              },
+              {
+                "id": "invoice_calc_019851f6-03d2-7cd5-872e-d0fdc5f19f97",
+                "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
+                "invoice_id": "invoice_019851f5-39f7-714a-8f2c-3c3eede808b4",
+                "invoice_item_id": null,
+                "title": "Total, USD",
+                "calculation_type": "TOTAL_USD",
+                "idx": 0,
+                "currency": "USD",
+                "initial_price": "66.753091033321930161976616901836",
+                "price_delta": "0.000000000000000000000000000000",
+                "price": "66.753091033321930161976616901836",
+                "details": [],
+                "created_at": "2025-07-28 18:55:34",
+                "updated_at": null
+              }
+            ],
+            "organization": {
+              "name": "4",
+              "image_url": "https://assets.bitgpt.xyz/uploads/2025/03/26/156091ee0884f36de9836d.jpeg"
+            },
+            "payments": [
+              {
+                "id": "payment_01979449-dc2f-71e4-b565-42d78c0d83aa",
+                "idempotency_key": "1b70f35483e563e009967abe74308e6977f9b36f1bfc05168fa22104b64293d6-invoice_01979284-7610-79f8-86c4-978168730054",
+                "organization_id": "org_f44b7809595e5ebe3bb4d6",
+                "provider_id": "prov_bitcoin_bitcoin",
+                "invoice_id": "invoice_019851f5-39f7-714a-8f2c-3c3eede808b4",
+                "currency": "BITCOIN",
+                "price": "0.000126300000000000000000000000",
+                "status": "COMPLETED",
+                "created_at": "2025-06-21 22:59:17",
+                "updated_at": "2025-08-20 23:57:58",
+                "happened_at": "2025-06-21 22:59:17"
+              }
+            ]
+          },
           {
             "id": "invoice_0197d634-7d8e-7615-8007-e37b992cdb30",
             "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
+            "customer_email": "user@example.com",
             "status": "PENDING",
+            "substatus": null,
             "currency": "EUR",
             "price": "504.818257074815000000000000000000",
+            "metadata": {
+              "value1": 1,
+              "value2": "test"
+            },
+            "redirect_url": null,
             "created_at": "2025-07-04 18:10:53",
             "updated_at": "2025-07-04 18:10:53"
           },
           {
             "id": "invoice_0197d634-7d8e-7615-8007-e37b992cdb30",
             "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
+            "customer_email": "user@example.com",
             "status": "PENDING",
+            "substatus": null,
             "currency": "EUR",
             "price": "504.818257074815000000000000000000",
+            "metadata": null,
+            "redirect_url": "",
             "created_at": "2025-07-04 18:10:53",
             "updated_at": "2025-07-04 18:10:53",
             "items": [
@@ -4060,7 +5501,6 @@
             ]
           }
         },
-        
         "examples": [
           {
             "id": "pi_0197d634-7d90-7124-acc6-fc69c1a3598b",
@@ -4069,6 +5509,132 @@
             "price": "501.000000000000000000000000000000",
             "created_at": "2025-07-04 18:10:53",
             "updated_at": null
+          }
+        ]
+      },
+      "payment": {
+        "type": "object",
+        "description": "Payment",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique payment identifier",
+            "examples": [
+              "payment_01979416-d464-7581-a9fe-9a140baeaf3c"
+            ]
+          },
+          "idempotency_key": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Idempotency key for preventing duplicate payments (optional)",
+            "examples": [
+              "1a55af7ecb86ec37130c683e78c11a68bf2a1f33a8914830e6bca09be6b675be-invoice_0197926d-8493-7d06-88fd-786e90ed8afc"
+            ]
+          },
+          "organization_id": {
+            "type": "string",
+            "description": "Organization identifier",
+            "examples": [
+              "org_0196a59d-a382-7d44-9d86-d4847c90e2cd"
+            ]
+          },
+          "provider_id": {
+            "type": "string",
+            "description": "Payment provider identifier",
+            "examples": [
+              "provider_solana_usdc"
+            ]
+          },
+          "invoice_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Associated invoice identifier",
+            "examples": [
+              "invoice_0197926d-8493-7d06-88fd-786e90ed8afc"
+            ]
+          },
+          "currency": {
+            "$ref": "#/components/schemas/currency",
+            "description": "Payment currency code"
+          },
+          "price": {
+            "type": "string",
+            "description": "Payment amount with high precision decimal",
+            "examples": [
+              "501.000000000000000000000000000000",
+              "0.000126690000000000000000000000"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "FAILED",
+              "COMPLETED"
+            ],
+            "description": "Payment status",
+            "examples": [
+              "PENDING",
+              "COMPLETED",
+              "FAILED"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "mysql-date-time",
+            "description": "Timestamp when the payment was created",
+            "examples": [
+              "2025-07-04 18:10:53"
+            ]
+          },
+          "updated_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "mysql-date-time",
+            "description": "Timestamp when the payment was last updated",
+            "examples": [
+              "2025-07-04 18:10:53",
+              null
+            ]
+          },
+          "happened_at": {
+            "type": "string",
+            "format": "mysql-date-time",
+            "description": "Timestamp when the payment actually occurred",
+            "examples": [
+              "2025-07-04 18:10:53"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "organization_id",
+          "provider_id",
+          "currency",
+          "price",
+          "status",
+          "created_at",
+          "happened_at"
+        ],
+        "examples": [
+          {
+            "id": "payment_01979449-dc2f-71e4-b565-42d78c0d83aa",
+            "idempotency_key": "1b70f35483e563e009967abe74308e6977f9b36f1bfc05168fa22104b64293d6-invoice_01979284-7610-79f8-86c4-978168730054",
+            "organization_id": "org_01972206-5a87-7c27-bad2-a6cf669a0a91",
+            "provider_id": "provider_solana_usdc",
+            "invoice_id": "invoice_01979284-7610-79f8-86c4-978168730054",
+            "currency": "BITCOIN",
+            "price": "0.000126300000000000000000000000",
+            "status": "COMPLETED",
+            "created_at": "2025-07-04 18:10:53",
+            "updated_at": "2025-07-04 18:15:23",
+            "happened_at": "2025-07-04 18:15:20"
           }
         ]
       },
@@ -4122,7 +5688,6 @@
                       "description": "Billing schema ID (optional for PRODUCT type). Required if product has multiple billing schemas."
                     }
                   },
-                  
                   "examples": [
                     {
                       "type": "PRODUCT",
@@ -4164,7 +5729,6 @@
                       "description": "Payment intent ID (optional for PAYMENT_INTENT type)"
                     }
                   },
-                  
                   "examples": [
                     {
                       "type": "PAYMENT_INTENT",
@@ -4200,7 +5764,6 @@
           "items",
           "customer_email"
         ],
-        
         "examples": [
           {
             "customer_email": "test@test.tt",
@@ -4292,7 +5855,6 @@
             "description": "Currency for calculation summary (optional)"
           }
         },
-        
         "examples": [
           [],
           {
@@ -4318,6 +5880,7 @@
               "id": "invoice_0197d634-7d8e-7615-8007-e37b992cdb30",
               "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
               "status": "PENDING",
+              "substatus": null,
               "currency": "EUR",
               "price": "504.818257074815000000000000000000",
               "created_at": "2025-07-04 18:10:53",
@@ -4329,6 +5892,7 @@
               "id": "invoice_0197d634-7d8e-7615-8007-e37b992cdb30",
               "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
               "status": "PENDING",
+              "substatus": null,
               "currency": "EUR",
               "price": "504.818257074815000000000000000000",
               "created_at": "2025-07-04 18:10:53",
@@ -4959,6 +6523,7 @@
           "provider_binance_smart_chain_usdc",
           "provider_binance_smart_chain_usdt",
           "provider_bitcoin_bitcoin",
+          "provider_bitcoin_ark",
           "provider_bitcoin_cash_bitcoin_cash",
           "provider_dogecoin_dogecoin",
           "provider_ethereum_ethereum",
@@ -4999,6 +6564,7 @@
           "BASE",
           "BINANCE_SMART_CHAIN",
           "BITCOIN",
+          "ARK",
           "BITCOIN_CASH",
           "DOGECOIN",
           "ETHEREUM",
@@ -5098,7 +6664,6 @@
             "description": "Image URL for the logo of the network."
           }
         },
-        
         "examples": [
           {
             "decimals": 18,
@@ -5311,7 +6876,6 @@
             "$ref": "#/components/schemas/file"
           }
         },
-        
         "examples": [
           {
             "id": "product_01971675-8d84-79cb-8daa-304ca034b067",
@@ -5321,6 +6885,12 @@
             "organization_id": "org_0196b0e9-11d8-7f26-b1d2-bd47054e4827",
             "description": "Third Subscriptio is coming",
             "image_id": null,
+            "metadata": {
+              "one": "1",
+              "two": "2",
+              "three": "3",
+              "four": "4"
+            },
             "created_at": "2025-05-28 12:34:52",
             "updated_at": "2025-06-22 19:12:41",
             "schemas": [
@@ -5424,7 +6994,6 @@
             }
           }
         },
-        
         "examples": [
           {
             "name": "ONE_TIME PRODUCT #2",
@@ -5809,7 +7378,6 @@
           "type",
           "base_price"
         ],
-        
         "examples": [
           {
             "name": "Basic Product",
@@ -6279,12 +7847,32 @@
           }
         }
       },
+      "listDeveloperQueueRequest": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/listDeveloperWebhookQueueRequest"
+            }
+          }
+        }
+      },
       "createDeveloperApiKeyRequest": {
         "required": true,
         "content": {
           "application/json": {
             "schema": {
               "$ref": "#/components/schemas/createDeveloperApiKeyRequest"
+            }
+          }
+        }
+      },
+      "simulateDeveloperWebhookEventRequest": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/simulateDeveloperWebhookEventRequest"
             }
           }
         }
@@ -6345,6 +7933,146 @@
           "multipart/form-data": {
             "schema": {
               "$ref": "#/components/schemas/uploadFileRequest"
+            }
+          }
+        }
+      },
+      "webhookPaymentCreatedRequest": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/webhookPaymentCreatedRequest"
+            }
+          }
+        }
+      },
+      "webhookPaymentUpdatedRequest": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/webhookPaymentUpdatedRequest"
+            }
+          }
+        }
+      },
+      "webhookPaymentCompletedRequest": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/webhookPaymentCompletedRequest"
+            }
+          }
+        }
+      },
+      "webhookPaymentCancelledRequest": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/webhookPaymentCancelledRequest"
+            }
+          }
+        }
+      },
+      "webhookInvoiceCreatedRequest": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/webhookInvoiceCreatedRequest"
+            }
+          }
+        }
+      },
+      "webhookInvoiceUpdatedRequest": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/webhookInvoiceUpdatedRequest"
+            }
+          }
+        }
+      },
+      "webhookInvoiceCompletedRequest": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/webhookInvoiceCompletedRequest"
+            }
+          }
+        }
+      },
+      "webhookInvoiceCancelledRequest": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/webhookInvoiceCancelledRequest"
+            }
+          }
+        }
+      },
+      "webhookApiKeyCreatedRequest": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/webhookApiKeyCreatedRequest"
+            }
+          }
+        }
+      },
+      "webhookApiKeyUpdatedRequest": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/webhookApiKeyUpdatedRequest"
+            }
+          }
+        }
+      },
+      "webhookApiKeyDeletedRequest": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/webhookApiKeyDeletedRequest"
+            }
+          }
+        }
+      },
+      "webhookProductCreatedRequest": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/webhookProductCreatedRequest"
+            }
+          }
+        }
+      },
+      "webhookProductUpdatedRequest": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/webhookProductUpdatedRequest"
+            }
+          }
+        }
+      },
+      "webhookProductDeletedRequest": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/webhookProductDeletedRequest"
             }
           }
         }
@@ -6797,7 +8525,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/createDeveloperWebhookResponse"
@@ -6814,7 +8542,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/listDeveloperWebhooksResponse"
@@ -6831,7 +8559,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/viewDeveloperWebhookResponse"
@@ -6848,7 +8576,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/updateDeveloperWebhookResponse"
@@ -6865,7 +8593,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/deleteDeveloperWebhookResponse"
@@ -6882,7 +8610,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/analyticsGeneralDeveloperWebhookResponse"
@@ -6899,7 +8627,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/analyticsSpecificDeveloperWebhookResponse"
@@ -6916,10 +8644,27 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/listDeveloperWebhookQueueResponse"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "viewDeveloperWebhooksQueueItemResponse": {
+        "description": "Successful webhook queue item view response",
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Response200"
+                },
+                {
+                  "$ref": "#/components/schemas/viewDeveloperWebhookQueueResponse"
                 }
               ]
             }
@@ -6933,7 +8678,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/retryDeveloperWebhookQueueResponse"
@@ -6950,10 +8695,44 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/getDeveloperWebhookEventsResponse"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "documentationDeveloperWebhookEventsResponse": {
+        "description": "Documentation for webhook events",
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Response200"
+                },
+                {
+                  "$ref": "#/components/schemas/getDeveloperWebhookEventsDocumentationResponse"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "simulateDeveloperWebhookEventResponse": {
+        "description": "Successful webhook event simulation response",
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Response200"
+                },
+                {
+                  "$ref": "#/components/schemas/simulateDeveloperWebhookEventResponse"
                 }
               ]
             }
@@ -6967,7 +8746,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/createDeveloperApiKeyResponse"
@@ -6984,7 +8763,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/listDeveloperApiKeyResponse"
@@ -7001,7 +8780,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/apiKeyAnalyticsResponse"
@@ -7018,7 +8797,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/listApiKeyScopesResponse"
@@ -7035,7 +8814,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/createInvoiceResponse"
@@ -7052,7 +8831,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/listInvoicesResponse"
@@ -7069,7 +8848,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/viewInvoiceResponse"
@@ -7086,7 +8865,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/validateInvoiceResponse"
@@ -7103,7 +8882,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/shortStateInvoiceResponse"
@@ -7120,7 +8899,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "type": "object",
@@ -7697,7 +9476,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/listInvoiceProvidersResponse"
@@ -7714,7 +9493,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/createProductResponse"
@@ -7731,7 +9510,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/productsListResponse"
@@ -7748,7 +9527,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/viewProductResponse"
@@ -7765,7 +9544,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/updateProductResponse"
@@ -7782,7 +9561,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/uploadFileResponse"
@@ -7799,7 +9578,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/listFilesResponse"
@@ -7816,7 +9595,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/viewFileResponse"
@@ -7833,7 +9612,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/200"
+                  "$ref": "#/components/schemas/Response200"
                 },
                 {
                   "$ref": "#/components/schemas/deleteFileResponse"
@@ -7863,6 +9642,39 @@
         "schema": {
           "type": "integer",
           "default": 0
+        }
+      },
+      "X-Webhook-Event": {
+        "name": "X-Webhook-Event",
+        "in": "header",
+        "required": true,
+        "description": "The type of event being sent.",
+        "schema": {
+          "type": "string",
+          "examples": [
+            "payment.created"
+          ]
+        }
+      },
+      "X-Webhook-Signature": {
+        "name": "X-Webhook-Signature",
+        "in": "header",
+        "required": true,
+        "description": "Signature of the webhook event payload, used for verification.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "X-Webhook-Timestamp": {
+        "name": "X-Webhook-Timestamp",
+        "in": "header",
+        "required": true,
+        "description": "Timestamp of the webhook event, used to prevent replay attacks.",
+        "schema": {
+          "type": "string",
+          "examples": [
+            "2025-08-20 20:56:36.456"
+          ]
         }
       }
     },
@@ -7896,31 +9708,278 @@
     }
   ],
   "webhooks": {
+    "api_key.created": {
+      "post": {
+        "summary": "Webhook received on Api Key created event",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/webhookApiKeyCreatedRequest"
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Webhook-Signature"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Timestamp"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Event"
+          }
+        ]
+      }
+    },
+    "api_key.updated": {
+      "post": {
+        "summary": "Webhook received on Api Key updated event",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/webhookApiKeyUpdatedRequest"
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Webhook-Signature"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Timestamp"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Event"
+          }
+        ]
+      }
+    },
+    "api_key.deleted": {
+      "post": {
+        "summary": "Webhook received on Api Key deleted event",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/webhookApiKeyDeletedRequest"
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Webhook-Signature"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Timestamp"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Event"
+          }
+        ]
+      }
+    },
+    "invoice.created": {
+      "post": {
+        "summary": "Webhook received on Invoice created event",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/webhookInvoiceCreatedRequest"
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Webhook-Signature"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Timestamp"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Event"
+          }
+        ]
+      }
+    },
+    "invoice.updated": {
+      "tags": [
+        "Webhooks",
+        "dev-api"
+      ],
+      "post": {
+        "summary": "Webhook received on Invoice updated event",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/webhookInvoiceUpdatedRequest"
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Webhook-Signature"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Timestamp"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Event"
+          }
+        ]
+      }
+    },
+    "invoice.completed": {
+      "post": {
+        "summary": "Webhook received on Invoice completed event",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/webhookInvoiceCompletedRequest"
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Webhook-Signature"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Timestamp"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Event"
+          }
+        ]
+      }
+    },
+    "invoice.cancelled": {
+      "post": {
+        "summary": "Webhook received on Invoice cancelled event",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/webhookInvoiceCancelledRequest"
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Webhook-Signature"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Timestamp"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Event"
+          }
+        ]
+      }
+    },
+    "payment.created": {
+      "post": {
+        "summary": "Webhook received on Payment created event",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/webhookPaymentCreatedRequest"
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Webhook-Signature"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Timestamp"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Event"
+          }
+        ]
+      }
+    },
+    "payment.updated": {
+      "post": {
+        "summary": "Webhook received on Payment updated event",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/webhookPaymentUpdatedRequest"
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Webhook-Signature"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Timestamp"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Event"
+          }
+        ]
+      }
+    },
     "payment.completed": {
       "post": {
-        "summary": "Webhook received on payment complete",
+        "summary": "Webhook received on Payment completed event",
         "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "payment_id": {
-                    "type": "string"
-                  },
-                  "amount": {
-                    "type": "number"
-                  }
-                },
-                "required": [
-                  "payment_id",
-                  "amount"
-                ]
-              }
-            }
+          "$ref": "#/components/requestBodies/webhookPaymentCompletedRequest"
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Webhook-Signature"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Timestamp"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Event"
           }
-        }
+        ]
+      }
+    },
+    "payment.cancelled": {
+      "post": {
+        "summary": "Webhook received on Payment cancelled event",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/webhookPaymentCancelledRequest"
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Webhook-Signature"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Timestamp"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Event"
+          }
+        ]
+      }
+    },
+    "product.created": {
+      "post": {
+        "summary": "Webhook received on Product created event",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/webhookProductCreatedRequest"
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Webhook-Signature"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Timestamp"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Event"
+          }
+        ]
+      }
+    },
+    "product.updated": {
+      "tags": [
+        "Webhooks",
+        "dev-api"
+      ],
+      "post": {
+        "summary": "Webhook received on Product update event",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/webhookProductUpdatedRequest"
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Webhook-Signature"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Timestamp"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Event"
+          }
+        ]
+      }
+    },
+    "product.deleted": {
+      "post": {
+        "summary": "Webhook received on Product deleted event",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/webhookProductDeletedRequest"
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Webhook-Signature"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Timestamp"
+          },
+          {
+            "$ref": "#/components/parameters/X-Webhook-Event"
+          }
+        ]
       }
     }
   }
