@@ -128,9 +128,9 @@
                     "group": "API Keys",
                     "icon": "key",
                     "pages": [
-                      "developer-resources/webhooks/events/api-keys/api_key-created",
-                      "developer-resources/webhooks/events/api-keys/api_key-updated",
-                      "developer-resources/webhooks/events/api-keys/api_key-deleted"
+                      "developer-resources/webhooks/events/api_keys/api_key-created",
+                      "developer-resources/webhooks/events/api_keys/api_key-updated",
+                      "developer-resources/webhooks/events/api_keys/api_key-deleted"
                     ]
                   }
                 ]

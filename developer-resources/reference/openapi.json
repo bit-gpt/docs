@@ -1360,6 +1360,20 @@
           "data",
           "message",
           "env"
+        ],
+        "examples": [
+          {
+            "status": 200,
+            "data": {
+              "id": "123"
+            },
+            "error": null,
+            "log": null,
+            "validator": null,
+            "support_id": null,
+            "message": "Resource created successfully",
+            "env": "development"
+          }
         ]
       },
       "developersWebhook": {
@@ -1728,6 +1742,20 @@
           "data",
           "message",
           "env"
+        ],
+        "examples": [
+          {
+            "status": 200,
+            "data": {
+              "id": "123"
+            },
+            "error": null,
+            "log": null,
+            "validator": null,
+            "support_id": null,
+            "message": "Resource created successfully",
+            "env": "development"
+          }
         ]
       },
       "deleteDeveloperWebhookResponse": {
@@ -1822,6 +1850,20 @@
           "data",
           "message",
           "env"
+        ],
+        "examples": [
+          {
+            "status": 200,
+            "data": {
+              "id": "123"
+            },
+            "error": null,
+            "log": null,
+            "validator": null,
+            "support_id": null,
+            "message": "Resource created successfully",
+            "env": "development"
+          }
         ]
       },
       "analyticsGeneralDeveloperWebhookResponse": {
@@ -2752,19 +2794,7 @@
         "properties": {
           "data": {
             "type": "object",
-            "description": "An object containing the list of available webhook events with their documentation",
-            "additionalProperties": {
-              "type": "object",
-              "properties": {
-                "description": {
-                  "type": "string",
-                  "description": "A description of the webhook event"
-                },
-                "requestBody": {
-                  "type": "object"
-                }
-              }
-            }
+            "description": "An object containing the list of available webhook events with their documentation"
           }
         },
         "required": [
@@ -2778,12 +2808,16 @@
           "event": {
             "type": "string",
             "description": "The webhook event type to simulate",
-            "example": "api_key.created"
+            "examples": [
+              "api_key.created"
+            ]
           },
           "webhook_id": {
             "type": "string",
             "description": "The ID of the webhook to simulate the event for",
-            "example": "webhook_0197bbbe-d286-73dd-8088-fc14dc526724"
+            "examples": [
+              "webhook_0197bbbe-d286-73dd-8088-fc14dc526724"
+            ]
           }
         },
         "required": [
@@ -2986,7 +3020,9 @@
           "webhook_id": {
             "type": "string",
             "description": "Unique identifier for the webhook",
-            "examples": "webhook_0197be1b-40f0-7662-b0d0-a71ddbd3d8b3"
+            "examples": [
+              "webhook_0197be1b-40f0-7662-b0d0-a71ddbd3d8b3"
+            ]
           },
           "url": {
             "type": "string",
@@ -5751,8 +5787,7 @@
           },
           "metadata": {
             "type": "object",
-            "description": "Additional metadata for the invoice",
-            "additionalProperties": true
+            "description": "Additional metadata for the invoice"
           },
           "redirect_url": {
             "type": "string",
@@ -6838,8 +6873,7 @@
               "object",
               "null"
             ],
-            "description": "Additional product metadata",
-            "additionalProperties": true
+            "description": "Additional product metadata"
           },
           "schemas": {
             "type": "array",
@@ -6983,8 +7017,7 @@
           },
           "metadata": {
             "type": "object",
-            "description": "Additional metadata for the product",
-            "additionalProperties": true
+            "description": "Additional metadata for the product"
           },
           "schemas": {
             "type": "array",
@@ -7215,7 +7248,6 @@
             }
           }
         },
-        "additionalProperties": true,
         "examples": [
           {
             "id": "schema_01971675-8d85-7007-bc44-dc2a77e1038d",
@@ -7507,7 +7539,6 @@
             ]
           }
         },
-        "additionalProperties": true,
         "examples": [
           {
             "id": "config_01971675-8d86-72bb-9f08-82e2456c6e26",
@@ -9785,10 +9816,6 @@
       }
     },
     "invoice.updated": {
-      "tags": [
-        "Webhooks",
-        "dev-api"
-      ],
       "post": {
         "summary": "Webhook received on Invoice updated event",
         "requestBody": {
@@ -9941,10 +9968,6 @@
       }
     },
     "product.updated": {
-      "tags": [
-        "Webhooks",
-        "dev-api"
-      ],
       "post": {
         "summary": "Webhook received on Product update event",
         "requestBody": {
