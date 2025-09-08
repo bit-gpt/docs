@@ -158,6 +158,10 @@
                 "group": "API Keys",
                 "icon": "key",
                 "pages": [
+                  "developer-resources/reference/api-keys/create-api-key",
+                  "developer-resources/reference/api-keys/get-api-key",
+                  "developer-resources/reference/api-keys/update-api-key",
+                  "developer-resources/reference/api-keys/delete-api-key",
                   "developer-resources/reference/api-keys/get-api-key-analytics",
                   "developer-resources/reference/api-keys/list-api-key-scopes",
                   "developer-resources/reference/api-keys/list-api-keys"
