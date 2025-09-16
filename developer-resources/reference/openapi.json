@@ -277,6 +277,37 @@
         }
       }
     },
+    "/analytics/dashboard": {
+      "post": {
+        "summary": "Get dashboard analytics",
+        "description": "Get general analytics for dashboard including payments, invoices, providers and customers metrics",
+        "operationId": "getDashboardAnalytics",
+        "tags": [
+          "Analytics",
+          "dev-api"
+        ],
+        "security": [
+          {
+            "BearerAuth": [],
+            "ApiKeyAuth": []
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/dashboardAnalyticsRequest"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/dashboardAnalyticsResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          }
+        }
+      }
+    },
     "/developers/webhooks/queue": {
       "post": {
         "summary": "List webhook queue items",
@@ -1501,6 +1532,220 @@
             "env": "development"
           }
         ]
+      },
+      "dashboardAnalyticsRequest": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "type": "string",
+            "description": "Analytics period",
+            "enum": [
+              "last_day",
+              "last_7_days",
+              "last_30_days",
+              "last_90_days",
+              "last_365_days",
+              "prev_last_day",
+              "prev_last_7_days",
+              "prev_last_30_days",
+              "prev_last_90_days",
+              "prev_last_365_days"
+            ],
+            "examples": [
+              "last_7_days"
+            ]
+          }
+        }
+      },
+      "dashboardAnalyticsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "total_payments_metrics": {
+                "type": "object",
+                "description": "Total payments metrics for the specified period",
+                "properties": {
+                  "total": {
+                    "type": "number",
+                    "description": "Total number of payments"
+                  },
+                  "success": {
+                    "type": "number",
+                    "description": "Number of successful payments"
+                  },
+                  "failed": {
+                    "type": "number",
+                    "description": "Number of failed payments"
+                  },
+                  "pending": {
+                    "type": "number",
+                    "description": "Number of pending payments"
+                  },
+                  "gross_revenue": {
+                    "type": "number",
+                    "description": "Total gross revenue from payments"
+                  },
+                  "net_revenue": {
+                    "type": "number",
+                    "description": "Total net revenue from payments after fees"
+                  }
+                }
+              },
+              "daily_payments_metrics": {
+                "type": "array",
+                "description": "Daily payments metrics for the specified period",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "day": {
+                      "type": "string",
+                      "format": "date",
+                      "description": "Date for the metrics"
+                    },
+                    "total": {
+                      "type": "number",
+                      "description": "Total number of payments on this day"
+                    },
+                    "success": {
+                      "type": "number",
+                      "description": "Number of successful payments on this day"
+                    },
+                    "failed": {
+                      "type": "number",
+                      "description": "Number of failed payments on this day"
+                    },
+                    "pending": {
+                      "type": "number",
+                      "description": "Number of pending payments on this day"
+                    },
+                    "gross_revenue": {
+                      "type": "number",
+                      "description": "Gross revenue from payments on this day"
+                    },
+                    "net_revenue": {
+                      "type": "number",
+                      "description": "Net revenue from payments on this day after fees"
+                    }
+                  }
+                }
+              },
+              "total_invoices_metrics": {
+                "type": "object",
+                "description": "Total invoices metrics for the specified period",
+                "properties": {
+                  "total": {
+                    "type": "number",
+                    "description": "Total number of invoices"
+                  },
+                  "completed": {
+                    "type": "number",
+                    "description": "Number of completed invoices"
+                  },
+                  "pending": {
+                    "type": "number",
+                    "description": "Number of pending invoices"
+                  },
+                  "voided": {
+                    "type": "number",
+                    "description": "Number of voided invoices"
+                  },
+                  "processing": {
+                    "type": "number",
+                    "description": "Number of processing invoices"
+                  },
+                  "customers": {
+                    "type": "number",
+                    "description": "Number of unique customers with invoices"
+                  },
+                  "gross_revenue": {
+                    "type": "number",
+                    "description": "Total gross revenue from invoices"
+                  },
+                  "net_revenue": {
+                    "type": "number",
+                    "description": "Total net revenue from invoices after fees"
+                  }
+                }
+              },
+              "total_providers_metrics": {
+                "type": "array",
+                "description": "Total providers metrics for the specified period",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "provider_id": {
+                      "type": "string",
+                      "description": "Unique identifier for the provider"
+                    },
+                    "provider_name": {
+                      "type": "string",
+                      "description": "Name of the provider"
+                    },
+                    "provider_gateway": {
+                      "type": "string",
+                      "description": "Payment gateway used by the provider"
+                    },
+                    "provider_network": {
+                      "type": "string",
+                      "description": "Network"
+                    },
+                    "total": {
+                      "type": "number",
+                      "description": "Total number of payments for this provider"
+                    },
+                    "success": {
+                      "type": "number",
+                      "description": "Number of successful payments for this provider"
+                    },
+                    "failed": {
+                      "type": "number",
+                      "description": "Number of failed payments for this provider"
+                    },
+                    "pending": {
+                      "type": "number",
+                      "description": "Number of pending payments for this provider"
+                    },
+                    "gross_revenue": {
+                      "type": "number",
+                      "description": "Gross revenue from payments for this provider"
+                    },
+                    "net_revenue": {
+                      "type": "number",
+                      "description": "Net revenue from payments for this provider after fees"
+                    }
+                  }
+                }
+              },
+              "daily_new_customers_metrics": {
+                "type": "array",
+                "description": "Daily new customers metrics for the specified period",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "day": {
+                      "type": "string",
+                      "format": "date",
+                      "description": "Date for the metrics"
+                    },
+                    "new_customers": {
+                      "type": "number",
+                      "description": "Number of new customers on this day"
+                    }
+                  }
+                }
+              }
+            },
+            "required": [
+              "total_payments_metrics",
+              "daily_payments_metrics",
+              "total_invoices_metrics",
+              "total_providers_metrics",
+              "daily_new_customers_metrics"
+            ]
+          }
+        }
       },
       "developersWebhook": {
         "type": "object",
@@ -4997,6 +5242,13 @@
               "504.818257074815000000000000000000"
             ]
           },
+          "price_usd": {
+            "type": "string",
+            "description": "Total price of the invoice in USD as a decimal string",
+            "examples": [
+              "504.818257074815000000000000000000"
+            ]
+          },
           "metadata": {
             "type": [
               "object",
@@ -5375,7 +5627,8 @@
             "status": "PENDING",
             "substatus": null,
             "currency": "EUR",
-            "price": "56.55",
+            "price": "56.550000000000000000000000000000",
+            "price_usd": "66.750000000000000000000000000000",
             "created_at": "2025-07-28 18:54:42",
             "updated_at": "2025-07-28 18:55:34",
             "redirect_url": null,
@@ -5605,6 +5858,7 @@
             "substatus": null,
             "currency": "EUR",
             "price": "504.818257074815000000000000000000",
+            "price_usd": "550.123456789012345678901234567890",
             "metadata": {
               "value1": 1,
               "value2": "test"
@@ -5621,6 +5875,7 @@
             "substatus": null,
             "currency": "EUR",
             "price": "504.818257074815000000000000000000",
+            "price_usd": "550.123456789012345678901234567890",
             "metadata": null,
             "redirect_url": "",
             "created_at": "2025-07-04 18:10:53",
@@ -6114,6 +6369,14 @@
               "0.000126690000000000000000000000"
             ]
           },
+          "price_usd": {
+            "type": "string",
+            "description": "Payment amount in USD with high precision decimal",
+            "examples": [
+              "501.000000000000000000000000000000",
+              "0.000126690000000000000000000000"
+            ]
+          },
           "status": {
             "type": "string",
             "enum": [
@@ -6176,6 +6439,7 @@
             "invoice_id": "invoice_01979284-7610-79f8-86c4-978168730054",
             "currency": "BITCOIN",
             "price": "0.000126300000000000000000000000",
+            "price_usd": "13.2750000000000000000000000000",
             "status": "COMPLETED",
             "created_at": "2025-07-04 18:10:53",
             "updated_at": "2025-07-04 18:15:23",
@@ -8367,6 +8631,16 @@
       }
     },
     "requestBodies": {
+      "dashboardAnalyticsRequest": {
+        "required": false,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/dashboardAnalyticsRequest"
+            }
+          }
+        }
+      },
       "createDeveloperWebhookRequest": {
         "required": true,
         "content": {
@@ -9068,6 +9342,23 @@
                       ]
                     }
                   }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "dashboardAnalyticsResponse": {
+        "description": "Dashboard analytics data",
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Response200"
+                },
+                {
+                  "$ref": "#/components/schemas/dashboardAnalyticsResponse"
                 }
               ]
             }

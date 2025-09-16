@@ -181,6 +181,7 @@
                 "group": "Payments and Invoices",
                 "icon": "receipt",
                 "pages": [
+                  "developer-resources/reference/payments/analytics",
                   "developer-resources/reference/payments/create-an-invoice",
                   "developer-resources/reference/payments/get-invoice-details",
                   "developer-resources/reference/payments/get-invoice-short-state",
