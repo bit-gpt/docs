@@ -1,10 +1,10 @@
 ---
 title: "Validate signature"
 sidebarTitle: "Validate signature"
-description: "Subscribe to real-time event notifications from BitGPT using Webhooks."
+description: "Validate the signature of webhooks that you receive."
 ---
 
-To ensure the authenticity of a webhook, BitGPT signs each request with your **webhook secret** and places the signature in the `X-Webhook-Signature` header. This enables your server to confirm that the payload has not been altered and originates from a trusted source.
+To ensure the authenticity of a webhook, we sign each request with your **webhook secret** and places the signature in the `X-Webhook-Signature` header. This enables your server to confirm that the payload has not been altered and originates from a trusted source.
 
 <Card title="Create a Webhook endpoint" icon="webhook" href="https://dash.bitgpt.xyz/developers/webhooks" arrow="true">
   The webhook secret is unique to each organization-webhook endpoint pair. You get a webhook secret after creating a webhook endpoint.

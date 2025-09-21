@@ -1,15 +1,15 @@
 ---
 title: "Errors"
 sidebarTitle: "Errors"
-description: "Learn how BitGPT API errors work, what status codes mean, and how to handle them properly."
+description: "Learn how API errors work, what status codes mean, and how to handle them properly."
 icon: "bomb"
 ---
 
-BitGPT’s API is designed to return consistent, structured errors that make it easy to debug and recover from issues during development and production.
+Our API is designed to return consistent, structured errors that make it easy to debug and recover from issues during development and production.
 
 ## Error types & status codes
 
-The BitGPT API uses standard HTTP status codes to indicate the success or failure of a request. Errors will always return:
+The API uses standard HTTP status codes to indicate the success or failure of a request. Errors will always return:
 
 - An appropriate HTTP status code (`4xx` or `5xx`)
 - A JSON response body containing:

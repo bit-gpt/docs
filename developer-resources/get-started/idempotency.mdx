@@ -5,13 +5,13 @@ description: "Ensure safe retries and prevent duplicates using the Idempotency-K
 icon: "fingerprint"
 ---
 
-BitGPT supports **idempotent requests** to help you retry safely without creating duplicates. This is especially important for actions like **creating payments**, **modifying data**, or **submitting forms**, where repeated requests could otherwise result in undesired side effects.
+We support **idempotent requests** to help you retry safely without creating duplicates. This is especially important for actions like **creating payments**, **modifying data**, or **submitting forms**, where repeated requests could otherwise result in undesired side effects.
 
 ## What Is Idempotency?
 
 Idempotency ensures that performing the **same request multiple times** has the **same effect** as performing it once.
 
-If your client experiences a timeout or network error, you can retry the request using the **same idempotency key**, and BitGPT will ensure it is only processed **once**.
+If your client experiences a timeout or network error, you can retry the request using the **same idempotency key**, and we will ensure it is only processed **once**.
 
 ## How It Works
 
@@ -19,7 +19,7 @@ To make an idempotent request, include a unique key in the header:
 
 `Idempotency-Key: your-unique-idempotency-key`
 
-BitGPT stores the **status code and response body** of the first request associated with that key. Any subsequent request with the same key:
+We store the **status code and response body** of the first request associated with that key. Any subsequent request with the same key:
 
 - Returns the **original result**, regardless of success or failure
 - Prevents **duplicate processing** of resource creation or updates
@@ -37,7 +37,7 @@ This behavior applies even if the first request resulted in a `500` or other ser
 
 ## Response Headers
 
-To help clients verify how an idempotent request was handled, BitGPT includes the following response headers whenever an `Idempotency-Key` is used:
+To help clients verify how an idempotent request was handled, we include the following response headers whenever an `Idempotency-Key` is used:
 
 | Header | Description |
 |--------|-------------|

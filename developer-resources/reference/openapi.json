@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "BitGPT API",
+    "title": "BitGPT 402pay API",
     "description": "Full description of private and dev-availble API endpoints",
     "version": "1.0.0",
     "termsOfService": "https://bitgpt.xyz/terms",
@@ -12,7 +12,7 @@
     }
   },
   "externalDocs": {
-    "description": "Full BitGPT API documentation",
+    "description": "Full BitGPT 402pay API documentation",
     "url": "https://docs.bitgpt.xyz"
   },
   "servers": [

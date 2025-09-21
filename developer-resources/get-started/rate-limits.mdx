@@ -1,11 +1,11 @@
 ---
 title: "Rate limits"
 sidebarTitle: "Rate limits"
-description: "Understand how BitGPT's rate limiting system works and what limits apply to your API usage."
+description: "Understand how rate limiting system works and what limits apply to your API usage."
 icon: "wave-pulse"
 ---
 
-To maintain platform stability and fair usage, BitGPT enforces rate limits on all API requests using a **token bucket algorithm**.
+To maintain platform stability and fair usage, we enforce rate limits on all API requests using a **token bucket algorithm**.
 
 ## How it works
 
@@ -21,7 +21,7 @@ This allows you to have burst periods when needed and doesn't block you from sen
 
 ## Identifier Scope
 
-Rate limits in BitGPT **are applied per organization, not per IP address**.
+Rate limits **are applied per organization, not per IP address**.
 
 Whenever possible, the rate limiter uses the most specific and reliable identifier available to track usage:
 - **Organization ID** – Primary rate limit scope (tied to your API key)

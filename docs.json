@@ -1,7 +1,7 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "BitGPT Docs",
+  "name": "BitGPT 402pay Documentation",
   "colors": {
     "primary": "#2E74FF",
     "light": "#F5F2E9",
@@ -15,9 +15,9 @@
   "seo": {
     "metatags": {
       "og:image": "/images/og.png",
-      "og:title": "BitGPT Docs",
+      "og:title": "BitGPT 402pay Documentation",
       "og:description": "One platform to leverage blockchain-native payments for the future of commerce, agents and payments.",
-      "twitter:title": "BitGPT Docs",
+      "twitter:title": "BitGPT 402pay Documentation",
       "twitter:description": "One platform to leverage blockchain-native payments for the future of commerce, agents and payments.",
       "twitter:image": "/images/og.png"
     }
