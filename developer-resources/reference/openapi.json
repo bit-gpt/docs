@@ -744,11 +744,46 @@
         }
       }
     },
-    "/invoices": {
-      "get": {
+    "/invoices/list": {
+      "post": {
         "summary": "List invoices",
         "description": "Retrieve a paginated list of invoices for the authenticated organization",
         "operationId": "listInvoices",
+        "tags": [
+          "Payments",
+          "dev-api"
+        ],
+        "security": [
+          {
+            "BearerAuth": [],
+            "ApiKeyAuth": []
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/listInvoicesRequest"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/listInvoicesResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          }
+        }
+      }
+    },
+    "/invoices": {
+      "get": {
+        "summary": "List invoices",
+        "description": "Retrieve a paginated list of invoices for the authenticated organization (deprecated, use /invoices/list)",
+        "operationId": "listInvoices_deprecated",
+        "deprecated": true,
         "tags": [
           "Payments",
           "dev-api"
@@ -799,6 +834,41 @@
           }
         }
       },
+      "post": {
+        "summary": "Create an invoice",
+        "description": "Create an invoice with items and customer information (deprecated, use /invoices/create)",
+        "operationId": "createInvoice_deprecated",
+        "deprecated": true,
+        "tags": [
+          "Payments",
+          "dev-api"
+        ],
+        "security": [
+          {
+            "BearerAuth": [],
+            "ApiKeyAuth": []
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/createInvoiceRequest"
+        },
+        "responses": {
+          "201": {
+            "$ref": "#/components/responses/createInvoiceResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          }
+        }
+      }
+    },
+    "/invoices/create": {
       "post": {
         "summary": "Create an invoice",
         "description": "Create an invoice with items and customer information",
@@ -869,6 +939,65 @@
             "$ref": "#/components/responses/403"
           }
         }
+      },
+      "put": {
+        "summary": "Update invoice",
+        "description": "Update invoice status or currency",
+        "operationId": "updateInvoice",
+        "tags": [
+          "Payments",
+          "dev-api"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Invoice ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/updateInvoiceRequest"
+        },
+        "responses": {
+          "200": {
+            "description": "Invoice updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "description": "Invoice ID"
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Success message"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          }
+        }
       }
     },
     "/invoices/{id}/short_state": {
@@ -928,6 +1057,138 @@
         "responses": {
           "201": {
             "$ref": "#/components/responses/validateInvoiceResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          }
+        }
+      }
+    },
+    "/payments": {
+      "post": {
+        "summary": "List payments",
+        "description": "Retrieve a paginated list of payments for the authenticated organization",
+        "operationId": "listPayments",
+        "tags": [
+          "Payments",
+          "dev-api"
+        ],
+        "security": [
+          {
+            "BearerAuth": [],
+            "ApiKeyAuth": []
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/listPaymentsRequest"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/listPaymentsResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          }
+        }
+      }
+    },
+    "/payments/{id}": {
+      "post": {
+        "summary": "Get payment details",
+        "description": "Retrieve detailed information about a specific payment by ID",
+        "operationId": "getPayment",
+        "tags": [
+          "Payments",
+          "dev-api"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Payment ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/viewPaymentRequest"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/viewPaymentResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update payment",
+        "description": "Update payment status",
+        "operationId": "updatePayment",
+        "tags": [
+          "Payments",
+          "dev-api"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Payment ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/updatePaymentRequest"
+        },
+        "responses": {
+          "200": {
+            "description": "Payment updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "description": "Payment ID"
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Success message"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
           },
           "400": {
             "$ref": "#/components/responses/400"
@@ -1223,9 +1484,9 @@
             }
           },
           {
-            "name": "page",
+            "name": "offset",
             "in": "query",
-            "description": "Page number for pagination",
+            "description": "Number of files to skip for pagination",
             "required": false,
             "schema": {
               "type": "integer",
@@ -1423,6 +1684,43 @@
         "examples": [
           "GBP",
           "BITCOIN"
+        ]
+      },
+      "accessScope": {
+        "type": "string",
+        "enum": [
+          "invoices.create",
+          "invoices.update",
+          "invoices.read",
+          "payments.create",
+          "payments.update",
+          "payments.read",
+          "products.create",
+          "products.read",
+          "products.update",
+          "products.delete",
+          "api_keys.create",
+          "api_keys.update",
+          "api_keys.delete",
+          "api_keys.read",
+          "webhooks.create",
+          "webhooks.read",
+          "webhooks.update",
+          "webhooks.delete",
+          "webhooks_queue.read",
+          "webhooks_queue.update",
+          "notifications.read",
+          "notifications.update",
+          "notifications_settings.read",
+          "notifications_settings.update",
+          "organizations.create",
+          "organizations.read",
+          "organizations.update",
+          "organizations.deactivate",
+          "users.update",
+          "users.deactivate",
+          "users.sessions.read",
+          "users.sessions.deactivate"
         ]
       },
       "Response200": {
@@ -2990,7 +3288,7 @@
               ]
             }
           },
-          "events": {
+          "event": {
             "type": "array",
             "description": "Filter by specific webhook events",
             "items": {
@@ -4164,7 +4462,7 @@
             "type": "array",
             "description": "List of scopes this API key has access to",
             "items": {
-              "type": "string"
+              "$ref": "#/components/schemas/accessScope"
             }
           },
           "ip_allow_list": {
@@ -5545,6 +5843,19 @@
                   "null"
                 ],
                 "description": "Organization image URL"
+              },
+              "stripe_config": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "description": "Stripe configuration details",
+                "properties": {
+                  "stripe_user_id": {
+                    "type": "string",
+                    "description": "Stripe user identifier"
+                  }
+                }
               }
             }
           },
@@ -6232,7 +6543,10 @@
             },
             "organization": {
               "name": "Organization Name",
-              "image_url": null
+              "image_url": null,
+              "stripe_config": {
+                "stripe_user_id": "acct_2SD34569a7asSd0a"
+              }
             }
           }
         ]
@@ -6382,13 +6696,15 @@
             "enum": [
               "PENDING",
               "FAILED",
-              "COMPLETED"
+              "COMPLETED",
+              "CANCELLED"
             ],
             "description": "Payment status",
             "examples": [
               "PENDING",
               "COMPLETED",
-              "FAILED"
+              "FAILED",
+              "CANCELLED"
             ]
           },
           "created_at": {
@@ -6418,6 +6734,9 @@
             "examples": [
               "2025-07-04 18:10:53"
             ]
+          },
+          "provider": {
+            "$ref": "#/components/schemas/provider"
           }
         },
         "required": [
@@ -6451,10 +6770,90 @@
         "type": "object",
         "properties": {
           "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/invoice"
+            "type": "object",
+            "properties": {
+              "count": {
+                "type": "integer",
+                "description": "Total number of invoices."
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/invoice"
+                }
+              }
             }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "listInvoicesRequest": {
+        "type": "object",
+        "description": "Request body for filtering invoices",
+        "properties": {
+          "status": {
+            "type": "array",
+            "description": "Filter by invoice status",
+            "items": {
+              "type": "string",
+              "enum": [
+                "PENDING",
+                "COMPLETED",
+                "VOIDED",
+                "PROCESSING",
+                "WAITING_FOR_CONFIRMATIONS",
+                "PARTIALLY_PAID"
+              ]
+            }
+          },
+          "currency": {
+            "type": "array",
+            "description": "Filter by currency code",
+            "items": {
+              "type": "string"
+            }
+          },
+          "price_usd_from": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Filter invoices with usd amount greater than or equal to this value"
+          },
+          "price_usd_to": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Filter invoices with usd amount less than or equal to this value"
+          },
+          "created_at_from": {
+            "type": "string",
+            "format": "mysql-date-time",
+            "description": "Filter invoices created from this date"
+          },
+          "created_at_to": {
+            "type": "string",
+            "format": "mysql-date-time",
+            "description": "Filter invoices created until this date"
+          },
+          "customer_email": {
+            "type": "string",
+            "description": "Filter by customer email address"
+          },
+          "provider_id": {
+            "type": "string",
+            "description": "Filter by payment provider"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of invoices to return"
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Number of invoices to skip for pagination"
           }
         }
       },
@@ -6638,6 +7037,35 @@
           }
         ]
       },
+      "updateInvoiceRequest": {
+        "type": "object",
+        "description": "Request body for updating an invoice",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "COMPLETED",
+              "VOIDED"
+            ],
+            "description": "New invoice status"
+          },
+          "currency": {
+            "type": "string",
+            "description": "New currency"
+          }
+        },
+        "examples": [
+          {
+            "status": "COMPLETED"
+          },
+          {
+            "currency": "EUR"
+          },
+          {
+            "status": "VOIDED"
+          }
+        ]
+      },
       "viewInvoiceRequest": {
         "type": "object",
         "properties": {
@@ -6648,6 +7076,7 @@
               "type": "string",
               "enum": [
                 "payments",
+                "payments.provider",
                 "items",
                 "items.product",
                 "items.billing_schema",
@@ -7323,15 +7752,12 @@
         "description": "Payment provider ID used around the API as reference.",
         "type": "string",
         "enum": [
-          "provider_stripe_card",
-          "provider_stripe_klarna",
           "provider_base_ethereum",
           "provider_base_usdc",
           "provider_binance_smart_chain_binance_coin",
           "provider_binance_smart_chain_usdc",
           "provider_binance_smart_chain_usdt",
           "provider_bitcoin_bitcoin",
-          "provider_bitcoin_ark",
           "provider_bitcoin_cash_bitcoin_cash",
           "provider_dogecoin_dogecoin",
           "provider_ethereum_ethereum",
@@ -7346,6 +7772,56 @@
           "provider_solana_solana",
           "provider_solana_usdc",
           "provider_solana_usdt",
+          "provider_stripe_acss_debit",
+          "provider_stripe_affirm",
+          "provider_stripe_afterpay_clearpay",
+          "provider_stripe_alipay",
+          "provider_stripe_alma",
+          "provider_stripe_amazon_pay",
+          "provider_stripe_au_becs_debit",
+          "provider_stripe_bacs_debit",
+          "provider_stripe_bancontact",
+          "provider_stripe_billie",
+          "provider_stripe_blik",
+          "provider_stripe_boleto",
+          "provider_stripe_card",
+          "provider_stripe_card_present",
+          "provider_stripe_cashapp",
+          "provider_stripe_crypto",
+          "provider_stripe_customer_balance",
+          "provider_stripe_eps",
+          "provider_stripe_fpx",
+          "provider_stripe_giropay",
+          "provider_stripe_grabpay",
+          "provider_stripe_ideal",
+          "provider_stripe_interac_present",
+          "provider_stripe_kakao_pay",
+          "provider_stripe_klarna",
+          "provider_stripe_konbini",
+          "provider_stripe_kr_card",
+          "provider_stripe_link",
+          "provider_stripe_mobilepay",
+          "provider_stripe_multibanco",
+          "provider_stripe_naver_pay",
+          "provider_stripe_nz_bank_account",
+          "provider_stripe_oxxo",
+          "provider_stripe_p24",
+          "provider_stripe_pay_by_bank",
+          "provider_stripe_payco",
+          "provider_stripe_paynow",
+          "provider_stripe_paypal",
+          "provider_stripe_pix",
+          "provider_stripe_promptpay",
+          "provider_stripe_revolut_pay",
+          "provider_stripe_samsung_pay",
+          "provider_stripe_satispay",
+          "provider_stripe_sepa_debit",
+          "provider_stripe_sofort",
+          "provider_stripe_swish",
+          "provider_stripe_twint",
+          "provider_stripe_us_bank_account",
+          "provider_stripe_wechat_pay",
+          "provider_stripe_zip",
           "provider_tron_tron",
           "provider_tron_usdt"
         ],
@@ -7393,21 +7869,69 @@
         "description": "Payment gateway.",
         "type": "string",
         "enum": [
+          "ETHEREUM",
+          "USDC",
           "BINANCE_COIN",
+          "USDT",
           "BITCOIN",
           "BITCOIN_CASH",
           "DOGECOIN",
-          "ETHEREUM",
           "LITECOIN",
           "POLYGON",
+          "USDC_NATIVE",
           "RIPPLE",
           "SOLANA",
-          "TRON",
-          "USDC",
-          "USDC_NATIVE",
-          "USDT",
+          "ACSS_DEBIT",
+          "AFFIRM",
+          "AFTERPAY_CLEARPAY",
+          "ALIPAY",
+          "ALMA",
+          "AMAZON_PAY",
+          "AU_BECS_DEBIT",
+          "BACS_DEBIT",
+          "BANCONTACT",
+          "BILLIE",
+          "BLIK",
+          "BOLETO",
           "CARD",
-          "KLARNA"
+          "CARD_PRESENT",
+          "CASHAPP",
+          "CRYPTO",
+          "CUSTOMER_BALANCE",
+          "EPS",
+          "FPX",
+          "GIROPAY",
+          "GRABPAY",
+          "IDEAL",
+          "INTERAC_PRESENT",
+          "KAKAO_PAY",
+          "KLARNA",
+          "KONBINI",
+          "KR_CARD",
+          "LINK",
+          "MOBILEPAY",
+          "MULTIBANCO",
+          "NAVER_PAY",
+          "NZ_BANK_ACCOUNT",
+          "OXXO",
+          "P24",
+          "PAY_BY_BANK",
+          "PAYCO",
+          "PAYNOW",
+          "PAYPAL",
+          "PIX",
+          "PROMPTPAY",
+          "REVOLUT_PAY",
+          "SAMSUNG_PAY",
+          "SATISPAY",
+          "SEPA_DEBIT",
+          "SOFORT",
+          "SWISH",
+          "TWINT",
+          "US_BANK_ACCOUNT",
+          "WECHAT_PAY",
+          "ZIP",
+          "TRON"
         ],
         "examples": [
           "SOLANA",
@@ -7523,10 +8047,7 @@
           "id",
           "provider",
           "network",
-          "gateway",
-          "type",
-          "filters",
-          "metadata"
+          "gateway"
         ]
       },
       "listInvoiceProvidersResponse": {
@@ -7574,6 +8095,211 @@
                 }
               ]
             }
+          }
+        ]
+      },
+      "listPaymentsRequest": {
+        "type": "object",
+        "description": "Request body for filtering payments",
+        "properties": {
+          "provider_id": {
+            "type": "array",
+            "description": "Filter by payment provider IDs",
+            "items": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          },
+          "invoice_id": {
+            "type": [
+              "string",
+              "number"
+            ],
+            "description": "Filter by invoice ID"
+          },
+          "status": {
+            "type": "array",
+            "description": "Filter by payment status",
+            "items": {
+              "type": "string",
+              "enum": [
+                "PENDING",
+                "FAILED",
+                "COMPLETED",
+                "CANCELLED"
+              ]
+            }
+          },
+          "currency": {
+            "type": "array",
+            "description": "Filter by currency code",
+            "items": {
+              "$ref": "#/components/schemas/currency"
+            }
+          },
+          "price_usd_from": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Filter payments with USD amount greater than or equal to this value"
+          },
+          "price_usd_to": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Filter payments with USD amount less than or equal to this value"
+          },
+          "created_at_from": {
+            "type": "string",
+            "format": "mysql-date-time",
+            "description": "Filter payments created from this date"
+          },
+          "created_at_to": {
+            "type": "string",
+            "format": "mysql-date-time",
+            "description": "Filter payments created until this date"
+          },
+          "expand": {
+            "type": "array",
+            "description": "Array of fields to expand in the response",
+            "items": {
+              "type": "string",
+              "enum": [
+                "provider"
+              ]
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of payments to return"
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Number of payments to skip for pagination"
+          }
+        }
+      },
+      "listPaymentsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "count": {
+                "type": "integer",
+                "description": "Total number of payments."
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/payment"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "viewPaymentRequest": {
+        "type": "object",
+        "properties": {
+          "expand": {
+            "type": "array",
+            "description": "Array of fields to expand in the response",
+            "items": {
+              "type": "string",
+              "enum": [
+                "provider"
+              ]
+            }
+          }
+        },
+        "examples": [
+          [],
+          {
+            "expand": [
+              "provider"
+            ]
+          }
+        ]
+      },
+      "viewPaymentResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/payment"
+          }
+        },
+        "examples": [
+          {
+            "data": {
+              "id": "payment_01979449-dc2f-71e4-b565-42d78c0d83aa",
+              "idempotency_key": "1b70f35483e563e009967abe74308e6977f9b36f1bfc05168fa22104b64293d6-invoice_01979284-7610-79f8-86c4-978168730054",
+              "organization_id": "org_01972206-5a87-7c27-bad2-a6cf669a0a91",
+              "provider_id": "provider_solana_usdc",
+              "invoice_id": "invoice_01979284-7610-79f8-86c4-978168730054",
+              "currency": "BITCOIN",
+              "price": "0.000126300000000000000000000000",
+              "price_usd": "13.2750000000000000000000000000",
+              "status": "COMPLETED",
+              "created_at": "2025-07-04 18:10:53",
+              "updated_at": "2025-07-04 18:15:23",
+              "happened_at": "2025-07-04 18:15:20"
+            }
+          },
+          {
+            "data": {
+              "id": "payment_01979449-dc2f-71e4-b565-42d78c0d83aa",
+              "idempotency_key": "1b70f35483e563e009967abe74308e6977f9b36f1bfc05168fa22104b64293d6-invoice_01979284-7610-79f8-86c4-978168730054",
+              "organization_id": "org_01972206-5a87-7c27-bad2-a6cf669a0a91",
+              "provider_id": "provider_solana_usdc",
+              "invoice_id": "invoice_01979284-7610-79f8-86c4-978168730054",
+              "currency": "BITCOIN",
+              "price": "0.000126300000000000000000000000",
+              "price_usd": "13.2750000000000000000000000000",
+              "status": "COMPLETED",
+              "created_at": "2025-07-04 18:10:53",
+              "updated_at": "2025-07-04 18:15:23",
+              "happened_at": "2025-07-04 18:15:20",
+              "provider": {
+                "id": "provider_solana_usdc",
+                "organization_id": "org_01972206-5a87-7c27-bad2-a6cf669a0a91",
+                "name": "Solana USDC",
+                "slug": "solana_usdc",
+                "type": "CRYPTOCURRENCY",
+                "enabled": true,
+                "created_at": "2025-06-01 10:00:00",
+                "updated_at": "2025-06-01 10:00:00"
+              }
+            }
+          }
+        ]
+      },
+      "updatePaymentRequest": {
+        "type": "object",
+        "description": "Request body for updating a payment",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "COMPLETED",
+              "CANCELLED"
+            ],
+            "description": "New payment status"
+          }
+        },
+        "examples": [
+          {
+            "status": "COMPLETED"
+          },
+          {
+            "status": "CANCELLED"
           }
         ]
       },
@@ -8711,6 +9437,26 @@
           }
         }
       },
+      "updateInvoiceRequest": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/updateInvoiceRequest"
+            }
+          }
+        }
+      },
+      "listInvoicesRequest": {
+        "required": false,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/listInvoicesRequest"
+            }
+          }
+        }
+      },
       "viewInvoiceRequest": {
         "required": true,
         "content": {
@@ -8757,6 +9503,36 @@
           "multipart/form-data": {
             "schema": {
               "$ref": "#/components/schemas/uploadFileRequest"
+            }
+          }
+        }
+      },
+      "listPaymentsRequest": {
+        "required": false,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/listPaymentsRequest"
+            }
+          }
+        }
+      },
+      "viewPaymentRequest": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/viewPaymentRequest"
+            }
+          }
+        }
+      },
+      "updatePaymentRequest": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/updatePaymentRequest"
             }
           }
         }
@@ -10378,6 +11154,40 @@
                 },
                 {
                   "$ref": "#/components/schemas/listInvoiceProvidersResponse"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "listPaymentsResponse": {
+        "description": "Invoice list",
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Response200"
+                },
+                {
+                  "$ref": "#/components/schemas/listPaymentsResponse"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "viewPaymentResponse": {
+        "description": "Invoice view",
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Response200"
+                },
+                {
+                  "$ref": "#/components/schemas/viewPaymentResponse"
                 }
               ]
             }

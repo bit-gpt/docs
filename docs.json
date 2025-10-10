@@ -183,10 +183,14 @@
                 "pages": [
                   "developer-resources/reference/payments/analytics",
                   "developer-resources/reference/payments/create-an-invoice",
+                  "developer-resources/reference/payments/update-an-invoice",
                   "developer-resources/reference/payments/get-invoice-details",
                   "developer-resources/reference/payments/get-invoice-short-state",
                   "developer-resources/reference/payments/get-invoice-providers",
                   "developer-resources/reference/payments/list-invoices",
+                  "developer-resources/reference/payments/list-payments",
+                  "developer-resources/reference/payments/get-payment-details",
+                  "developer-resources/reference/payments/update-a-payment",
                   "developer-resources/reference/payments/quote-payment",
                   "developer-resources/reference/payments/validate-invoice-data"
                 ]
