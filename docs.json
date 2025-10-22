@@ -63,7 +63,8 @@
             "pages": [
               "infrastructure/architecture",
               "infrastructure/wallet",
-              "infrastructure/swaps"
+              "infrastructure/swaps",
+              "infrastructure/bit0"
             ]
           }
         ]

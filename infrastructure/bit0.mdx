@@ -1,0 +1,107 @@
+---
+title: "Bit0 Assistant"
+sidebarTitle: "Bit0 Assistant"
+description: "Get instant answers and manage webhooks, API keys, and documentation directly from your dashboard using natural language."
+icon: "robot"
+---
+
+Bit0 is your assistant embedded directly in the BitGPT dashboard. Ask questions, and Bit0 will search documentation, manage webhooks, create API keys, or query analytics. All without leaving your conversation.
+
+<Info>Bit0 is designed specifically for BitGPT operations. It cannot modify billing settings or access sensitive credentials.</Info>
+
+## Quick Access
+
+<CardGroup cols={2}>
+  <Card title="Webhook Management" icon="webhook" href="#managing-webhooks">
+    Create, update, and simulate webhook events
+  </Card>
+  <Card title="API Key Operations" icon="key" href="#working-with-api-keys">
+    Generate and configure API keys with scopes
+  </Card>
+  <Card title="Documentation Search" icon="book" href="#searching-documentation">
+    Find and quote exact documentation passages
+  </Card>
+  <Card title="Analytics & Logs" icon="chart-line" href="#querying-analytics-and-logs">
+    View request logs and webhook delivery analytics
+  </Card>
+</CardGroup>
+
+---
+
+## What Bit0 Can Do
+
+### Managing Webhooks
+
+Bit0 handles the full lifecycle of your webhooks without requiring you to navigate multiple dashboard pages.
+
+**Example queries:**
+- "Create a webhook for invoice and payment events at https://api.example.com/webhook"
+- "Show me all webhooks subscribed to `api_key.created`"
+- "Simulate an `invoice.completed` event for my Production webhook"
+- "What's the delivery success rate for the Staging webhook?"
+
+<Tip>You can reference webhooks by their label instead of ID. Bit0 will resolve ambiguous names and ask for clarification when needed.</Tip>
+
+### Working with API Keys
+
+Create and manage API keys programmatically through conversation.
+
+**Example queries:**
+- "Generate an API key with `invoices:read` and `products:write` scopes"
+- "List all API keys and their permissions"
+- "Show me request logs for my Staging API key from the last 7 days"
+- "Update the label of key 'Test Key' to 'Production API'"
+
+### Searching Documentation
+
+Instead of browsing through pages, ask Bit0 to find and quote relevant documentation.
+
+**Example queries:**
+- "How do I validate webhook signatures?"
+- "What events can I subscribe to for products?"
+- "Explain how the facilitator API works in h402"
+- "Show me the error codes for failed payments"
+
+Bit0 will search the docs, read the relevant files, and provide citations with links to the full documentation.
+
+### Querying Analytics and Logs
+
+Get real-time insights into your webhook deliveries and API usage.
+
+**Example queries:**
+- "Show webhook queue entries that failed in the last 24 hours"
+- "How many API requests succeeded today?"
+- "List all pending webhook deliveries for my Production webhook"
+- "Get analytics for my Production API key"
+
+Bit0 supports filtering by date ranges, status codes, HTTP methods, and event types.
+
+---
+
+## Best Practices
+
+### Be Specific
+Instead of "show webhooks," try "list all webhooks subscribed to invoice events."
+
+### Use Labels
+Refer to resources by their label (e.g., "Production webhook") when you don't know the ID.
+
+### Request Filters
+When querying logs or queues, specify date ranges or status filters to get relevant results faster.
+
+### Confirm Destructive Actions
+Bit0 will always ask for confirmation before deleting webhooks or API keys.
+
+---
+
+## Limitations
+
+Bit0 is designed for technical operations and cannot:
+- Modify billing settings or subscription plans
+- Access or display raw API keys (secrets are never shown)
+- Execute arbitrary code or run system commands
+- Make changes outside the scope of webhooks, API keys, and documentation
+
+---
+
+Need help with Bit0? Start a conversation by clicking the assistant icon in your dashboard.
