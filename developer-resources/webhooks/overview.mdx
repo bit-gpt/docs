@@ -5,7 +5,7 @@ description: "Subscribe to real-time event notifications using Webhooks."
 icon: "webhook"
 ---
 
-We provide a robust webhook system that enables your systems to react to real-time events. Webhooks allow you to receive HTTP `POST` callbacks when key actions occur — such as a payment being completed or an order being updated.
+We provide a robust webhook system that enables your systems to react to real-time events. Webhooks allow you to receive HTTP `POST` callbacks when key actions occur — such as a payment being completed or an invoice being updated.
 
 ## Quick access
 
@@ -52,7 +52,7 @@ Each webhook request includes these headers:
 |------------------------|-------------------------------------------------------------|
 | `X-Webhook-Signature`	 | HMAC SHA-256 hash of the payload signed with your secret.   |
 | `X-Webhook-Timestamp`	 | UTC timestamp of when the request was sent.                 |
-| `X-Webhook-Event`	     | The event name being triggered (e.g., order.paid).          |
+| `X-Webhook-Event`	     | The event name being triggered (e.g., payment.completed).   |
 
 ## Webhook Logs
 
@@ -78,12 +78,12 @@ Each webhook request is structured as follows:
 
 ```json
 {
-  "webhook_id": "wh_...",
+  "webhook_id": "webhook_...",
   "url": "https://your-endpoint.com/webhook",
-  "event": "order.paid",
-  "resource_id": "inv_...",
+  "event": "payment.completed",
+  "resource_id": "payment_...",
   "payload": { ... },
-  "timestamp": "2025-07-19 16:01:24"
+  "timestamp": "2025-07-19 16:01:24.456"
 }
 ```
 

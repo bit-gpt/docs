@@ -5,21 +5,81 @@ description: "Subscribe to real-time event notifications using Webhooks."
 icon: "list-tree"
 ---
 
+### API Keys
+
 | Event               | Description                                                                 |
 |---------------------|-----------------------------------------------------------------------------|
 | `api_key.created`   | A new API key was generated.                                                |
 | `api_key.updated`   | An existing API key was modified (e.g., scopes or label).                   |
 | `api_key.deleted`   | An API key was revoked or removed.                                          |
-| `invoice.created`   | An invoice was issued and is awaiting payment.                              |
-| `invoice.completed` | The invoice has been fully paid and marked as completed.                    |
-| `invoice.cancelled` | The invoice was voided or expired before payment.                           |
-| `invoice.updated`   | The invoice was changed (amount, metadata, due date, etc.).                 |
-| `payment.created`   | A new payment attempt was initiated.                                        |
-| `payment.completed` | The payment has been successfully confirmed and processed.                  |
-| `payment.cancelled` | The payment attempt was cancelled or failed.                                |
+
+### Products
+
+| Event               | Description                                                                 |
+|---------------------|-----------------------------------------------------------------------------|
 | `product.created`   | A new product was added to the catalog.                                     |
 | `product.updated`   | Details of an existing product were modified.                               |
 | `product.deleted`   | A product was removed from the catalog.                                     |
+
+### Billing Schemas
+
+| Event                           | Description                                                     |
+|---------------------------------|-----------------------------------------------------------------|
+| `billing_schema.price_changed`  | A billing schema price change was scheduled.                    |
+
+### Invoices
+
+| Event                              | Description                                                      |
+|------------------------------------|------------------------------------------------------------------|
+| `invoice.created`                  | An invoice was issued and is awaiting payment.                   |
+| `invoice.updated`                  | The invoice was changed (amount, metadata, due date, etc.).      |
+| `invoice.completed`                | The invoice has been fully paid and marked as completed.         |
+| `invoice.cancelled`                | The invoice was voided or expired before payment.                |
+| `invoice.manual_payment_reminder`  | A manual payment reminder was sent for the invoice.              |
+
+### Payments
+
+| Event               | Description                                                                 |
+|---------------------|-----------------------------------------------------------------------------|
+| `payment.created`   | A new payment attempt was initiated.                                        |
+| `payment.updated`   | An existing payment was updated.                                            |
+| `payment.completed` | The payment has been successfully confirmed and processed.                  |
+| `payment.cancelled` | The payment attempt was cancelled or failed.                                |
+
+### Subscriptions
+
+| Event                                    | Description                                                  |
+|------------------------------------------|--------------------------------------------------------------|
+| `subscription.created`                   | A new subscription was created.                              |
+| `subscription.started`                   | A subscription has started.                                  |
+| `subscription.ended`                     | A subscription has ended.                                    |
+| `subscription.cancelled`                 | A subscription was cancelled.                                |
+| `subscription.expired`                   | A subscription has expired.                                  |
+| `subscription.failed`                    | A subscription failed to start.                              |
+| `subscription.upgraded`                  | A subscription was upgraded.                                 |
+| `subscription.downgraded`                | A subscription was downgraded.                               |
+| `subscription.price_change_scheduled`    | A subscription price change was scheduled.                   |
+
+### Payment Intervals
+
+| Event                                    | Description                                                  |
+|------------------------------------------|--------------------------------------------------------------|
+| `payment_interval.created`               | A payment interval was created.                              |
+| `payment_interval.started`               | A payment interval has started.                              |
+| `payment_interval.ended`                 | A payment interval has ended.                                |
+| `payment_interval.upcoming`              | A payment interval is upcoming.                              |
+| `payment_interval.payment_succeeded`     | A payment interval payment succeeded.                        |
+| `payment_interval.payment_failed`        | A payment interval payment failed.                           |
+| `payment_interval.charge_failed`         | A payment interval charge failed.                            |
+
+### Trial Intervals
+
+| Event                                    | Description                                                  |
+|------------------------------------------|--------------------------------------------------------------|
+| `trial_interval.created`                 | A trial interval was created.                                |
+| `trial_interval.started`                 | A trial interval has started.                                |
+| `trial_interval.ended`                   | A trial interval has ended.                                  |
+| `trial_interval.ending_soon`             | A trial interval is ending soon.                             |
 
 Event types are passed in the `X-Webhook-Event` header and in the event field inside the payload.
 
